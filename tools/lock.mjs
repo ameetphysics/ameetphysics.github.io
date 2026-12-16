@@ -96,7 +96,7 @@ function gateHtml(saltB64) {
 </head>
 <body>
 <form id="f" autocomplete="on">
-  <h1>Password required</h1>
+  <h1>Password required; hint: &quot;gamesby🥩&quot;</h1>
   <label for="pw">Password</label>
   <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
   <button id="go" type="submit">Enter</button>

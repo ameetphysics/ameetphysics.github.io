@@ -3,5 +3,21 @@
   "kdf": "PBKDF2-SHA256",
   "iterations": 600000,
   "salt": "vNPuIjkmfNgURYT5KE0A1Q==",
-  "cipher": "AES-256-GCM"
+  "cipher": "AES-256-GCM",
+  "stubs": [
+    "beat-the-reveal/index.html",
+    "chopknife/index.html",
+    "how-it-works.html",
+    "krillion/index.html",
+    "leaderboard.html",
+    "mapetite/index.html",
+    "meetle/index.html",
+    "mini2k-offline/index.html",
+    "minibaseball/index.html",
+    "minimadden/index.html",
+    "minislam/index.html",
+    "minisoccer/index.html",
+    "outlier/index.html",
+    "whereword/index.html"
+  ]
 }

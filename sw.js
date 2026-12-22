@@ -54,7 +54,7 @@ async function serve(req, u) {
   try { man = await getManifest(key); } catch (err) { return fetch(req); }
   let p = decodeURIComponent(u.pathname).replace(/^\/+/, '');
   if (p === '' || p.endsWith('/')) p += 'index.html';
-  const f = man.files[p];
+  const f = man.files[p] || man.files[p + '.html'];
   if (!f && man.files[p + '/index.html']) return Response.redirect(u.origin + u.pathname + '/' + u.search, 301);
   if (!f) return fetch(req);
   const r = await fetch('/vault/' + f.id + '.bin');

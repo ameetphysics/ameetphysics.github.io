@@ -215,7 +215,7 @@ async function serve(req, u) {
   try { man = await getManifest(key); } catch (err) { return fetch(req); }
   let p = decodeURIComponent(u.pathname).replace(/^\\/+/, '');
   if (p === '' || p.endsWith('/')) p += 'index.html';
-  const f = man.files[p];
+  const f = man.files[p] || man.files[p + '.html'];
   if (!f && man.files[p + '/index.html']) return Response.redirect(u.origin + u.pathname + '/' + u.search, 301);
   if (!f) return fetch(req);
   const r = await fetch('/vault/' + f.id + '.bin');
@@ -273,6 +273,8 @@ function encrypt(src) {
     try { open(k, fs.readFileSync(path.join(VAULT, '0.bin'))); }
     catch (e) { console.error('LOCK_PASSWORD does not match the existing vault. Delete vault/ to change the password.'); process.exit(1); }
   }
+  let oldStubs = [];
+  try { oldStubs = JSON.parse(fs.readFileSync(META, 'utf8')).stubs || []; } catch (e) {}
   fs.rmSync(VAULT, { recursive: true, force: true });
   fs.mkdirSync(VAULT, { recursive: true });
   const files = {};
@@ -283,10 +285,24 @@ function encrypt(src) {
     fs.writeFileSync(path.join(VAULT, id + '.bin'), seal(k, rel, data));
   }
   fs.writeFileSync(path.join(VAULT, '0.bin'), seal(k, '\0manifest', Buffer.from(JSON.stringify({ v: 1, files }))));
-  fs.writeFileSync(META, JSON.stringify({ v: 1, kdf: 'PBKDF2-SHA256', iterations: ITER, salt: salt.toString('base64'), cipher: 'AES-256-GCM' }, null, 2) + '\n');
   const gate = gateHtml(salt.toString('base64'));
   fs.writeFileSync(path.join(REPO, 'index.html'), gate);
   fs.writeFileSync(path.join(REPO, '404.html'), gate);
+  // A copy of the password page at every page address, so links like /outlier/ work on hosts
+  // that don't fall back to 404.html (Cloudflare) as well as on GitHub Pages.
+  const PUBLIC = new Set(['index.html', 'privacy.html', 'terms.html']);
+  const stubs = Object.keys(files).filter(rel => rel.endsWith('.html') && !PUBLIC.has(rel));
+  for (const rel of oldStubs) {
+    if (stubs.includes(rel)) continue;
+    const f = path.join(REPO, rel);
+    fs.rmSync(f, { force: true });
+    try { fs.rmdirSync(path.dirname(f)); } catch (e) {}   // removes the folder only if now empty
+  }
+  for (const rel of stubs) {
+    fs.mkdirSync(path.dirname(path.join(REPO, rel)), { recursive: true });
+    fs.writeFileSync(path.join(REPO, rel), gate);
+  }
+  fs.writeFileSync(META, JSON.stringify({ v: 1, kdf: 'PBKDF2-SHA256', iterations: ITER, salt: salt.toString('base64'), cipher: 'AES-256-GCM', stubs }, null, 2) + '\n');
   fs.writeFileSync(path.join(REPO, 'sw.js'), SW);
   fs.writeFileSync(path.join(REPO, 'robots.txt'), ROBOTS);
   for (const p of ['privacy.html', 'terms.html']) {

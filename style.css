@@ -1,0 +1,42 @@
+@font-face { font-family: "Retro Gaming"; src: url("fonts/retro-gaming.ttf") format("truetype"); font-display: swap; }
+body { margin: 0; font-family: "Retro Gaming", Arial, Helvetica, sans-serif; background: #fff; color: #222; }
+nav { background: #333; padding: 12px 20px; }
+nav a { color: #fff; text-decoration: none; margin-right: 20px; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+h1 { text-align: center; margin-bottom: 8px; }
+.subtitle { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 28px; color: #555; font-size: 17px; }
+.activio { height: 30px; width: auto; border-radius: 6px; }
+.games { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+.game { display: block; width: 320px; max-width: 100%; text-align: center; color: #222; text-decoration: none; }
+.game img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #ccc; border-radius: 6px; display: block; }
+.game span { display: block; margin-top: 8px; font-size: 20px; font-weight: bold; }
+.new { color: #d00; font-style: normal; }
+.beta { color: #16a34a; font-style: normal; }
+.game:hover span { text-decoration: underline; }
+.info { max-width: 900px; margin: 0 auto; }
+.info p { font-size: 17px; line-height: 1.5; }
+.info img { width: 100%; height: auto; border: 1px solid #ccc; border-radius: 6px; display: block; }
+footer { max-width: 900px; margin: 40px auto 0; padding: 16px; border-top: 1px solid #ddd; text-align: center; color: #666; font-size: 14px; }
+footer a { color: #444; }
+.subtitle span { white-space: nowrap; }
+@media (max-width: 480px) {
+  nav { padding: 12px 16px; }
+  nav a { font-size: 14px; margin-right: 14px; }
+  .subtitle { font-size: 14px; }
+}
+.legal h2 { font-size: 20px; margin: 28px 0 8px; }
+.legal p, .legal li { font-size: 15px; line-height: 1.6; }
+.legal .updated { color: #777; font-size: 13px; text-align: center; margin-top: 0; }
+.legal a { color: #1d4ed8; }
+footer br + a, footer a + a { margin-top: 6px; }
+/* cards wiggle left and right on hover */
+.game img { transition: box-shadow .2s; }
+.game:hover, .game:focus-visible { animation: card-wiggle .9s ease-in-out infinite; }
+.game:hover img { box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+@keyframes card-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1.03); }
+  25% { transform: rotate(-2deg) scale(1.03); }
+  75% { transform: rotate(2deg) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) { .game:hover, .game:focus-visible { animation: none; } }

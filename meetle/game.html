@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetle daily word ladder</title>
+<meta name="claude:search" content="Meetle is a free daily word ladder game. Players change one letter at a time, making a real four-letter word at every step, to turn the day's starting word into MEET in as few steps as possible. It has a Daily puzzle, an Unlimited practice mode, a solver, an answer archive and a short animated how-to-play demo, styled in white and cobalt blue with a handshake logo.">
+<meta name="description" content="Meetle is a free daily word ladder. Change one letter at a time to turn today's word into MEET in as few steps as possible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Meetle","description":"A free daily word ladder to MEET."},{"@context":"https://schema.org","@type":"Organization","name":"Meetle"},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Meetle","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Meetle?","acceptedAnswer":{"@type":"Answer","text":"A free daily word ladder. You get one four-letter starting word and change one letter at a time, making a real word every step, until you reach MEET."}},{"@type":"Question","name":"How do I play?","acceptedAnswer":{"@type":"Answer","text":"Type a four-letter word that differs from the previous word in exactly one position and press Enter. Keep going until you reach MEET. You can use the on-screen keyboard or your own keyboard."}},{"@type":"Question","name":"What counts as a valid guess?","acceptedAnswer":{"@type":"Answer","text":"Any word in Meetle's dictionary of 2,222 common four-letter words that changes exactly one letter from the word above it. Letters stay in place: you can't rearrange them or add and remove letters."}},{"@type":"Question","name":"Why was my word rejected?","acceptedAnswer":{"@type":"Answer","text":"\"Not in word list\" means the word isn't in Meetle's dictionary. \"Not one letter different\" means it changed more or fewer than one letter from the previous word, which includes entering the same word again. Rejected entries don't count as guesses."}},{"@type":"Question","name":"Can I go back to a word I already used?","acceptedAnswer":{"@type":"Answer","text":"Yes. Revisiting an earlier word is allowed. It simply counts as another guess."}},{"@type":"Question","name":"Is there a guess limit? Can I lose?","acceptedAnswer":{"@type":"Answer","text":"No limit and no losing. The round ends when you reach MEET, however long that takes."}},{"@type":"Question","name":"How is my score worked out?","acceptedAnswer":{"@type":"Answer","text":"Each puzzle has a par: the fewest steps possible, found by searching the whole dictionary. Your score is extra guesses, the guesses you used minus par. Zero extra guesses is a perfect game. Any shortest route counts as par."}},{"@type":"Question","name":"What do the blue tiles mean?","acceptedAnswer":{"@type":"Answer","text":"A tile turns blue when its letter matches MEET in the same position. It shows how close a word is to MEET's letters, but it doesn't tell you which move is right."}},{"@type":"Question","name":"When does a new puzzle come out?","acceptedAnswer":{"@type":"Answer","text":"Every day at 08:00 UTC. Everyone in the world gets the same start word, and the Stats screen counts down to the next one."}},{"@type":"Question","name":"What's the difference between Daily and Unlimited?","acceptedAnswer":{"@type":"Answer","text":"Daily is the one shared puzzle and counts toward your stats and streak. Unlimited deals random practice ladders by difficulty, with undo, hints and give up, and never touches your stats."}},{"@type":"Question","name":"How do hints work?","acceptedAnswer":{"@type":"Answer","text":"In Unlimited, Hint adds the next word on a shortest path from where you are, as a guess. A puzzle solved with hints doesn't add to your visit streak."}},{"@type":"Question","name":"How do I share my result?","acceptedAnswer":{"@type":"Answer","text":"After you solve, press Copy results. The grid shows only which tiles were blue, never your words, so it's safe to post without spoiling anything."}},{"@type":"Question","name":"Where are my stats kept?","acceptedAnswer":{"@type":"Answer","text":"On your device, in your browser's local storage. There's no account. Clearing your browser data, private browsing, or switching devices starts your stats fresh."}},{"@type":"Question","name":"What does \"Share my results anonymously\" do?","acceptedAnswer":{"@type":"Answer","text":"When it's on, a solved Daily can send one anonymous record (puzzle, extra guesses, rejected entries, time) to build the Everyone chart. No account, cookie or IP is stored with it."}},{"@type":"Question","name":"Why are some ordinary words missing?","acceptedAnswer":{"@type":"Answer","text":"Meetle only keeps words that can actually reach MEET through other words. A few common words, like ACHE, ECHO and EDGE, can't, so they could never appear on a ladder."}},{"@type":"Question","name":"Can I see yesterday's answer?","acceptedAnswer":{"@type":"Answer","text":"Yes. Yesterday's Answer under the keyboard shows one shortest route, and the Answers page has every finished puzzle. Today's answer is never shown until the puzzle closes."}},{"@type":"Question","name":"How hard do puzzles get?","acceptedAnswer":{"@type":"Answer","text":"Easy puzzles have par 5 or fewer, Medium 6 to 7, Hard 8 or more. The hardest words in the dictionary need 10 steps."}},{"@type":"Question","name":"Any tips?","acceptedAnswer":{"@type":"Answer","text":"Work backward. Every ladder ends on BEET, FEET, MEAT, MEEK or MELT, so pick the one closest to your start and aim for it. Words like CARE, LINE and MATS have many neighbours and make good stepping stones."}}]},{"@context":"https://schema.org","@type":"HowTo","name":"How to play Meetle","step":[{"@type":"HowToStep","text":"Read the starting word in the first row."},{"@type":"HowToStep","text":"Type a four-letter word that changes exactly one letter and press Enter."},{"@type":"HowToStep","text":"Watch for blue tiles, which match MEET in the same position."},{"@type":"HowToStep","text":"Keep going until you reach MEET in as few steps as possible."}]}]</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1424);
+--ink:light-dark(#13203b,#eef2fb);
+--mute:light-dark(#5a6680,#a3aec6);
+--line:light-dark(#d6dbe6,#2b3652);
+--tile:light-dark(#ffffff,#16203a);
+--tileb:light-dark(#c9d0de,#34415f);
+--soft:light-dark(#f1f4f9,#141d33);
+--blue:light-dark(#2256e8,#3d72ff);
+--blued:light-dark(#173fb3,#2c5ae0);
+--band:light-dark(#2256e8,#1a3a9c);
+--coral:#ff6a4d;
+--tipbg:light-dark(#13203b,#eef2fb);--tipink:light-dark(#fff,#13203b);
+--r:12px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--blue);font-weight:700}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:900}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.narrow{max-width:760px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,64px)}
+.scroll{overflow-x:auto}
+/* header */
+header.top{background:var(--band);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:900;font-size:24px;margin-right:auto}
+.logo svg{width:38px;height:38px;flex:none}
+nav.main{display:flex;gap:4px}
+nav.main a,.burger{color:#fff;text-decoration:none;font-weight:800;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover,.burger:hover{background:rgb(255 255 255/.14)}
+.burger{background:none;border:0;padding:10px}
+.burger svg{width:24px;height:24px}
+#menu{position:absolute;right:max(16px,4vw);top:60px;z-index:30;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgb(0 0 0/.18);padding:8px;min-width:220px;display:grid}
+#menu[hidden]{display:none}
+#menu a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:700}
+#menu a:hover{background:var(--soft)}
+@media(max-width:620px){nav.main .opt{display:none}}
+.hero{text-align:center;padding:18px 0 26px}
+.hero h1{font-size:clamp(26px,5vw,40px);display:inline-flex;align-items:center;gap:10px;margin:0}
+.hero p{margin:6px 0 0;opacity:.9}
+.wave{width:34px;height:34px;flex:none;transform-origin:70% 90%;animation:wave 2.4s ease-in-out 1s 2}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
+/* game */
+.game{padding:22px 0 10px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.plabel{font-weight:900;font-size:20px;letter-spacing:.02em;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--soft);color:var(--mute)}
+.pill b{color:var(--blue)}
+.boardwrap{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+.board{display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:16px;outline:none}
+.board:focus-visible{outline:3px solid var(--coral)}
+.row{display:grid;grid-template-columns:repeat(4,var(--ts,clamp(50px,14vw,62px)));gap:8px}
+.tile{aspect-ratio:1;display:grid;place-items:center;border-radius:var(--r);border:2px solid var(--tileb);background:var(--tile);font-weight:900;font-size:calc(var(--ts,clamp(50px,14vw,62px))*.5);text-transform:uppercase;transition:background .25s,border-color .25s,color .25s,transform .12s}
+.tile.hit{background:var(--blue);border-color:var(--blue);color:#fff}
+.row.lock .tile:not(.hit){background:var(--soft)}
+.row.entry .tile.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.row.entry .tile.fill{border-color:var(--mute)}
+.tile.pop{animation:pop .12s}
+@keyframes pop{50%{transform:scale(1.1)}}
+.row.land .tile{animation:land .38s both}
+.row.land .tile:nth-child(2){animation-delay:.05s}.row.land .tile:nth-child(3){animation-delay:.1s}.row.land .tile:nth-child(4){animation-delay:.15s}
+@keyframes land{0%{transform:scale(.85);opacity:.4}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+.row.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.tile.pulse{animation:pulse .7s 2}
+@keyframes pulse{50%{box-shadow:0 0 0 5px var(--coral)}}
+.tip{position:absolute;top:-8px;left:50%;transform:translate(-50%,-100%);background:var(--tipbg);color:var(--tipink);font-weight:800;padding:8px 14px;border-radius:99px;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:5}
+.tip.on{opacity:1}
+.kb{display:grid;gap:7px;width:min(100%,520px);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.kr{display:flex;gap:5px;justify-content:center}
+.key{flex:1 1 0;max-width:46px;height:54px;border:0;border-radius:8px;background:var(--soft);font-weight:800;font-size:17px;display:grid;place-items:center;padding:0;box-shadow:inset 0 -2px 0 var(--line)}
+.key:active{transform:translateY(1px);box-shadow:none}
+.key.wide{max-width:72px;flex-grow:1.6;font-size:13px}
+.key.enter{background:var(--blue);color:#fff;box-shadow:inset 0 -2px 0 var(--blued)}
+.key svg{width:24px;height:24px}
+.kb[aria-disabled=true]{opacity:.45;pointer-events:none}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}
+.links button,.links a{background:none;border:0;color:var(--blue);font-weight:800;padding:10px 10px;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-size:16px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btn{border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:800;border-radius:99px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:800}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.done{background:var(--soft);border-radius:16px;padding:14px 18px;text-align:center;max-width:420px}
+.done p{margin:0 0 8px}
+/* share row */
+.sharerow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 0 20px}
+.sharerow a,.sharerow button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.hr{border:0;border-top:1px solid var(--line);margin:0}
+/* sections */
+.nums{background:var(--band);color:#fff}
+.nums .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+.nums b{display:block;font-size:clamp(40px,6vw,60px);line-height:1;font-weight:900}
+.nums span{font-weight:700;opacity:.92}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:16px;padding:20px}
+.card h3{margin-bottom:.3em}
+.card p{margin:0;color:var(--mute)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,48px);align-items:start}
+.ladder{display:flex;flex-direction:column;gap:6px;--ts:40px}
+.ladder .row{gap:5px}
+.ladder .tile{border-radius:8px;border-width:2px}
+details.faq{border-bottom:1px solid var(--line)}
+details.faq summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:17px;list-style-position:outside}
+details.faq div{padding:0 0 14px;color:var(--mute)}
+.quiz{background:var(--soft);border-radius:16px;padding:18px 20px}
+.qline{font-size:24px;font-weight:900;letter-spacing:.03em}
+.qline .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--ink);text-align:center}
+.qline u{text-decoration-thickness:3px;text-underline-offset:4px;color:var(--blue)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.choice{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 18px;min-height:48px;font-weight:900;font-size:18px}
+.choice:disabled{opacity:.6;cursor:default}
+.qmsg{font-weight:700;min-height:1.5em;margin:0}
+.qexp{margin-top:8px}
+footer{background:light-dark(#13203b,#070b16);color:#eef2fb;margin-top:0}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:24px}
+footer h3{font-size:15px;opacity:.75}
+footer a{color:#eef2fb;font-weight:600;text-decoration:none;display:block;padding:5px 0}
+footer a:hover{text-decoration:underline}
+footer small{display:block;opacity:.7;margin-top:24px}
+/* pages */
+.page{padding-block:clamp(28px,4vw,56px)}
+.page h1{font-size:clamp(32px,5vw,48px)}
+.lead{font-size:18px;color:var(--mute);max-width:68ch}
+.prose{max-width:70ch}
+.prose h2{margin-top:1.4em;font-size:26px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.brow .bt{height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.brow .bf{height:100%;background:var(--blue);border-radius:6px;min-width:3px}
+.brow.me .bf{background:var(--coral)}
+.brow .bv{color:var(--mute);font-size:14px}
+.field{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.field label{display:grid;gap:4px;font-weight:800;font-size:14px}
+.field input{border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--bg);color:var(--ink);text-transform:uppercase;width:9em}
+.field input.long{width:16em;text-transform:none}
+.msg{font-weight:700;color:var(--mute);min-height:1.5em}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.route{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:800;letter-spacing:.02em}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--soft)}
+.tag.Easy{background:#dff5e6;color:#15603a}.tag.Medium{background:#fff1cc;color:#7a5200}.tag.Hard{background:#ffe0d9;color:#9a2a12}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.arch a{display:flex;justify-content:space-between;gap:8px;background:var(--soft);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.arch a span{color:var(--mute);font-weight:600}
+.box{background:var(--soft);border-radius:16px;padding:18px 20px;margin-block:16px}
+.steps{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;align-items:center}
+.step.sol{grid-template-columns:auto minmax(0,1fr)}
+.opts{display:flex;flex-wrap:wrap;gap:4px}
+.opts span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:800;font-size:14px}
+.opts span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fm div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.fm b{display:block;margin-bottom:4px}
+/* dialogs */
+dialog{border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink);width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 24px 80px rgb(0 0 0/.3)}
+dialog::backdrop{background:rgb(8 14 30/.55)}
+.dlg{padding:22px 22px 24px;position:relative}
+.dlg h2{font-size:28px;padding-right:40px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:var(--soft);border-radius:99px;font-size:20px;font-weight:900;display:grid;place-items:center}
+@media(max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:92%}}
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin:12px 0 18px}
+.counters b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.counters span{font-size:13px;color:var(--mute);font-weight:700}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:99px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;border-radius:99px;padding:6px 14px;min-height:38px;font-weight:800}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.switch{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-weight:800}
+.switch input{width:22px;height:22px;accent-color:var(--blue);flex:none;margin-top:2px}
+.note{font-size:14px;color:var(--mute)}
+.count{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums}
+.grid-share{display:inline-grid;gap:3px;margin:8px 0}
+.grid-share div{display:flex;gap:3px}
+.grid-share i{width:20px;height:20px;border-radius:4px;background:var(--tileb)}
+.grid-share i.h{background:var(--blue)}
+.minipath{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 14px;--ts:26px;margin:8px 0}
+.minipath .row{gap:3px}.minipath .tile{border-radius:5px;border-width:1px;font-size:14px}
+.copybox{width:100%;min-height:150px;margin-top:8px;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--soft);color:var(--ink);font:14px/1.3 ui-monospace,monospace}
+.res-head{font-size:15px;font-weight:900;color:var(--blue);letter-spacing:.04em}
+.big{font-size:24px;font-weight:900;margin:2px 0 6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tipbg);color:var(--tipink);padding:10px 18px;border-radius:99px;font-weight:800;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+/* demo */
+.demo .stage{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;padding:22px 0 6px;--ts:48px}
+.demo .cap{min-height:3.2em;font-size:17px;font-weight:700;text-align:center;margin:8px 0 0}
+.demo .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--blue);width:22px}
+.target{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:900;border-radius:99px;padding:6px 18px;font-size:22px;letter-spacing:.12em}
+.demo .logo-big svg{width:96px;height:96px}
+.enterpill{background:var(--blue);color:#fff;font-weight:900;border-radius:8px;padding:6px 14px;font-size:14px;transition:transform .1s}
+.enterpill.press{transform:scale(.9);background:var(--coral)}
+.scorecard{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--soft);border-radius:16px;padding:16px 20px;animation:slide .4s both}
+@keyframes slide{from{transform:translateY(20px);opacity:0}}
+.scorecard dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin:0;font-weight:800}
+.scorecard dd{margin:0;color:var(--blue)}
+.demo .quiz{width:100%}
+.rain{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.rain span{position:absolute;top:-60px;font-size:34px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(calc(100vh + 80px)) rotate(var(--rot))}}
+.loading{text-align:center;padding:40px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="logo" href="#" aria-label="Meetle home"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#fff"/><path d="M3 30l11-9 9 13-11 9z" fill="#ff6a4d"/><path d="M61 30l-11-9-9 13 11 9z" fill="#13203b"/><path d="M18 25l9-4c3-1 6-1 8 1l13 4-5 11-5 3-12-6z" fill="#8fb0ff"/><path d="M46 24l-11-2c-3 0-5 0-7 2l-6 5c-2 2 0 5 3 4l6-3 12 9c2 2 5 0 4-2 2 1 5-1 4-3 2 0 4-2 2-4z" fill="#2256e8"/><path d="M31 32l9 7m-5-11l9 7m-13-1l8 6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Meetle</span></a>
+  <nav class="main" aria-label="Main">
+   <a href="#unlimited">Unlimited</a>
+   <a href="#answers" class="opt">Answers</a>
+   <a href="#more-games" class="opt">More games</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div id="menu" hidden>
+   <a href="#">Daily puzzle</a><a href="#unlimited">Unlimited</a><a href="#answers">Answers</a><a href="#solver">Word ladder solver</a><a href="#guide">Guide</a><a href="#faq">FAQ</a><a href="#more-games">More games</a><a href="#about">About</a>
+  </div>
+ </div>
+</header>
+
+<main id="app">
+
+<!-- DAILY -->
+<section data-view="daily">
+ <div class="top" style="background:var(--band);color:#fff"><div class="wrap hero">
+  <h1>Meetle: daily word ladder <svg class="wave" viewBox="0 0 40 40" aria-hidden="true"><g fill="#ffd2c7" stroke="#ff6a4d" stroke-width="2" stroke-linejoin="round"><rect x="14" y="6" width="5" height="18" rx="2.5"/><rect x="19.5" y="4" width="5" height="20" rx="2.5"/><rect x="25" y="6" width="5" height="18" rx="2.5"/><rect x="30" y="10" width="4.5" height="15" rx="2.25"/><path d="M14 20c-3-4-7-3-6 0l5 8c2 4 5 8 11 8 7 0 10-4 10-10v-4H14z"/></g><path d="M5 9c1-3 3-5 6-6M3 15c0-2 1-4 2-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></h1>
+  <p>Change one letter at a time until you reach MEET.</p>
+ </div></div>
+ <div class="wrap game" id="dgame">
+  <div class="plabel" id="dlabel"><span>Loading today's puzzle…</span></div>
+  <div class="boardwrap"><div class="tip" id="dtip" role="status" aria-live="polite"></div><div class="board" id="dboard" tabindex="0" aria-label="Game board. Type a four-letter word and press Enter."></div></div>
+  <div id="ddone"></div>
+  <div class="kb" id="dkb"></div>
+  <div class="links"><button id="dyest">Yesterday's Answer</button><button data-open="stats">Stats</button><button data-open="demo">How to Play</button></div>
+ </div>
+ <div class="wrap"><div class="sharerow" id="sharerow"></div></div>
+ <hr class="hr">
+ <div class="wrap band split">
+  <div class="prose">
+   <h2>What is Meetle?</h2>
+   <p>Meetle is a word ladder with a fixed finish line. Every day you get one four-letter starting word. Change one letter at a time, making a real word at every step, until you reach <b>MEET</b>.</p>
+   <p>The shortest possible ladder is the day's <b>par</b>. You can take as many steps as you like and you can't lose. Your score is how many extra guesses you needed beyond par, so zero is perfect.</p>
+   <p>Everyone gets the same puzzle, it changes at <span class="resetlocal">08:00 UTC</span>, and it takes about a minute.</p>
+  </div>
+  <div><h3>Today's finishing words</h3><p class="note">Every ladder ends on one of these five, one letter from MEET.</p><div class="ladder" id="ringladder"></div></div>
+ </div>
+ <div class="nums band"><div class="wrap grid">
+  <div><b id="n-words">2,200+</b><span>valid four-letter words</span></div>
+  <div><b>1</b><span>new puzzle every day</span></div>
+  <div><b id="n-max">10</b><span>steps on the hardest day</span></div>
+  <div><b>100%</b><span>free, with no account</span></div>
+ </div></div>
+ <div class="wrap band split">
+  <div class="prose">
+   <h2>How to play</h2>
+   <ol>
+    <li>Today's starting word sits in the first row.</li>
+    <li>Type a four-letter word that changes exactly one letter, then press Enter.</li>
+    <li>Tiles turn blue when a letter matches MEET in the same spot.</li>
+    <li>Keep going until you land on MEET. Fewer steps is better.</li>
+   </ol>
+   <p><button class="btn" data-open="demo">Watch the 30-second demo</button></p>
+   <details class="faq"><summary>Demo transcript</summary><div>
+    <p>Turn the starting word into MEET by changing one letter at a time. We start from FULL. Jumping straight to MEET is rejected, because it changes more than one letter. FUEL works: only the third letter changed, and it's a real word.</p>
+    <p>FEEL, then FEET, then MEET. Tiles fill in blue when a letter is already in the right spot for MEET. That ladder took 4 steps and par is 4, so it scores zero extra guesses. Your share grid shows the colours, never the words.</p>
+   </div></details>
+  </div>
+  <div><h3>Example: FULL to MEET in four</h3><div class="ladder" id="exladder"></div></div>
+ </div>
+ <div class="wrap band" style="padding-top:0">
+  <h2>Why play Meetle</h2>
+  <div class="cards">
+   <div class="card"><h3>One minute a day</h3><p>Most ladders take four to six steps. It fits in a coffee queue.</p></div>
+   <div class="card"><h3>No way to lose</h3><p>No timer, no lives, no guess cap. Wander as far as you need.</p></div>
+   <div class="card"><h3>Real vocabulary</h3><p>Every daily puzzle can be solved at par with words you already know.</p></div>
+   <div class="card"><h3>Same puzzle for everyone</h3><p>Compare scores with friends without spoiling a single word.</p></div>
+   <div class="card"><h3>Practice without limits</h3><p>Unlimited mode deals fresh ladders with hints, undo and give up.</p></div>
+   <div class="card"><h3>Private by default</h3><p>No account and no sign-up. Your stats stay on your device.</p></div>
+  </div>
+ </div>
+ <div class="wrap band split" style="padding-top:0">
+  <div><h2>Try a two-move example</h2><div class="quiz" id="homequiz"><noscript><p class="qline">BELT → MELT → MEET</p></noscript></div></div>
+  <div><h2>Questions</h2><div id="homefaq"><details class="faq"><summary>Why was my word rejected?</summary><div><p>&quot;Not in word list&quot; means the word isn&#x27;t in Meetle&#x27;s dictionary. &quot;Not one letter different&quot; means it changed more or fewer than one letter from the previous word, which includes entering the same word again. Rejected entries don&#x27;t count as guesses.</p></div></details><details class="faq"><summary>How is my score worked out?</summary><div><p>Each puzzle has a par: the fewest steps possible, found by searching the whole dictionary. Your score is extra guesses, the guesses you used minus par. Zero extra guesses is a perfect game. Any shortest route counts as par.</p></div></details><details class="faq"><summary>When does a new puzzle come out?</summary><div><p>Every day at 08:00 UTC. Everyone in the world gets the same start word, and the Stats screen counts down to the next one.</p></div></details><details class="faq"><summary>Where are my stats kept?</summary><div><p>On your device, in your browser&#x27;s local storage. There&#x27;s no account. Clearing your browser data, private browsing, or switching devices starts your stats fresh.</p></div></details></div><p><a href="#faq">All questions</a></p></div>
+ </div>
+</section>
+
+<!-- UNLIMITED -->
+<section data-view="unlimited" hidden>
+ <div style="background:var(--band);color:#fff"><div class="wrap hero"><h1>Meetle Unlimited</h1><p>Practise as many ladders as you like. Nothing here touches your daily stats.</p></div></div>
+ <div class="wrap game">
+  <div class="chips" role="group" aria-label="Difficulty" id="uchips"></div>
+  <div class="plabel" id="ulabel"></div>
+  <div class="boardwrap"><div class="tip" id="utip" role="status" aria-live="polite"></div><div class="board" id="uboard" tabindex="0" aria-label="Unlimited board. Type a four-letter word and press Enter."></div></div>
+  <div class="ctrls"><button class="btn ghost" id="uundo">Undo</button><button class="btn ghost" id="uhint">Hint</button><button class="btn ghost" id="ugive">Give up</button></div>
+  <div id="udone"></div>
+  <div class="kb" id="ukb"></div>
+  <div class="links"><a href="#">Daily</a><button id="unew">New puzzle</button><button data-open="stats">Stats</button><button data-open="demo">How to Play</button></div>
+  <p class="note" id="ustreak"></p>
+ </div>
+</section>
+
+<!-- ANSWERS -->
+<section data-view="answers" hidden><div class="wrap page" id="answers"></div></section>
+<section data-view="answer" hidden><div class="wrap page" id="answer"></div></section>
+
+<!-- SOLVER -->
+<section data-view="solver" hidden><div class="wrap page">
+ <h1>Word ladder solver</h1>
+ <p class="lead">Find the shortest ladder between any two words in Meetle's dictionary. The solver lists up to 20 shortest routes. Today's puzzle stays locked until it closes.</p>
+ <form id="solveform" class="field" autocomplete="off">
+  <label>From<input id="sfrom" maxlength="4" required></label>
+  <label>To<input id="sto" maxlength="4" value="MEET" required></label>
+  <button class="btn">Solve</button>
+ </form>
+ <p class="msg" id="smsg" role="status"></p>
+ <div id="sout"></div>
+</div></section>
+
+<!-- GUIDE -->
+<section data-view="guide" hidden><div class="wrap page">
+ <h1>The Meetle guide</h1>
+ <p class="lead">Everything about how Meetle works, how it's scored, and how to get better at reaching MEET in fewer steps.</p>
+ <div class="split">
+  <div class="prose">
+   <h2>The rules</h2>
+   <p>A word ladder is a chain of four-letter words where each word differs from the one before it in exactly one position. Meetle gives you the first word. The last word is always MEET.</p>
+   <ul><li>Every step must be a word in Meetle's dictionary.</li><li>Every step changes exactly one letter. Letters never move, and you can't add or remove one.</li><li>You may revisit a word you've already used. It just counts as another guess.</li><li>There's no guess limit and no way to lose.</li></ul>
+   <h2>A worked example</h2>
+   <p>Day 1 starts from NEED, par 3. There's only one shortest route: change N to F for FEED, D to T for FEET, then F to M for MEET. Playing DEED first also works, but it takes four guesses, which is one extra.</p>
+  </div>
+  <div><h3>NEED to MEET in three</h3><div class="ladder" id="gladder"></div><h3 style="margin-top:24px">Try it</h3><div class="quiz" id="guidequiz"></div></div>
+ </div>
+ <div class="prose">
+  <h2>How scoring works</h2>
+  <p>Par is the true minimum number of steps, found by a breadth-first search over the whole dictionary. Your score is <b>extra guesses</b>: the guesses you used minus par. Rejected entries aren't guesses and don't count against you. Several puzzles have more than one shortest route, and any of them scores par.</p>
+  <h2>Strategy: work backward from the ring</h2>
+  <p>Every ladder ends on one of MEET's five neighbours. That ring is small, so the final steps are often forced. Pick the ring word that looks closest to your start and aim for it.</p>
+ </div>
+ <div class="box"><table><thead><tr><th>Ring word</th><th>Neighbours</th><th>Change to MEET</th></tr></thead><tbody id="gring"></tbody></table></div>
+ <div class="split">
+  <div><h2>Hub words</h2><p class="note">The best-connected words. Reach one and you have plenty of options.</p><div class="scroll"><table><thead><tr><th>Word</th><th>Neighbours</th><th>Par</th></tr></thead><tbody id="ghubs"></tbody></table></div></div>
+  <div><h2>Dead ends</h2><p id="gdead"></p></div>
+ </div>
+ <div class="split" style="margin-top:24px">
+  <div><h2>Par across the dictionary</h2><p class="note" id="gavg"></p><div class="bars" id="gpar"></div></div>
+  <div><h2>Difficulty by first letter</h2><p class="note">Average par for words starting with each letter (letters with at least five words).</p><div class="bars" id="gletters"></div></div>
+ </div>
+ <div class="prose">
+  <h2>Difficulty labels</h2>
+  <p><span class="tag Easy">Easy</span> par 5 or fewer · <span class="tag Medium">Medium</span> par 6 to 7 · <span class="tag Hard">Hard</span> par 8 or more. The same scale labels the Unlimited chips, the answer archive and every answer page.</p>
+  <h2>A short history</h2>
+  <p>Lewis Carroll invented the word ladder around Christmas 1877 and called it Doublets. He published puzzles like "turn HEAD into TAIL" in Vanity Fair two years later. Meetle keeps his rules and fixes the finish at MEET.</p>
+ </div>
+</div></section>
+
+<!-- FAQ -->
+<section data-view="faq" hidden><div class="wrap page narrow">
+ <h1>Frequently asked questions</h1>
+ <details class="faq"><summary>What is Meetle?</summary><div><p>A free daily word ladder. You get one four-letter starting word and change one letter at a time, making a real word every step, until you reach MEET.</p></div></details><details class="faq"><summary>How do I play?</summary><div><p>Type a four-letter word that differs from the previous word in exactly one position and press Enter. Keep going until you reach MEET. You can use the on-screen keyboard or your own keyboard.</p></div></details><details class="faq"><summary>What counts as a valid guess?</summary><div><p>Any word in Meetle&#x27;s dictionary of 2,222 common four-letter words that changes exactly one letter from the word above it. Letters stay in place: you can&#x27;t rearrange them or add and remove letters.</p></div></details><details class="faq"><summary>Why was my word rejected?</summary><div><p>&quot;Not in word list&quot; means the word isn&#x27;t in Meetle&#x27;s dictionary. &quot;Not one letter different&quot; means it changed more or fewer than one letter from the previous word, which includes entering the same word again. Rejected entries don&#x27;t count as guesses.</p></div></details><details class="faq"><summary>Can I go back to a word I already used?</summary><div><p>Yes. Revisiting an earlier word is allowed. It simply counts as another guess.</p></div></details><details class="faq"><summary>Is there a guess limit? Can I lose?</summary><div><p>No limit and no losing. The round ends when you reach MEET, however long that takes.</p></div></details><details class="faq"><summary>How is my score worked out?</summary><div><p>Each puzzle has a par: the fewest steps possible, found by searching the whole dictionary. Your score is extra guesses, the guesses you used minus par. Zero extra guesses is a perfect game. Any shortest route counts as par.</p></div></details><details class="faq"><summary>What do the blue tiles mean?</summary><div><p>A tile turns blue when its letter matches MEET in the same position. It shows how close a word is to MEET&#x27;s letters, but it doesn&#x27;t tell you which move is right.</p></div></details><details class="faq"><summary>When does a new puzzle come out?</summary><div><p>Every day at 08:00 UTC. Everyone in the world gets the same start word, and the Stats screen counts down to the next one.</p></div></details><details class="faq"><summary>What&#x27;s the difference between Daily and Unlimited?</summary><div><p>Daily is the one shared puzzle and counts toward your stats and streak. Unlimited deals random practice ladders by difficulty, with undo, hints and give up, and never touches your stats.</p></div></details><details class="faq"><summary>How do hints work?</summary><div><p>In Unlimited, Hint adds the next word on a shortest path from where you are, as a guess. A puzzle solved with hints doesn&#x27;t add to your visit streak.</p></div></details><details class="faq"><summary>How do I share my result?</summary><div><p>After you solve, press Copy results. The grid shows only which tiles were blue, never your words, so it&#x27;s safe to post without spoiling anything.</p></div></details><details class="faq"><summary>Where are my stats kept?</summary><div><p>On your device, in your browser&#x27;s local storage. There&#x27;s no account. Clearing your browser data, private browsing, or switching devices starts your stats fresh.</p></div></details><details class="faq"><summary>What does &quot;Share my results anonymously&quot; do?</summary><div><p>When it&#x27;s on, a solved Daily can send one anonymous record (puzzle, extra guesses, rejected entries, time) to build the Everyone chart. No account, cookie or IP is stored with it.</p></div></details><details class="faq"><summary>Why are some ordinary words missing?</summary><div><p>Meetle only keeps words that can actually reach MEET through other words. A few common words, like ACHE, ECHO and EDGE, can&#x27;t, so they could never appear on a ladder.</p></div></details><details class="faq"><summary>Can I see yesterday&#x27;s answer?</summary><div><p>Yes. Yesterday&#x27;s Answer under the keyboard shows one shortest route, and the Answers page has every finished puzzle. Today&#x27;s answer is never shown until the puzzle closes.</p></div></details><details class="faq"><summary>How hard do puzzles get?</summary><div><p>Easy puzzles have par 5 or fewer, Medium 6 to 7, Hard 8 or more. The hardest words in the dictionary need 10 steps.</p></div></details><details class="faq"><summary>Any tips?</summary><div><p>Work backward. Every ladder ends on BEET, FEET, MEAT, MEEK or MELT, so pick the one closest to your start and aim for it. Words like CARE, LINE and MATS have many neighbours and make good stepping stones.</p></div></details>
+ <h2 style="margin-top:32px">Try a two-move example</h2><div class="quiz" id="faqquiz"></div>
+</div></section>
+
+<section data-view="about" hidden><div class="wrap page prose">
+ <h1>About Meetle</h1>
+ <p class="lead">Meetle is a free daily word ladder. One start word, one letter at a time, always ending at MEET.</p>
+ <p>It's built to be quick, fair and private. Every daily puzzle can be solved at par using everyday words. The game runs entirely in your browser: the dictionary, the checks and the shortest-path search all happen on your device, so there is no network round trip per guess and it keeps working offline once loaded.</p>
+ <p>Meetle's dictionary has <span class="nwords">2,222</span> words. It started from the public-domain ENABLE word list, kept common four-letter words by web frequency, removed offensive terms and stray abbreviations, and then kept only words that can actually reach MEET.</p>
+ <p>The game engine follows the same small set of functions as the MIT-licensed open-source word-ladder engine published for Poople (build the dictionary, list neighbours, check one-letter steps, breadth-first shortest paths). Meetle's text, art and word list are its own.</p>
+ <p><a href="#changelog">Changelog</a> · <a href="#support">Support &amp; feedback</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></p>
+</div></section>
+
+<section data-view="more-games" hidden><div class="wrap page prose">
+ <h1>More games</h1>
+ <p class="lead">Sister games will live here. For now, there's the Daily puzzle and Unlimited practice.</p>
+ <p><a class="btn" href="#">Play today's Meetle</a> <a class="btn ghost" href="#unlimited">Play Unlimited</a></p>
+</div></section>
+
+<section data-view="changelog" hidden><div class="wrap page prose">
+ <h1>Changelog</h1>
+ <h2>Version 1.0</h2>
+ <ul><li>Daily puzzle, changing at 08:00 UTC, with the 30-day launch calendar.</li><li>Unlimited mode with difficulty chips, undo, hints, give up and challenge links.</li><li>First-visit demo that doubles as How to Play.</li><li>Stats, share grid, Yesterday's Answer, answer archive and solver.</li></ul>
+</div></section>
+
+<section data-view="support" hidden><div class="wrap page prose">
+ <h1>Support &amp; feedback</h1>
+ <p class="lead">Found a word that should be valid, or one that shouldn't? A puzzle that felt unfair?</p>
+ <p>A feedback address will be listed here at launch. Until then, the most useful report names the puzzle number, the word, and what you expected to happen.</p>
+ <p>Lost your stats? They live in your browser's local storage, so clearing site data, using private browsing, or switching devices starts them fresh.</p>
+</div></section>
+
+<section data-view="privacy" hidden><div class="wrap page prose">
+ <h1>Privacy policy</h1>
+ <p class="lead">Meetle has no accounts and stores your game on your own device.</p>
+ <h2>What's stored on your device</h2>
+ <table><tbody>
+  <tr><td><code>meetle.guesses</code></td><td>Today's words, so a refresh doesn't lose your progress.</td></tr>
+  <tr><td><code>meetle.dateLastPlayed</code></td><td>When you last played the Daily, to know when to start fresh.</td></tr>
+  <tr><td><code>meetle.stats</code></td><td>Wins, extra guesses, streaks and your distribution.</td></tr>
+  <tr><td><code>meetle.introSeen</code></td><td>Whether you've closed the first-visit demo.</td></tr>
+  <tr><td><code>meetle.shareAnon</code></td><td>Your choice about anonymous result sharing.</td></tr>
+  <tr><td><code>meetle.session</code></td><td>Rejected-entry count and start time for today's puzzle.</td></tr>
+ </tbody></table>
+ <h2>Anonymous results</h2>
+ <p>With "Share my results anonymously" on, a solved Daily can send one record: puzzle number, extra guesses, rejected entries and solve time. No account, cookie or IP address is stored with it. This build has no results server connected, so nothing is sent.</p>
+ <h2>Analytics and ads</h2>
+ <p>There are no ads and no third-party trackers in the game.</p>
+</div></section>
+
+<section data-view="terms" hidden><div class="wrap page prose">
+ <h1>Terms of service</h1>
+ <p class="lead">Meetle is free to play for personal use.</p>
+ <p>The game is provided as is, without warranty. Puzzles, word lists and text are Meetle's own; please don't republish the daily puzzle schedule ahead of time. Sharing your result grid is encouraged.</p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap band">
+ <div class="cols">
+  <div><h3>Play</h3><a href="#">Daily puzzle</a><a href="#unlimited">Unlimited</a><a href="#answers">Answers</a><a href="#solver">Solver</a></div>
+  <div><h3>Resources</h3><a href="#about">About</a><a href="#guide">Guide</a><a href="#faq">FAQ</a><a href="#changelog">Changelog</a><a href="#support">Support &amp; feedback</a><a href="#more-games">More games</a></div>
+  <div><h3>Legal</h3><a href="#privacy">Privacy policy</a><a href="#terms">Terms of service</a></div>
+  <div><h3>Language</h3><p style="margin:5px 0">English</p></div>
+ </div>
+ <small>Meetle · a daily word ladder to MEET · word ladders were invented by Lewis Carroll in 1877.</small>
+</div></footer>
+
+<!-- dialogs -->
+<dialog id="d-demo" class="demo" aria-labelledby="demo-t"><div class="dlg">
+ <button class="x" data-close aria-label="Close">✕</button>
+ <h2 id="demo-t">How to play Meetle</h2>
+ <div class="stage" id="dstage"></div>
+ <p class="cap" id="dcap" aria-live="polite"></p>
+ <div class="foot"><button class="btn ghost" id="dskip">Skip</button><div class="dots" id="ddots" aria-hidden="true"></div><button class="btn" id="dnext">Next</button></div>
+</div></dialog>
+<dialog id="d-stats" aria-labelledby="stats-t"><div class="dlg" id="statsbody"></div></dialog>
+<dialog id="d-result" aria-labelledby="res-t"><div class="dlg" id="resbody"></div></dialog>
+<dialog id="d-yest" aria-labelledby="yest-t"><div class="dlg" id="yestbody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA={"words":["ABBA","ACES","ACID","ACTA","ACTS","ADDS","AEON","AERO","AFAR","AGAR","AGED","AGER","AGES","AHEM","AIDE","AIDS","AIMS","AIRS","AIRY","AKIN","ALAN","ALAS","ALBA","ALEC","ALES","ALFA","ALMA","ALMS","ALPS","ALUM","AMEN","AMID","AMIE","AMIN","AMIR","AMIS","AMPS","ANEW","ANON","ANTE","ANTI","ANTS","APES","APEX","ARCH","ARCO","ARCS","AREA","ARES","ARIA","ARID","ARMS","ARMY","ARTS","ARTY","ASKS","ASPS","ATES","ATOM","ATOP","AUNT","AURA","AVER","AVES","AVID","AWAY","AWRY","AXEL","AXES","AXIS","AXON","AYES","BAAL","BABE","BABU","BABY","BACH","BACK","BADE","BAGS","BAHT","BAIL","BAIT","BAKE","BALD","BALE","BALK","BALL","BALM","BAND","BANE","BANG","BANK","BANS","BARB","BARD","BARE","BARF","BARK","BARM","BARN","BARS","BASE","BASH","BASK","BASS","BAST","BATE","BATH","BATS","BATT","BAUD","BAYS","BEAD","BEAK","BEAM","BEAN","BEAR","BEAT","BEAU","BECK","BEDS","BEEF","BEEN","BEEP","BEER","BEES","BEET","BEGS","BELL","BELT","BEND","BENE","BENS","BENT","BERG","BEST","BETA","BETH","BETS","BIAS","BIBB","BIBS","BICE","BIDS","BIER","BIFF","BIKE","BILE","BILL","BIND","BINS","BIOS","BIRD","BIRR","BITE","BITS","BLED","BLEW","BLIP","BLOB","BLOC","BLOT","BLOW","BLUE","BLUR","BOAR","BOAS","BOAT","BOBS","BOCK","BODE","BODY","BOGS","BOIL","BOLA","BOLD","BOLL","BOLT","BOMB","BOND","BONE","BONG","BONY","BOOK","BOOM","BOON","BOOS","BOOT","BORA","BORE","BORN","BOSH","BOSS","BOTH","BOTS","BOTT","BOUT","BOWL","BOWS","BOYS","BRAD","BRAG","BRAN","BRAS","BRAT","BRAY","BRED","BREE","BREW","BRIE","BRIG","BRIM","BRIN","BRIO","BRIT","BROS","BROW","BRUT","BUCK","BUDS","BUFF","BUGS","BULB","BULK","BULL","BUMP","BUMS","BUNK","BUNN","BUNS","BUNT","BUOY","BURG","BURL","BURN","BURP","BURR","BURY","BUSH","BUSS","BUST","BUSY","BUTE","BUYS","BYTE","CABS","CADE","CAFE","CAGE","CAIN","CAKE","CALF","CALL","CALM","CAME","CAMP","CAMS","CANE","CANS","CANT","CAPE","CAPO","CAPS","CARB","CARD","CARE","CARL","CARP","CARR","CARS","CART","CASA","CASE","CASH","CASK","CAST","CATE","CATS","CAVE","CELL","CELS","CELT","CENT","CESS","CHAD","CHAM","CHAO","CHAP","CHAR","CHAT","CHEF","CHEW","CHEZ","CHIA","CHIC","CHIN","CHIP","CHIT","CHOP","CHOW","CHUB","CHUM","CIAO","CINE","CITE","CITY","CLAD","CLAM","CLAN","CLAP","CLAW","CLAY","CLEF","CLIP","CLOG","CLOT","CLUB","CLUE","COAL","COAT","COAX","COBB","COCA","COCO","CODA","CODE","COED","COGS","COHO","COIL","COIN","COKE","COLA","COLD","COLE","COLS","COLT","COMA","COMB","COME","COMP","CONE","CONN","CONS","COOK","COOL","COOP","COOS","COPE","COPS","COPY","CORD","CORE","CORK","CORN","CORY","COSH","COST","COSY","COTE","COTS","COUP","COVE","COWL","COWS","COZY","CRAB","CRAG","CRAM","CREW","CRIB","CRIS","CROC","CROP","CROW","CUBE","CUBS","CUES","CUFF","CULL","CULT","CUPS","CURB","CURD","CURE","CURL","CURR","CURT","CUSP","CUSS","CUTE","CUTS","CYAN","CYST","CZAR","DADA","DADO","DADS","DAFT","DALE","DAME","DAMP","DAMS","DANG","DANK","DARE","DARK","DARN","DART","DASH","DATA","DATE","DATO","DAVY","DAWN","DAYS","DAZE","DEAD","DEAF","DEAL","DEAN","DEAR","DEBS","DEBT","DECK","DECO","DEED","DEEM","DEEP","DEER","DEFT","DEFY","DELI","DELL","DEMO","DENS","DENT","DENY","DESK","DEVA","DEVS","DIAL","DICE","DIDO","DIED","DIES","DIET","DIGS","DIKE","DILL","DIME","DINE","DING","DIPS","DIRE","DIRK","DIRT","DISC","DISH","DISK","DISS","DIVA","DIVE","DOCK","DOCS","DODO","DOER","DOES","DOGS","DOIT","DOJO","DOLE","DOLL","DOME","DONE","DONS","DOOM","DOOR","DOPE","DORE","DORK","DORM","DORY","DOSE","DOSS","DOST","DOTH","DOTS","DOTY","DOVE","DOWN","DRAB","DRAG","DRAM","DRAW","DREW","DRIP","DROP","DRUG","DRUM","DUAL","DUBS","DUCE","DUCK","DUCT","DUDE","DUEL","DUES","DUET","DUFF","DUKE","DULL","DULY","DUMA","DUMB","DUMP","DUNE","DUNG","DUNK","DUNS","DUPE","DURA","DURO","DUSK","DUST","DUTY","DYED","DYER","DYES","EACH","EARL","EARN","EARS","EASE","EAST","EASY","EATS","EDIT","EELS","EGGS","EGOS","EIDE","ELAN","ELKS","ELMS","ELSE","EMIR","EMIT","EPOS","ERAS","EROS","ETCH","EURO","EVEN","EVER","EVES","EWES","EXIT","EXON","EYED","EYES","EYRE","FACE","FACT","FADE","FADS","FAIL","FAIN","FAIR","FAKE","FALL","FAME","FANG","FANS","FARE","FARM","FARO","FART","FAST","FATE","FATS","FAUX","FAVE","FAWN","FEAR","FEAT","FEDS","FEED","FEEL","FEES","FEET","FELL","FELT","FEND","FERE","FERN","FETA","FETE","FEUD","FIAT","FICO","FIDO","FIFE","FIGS","FILA","FILE","FILL","FILM","FILS","FIND","FINE","FINK","FINO","FINS","FIRE","FIRM","FIRS","FISH","FIST","FITS","FIVE","FLAG","FLAK","FLAP","FLAT","FLAW","FLAX","FLEA","FLED","FLEE","FLEW","FLEX","FLIP","FLOP","FLOW","FLUE","FLUX","FOAL","FOAM","FOCI","FOES","FOIL","FOLD","FOLK","FOND","FONT","FOOD","FOOL","FOOT","FORA","FORD","FORE","FORK","FORM","FORT","FOSS","FOUL","FOUR","FOWL","FRAG","FRAT","FRAY","FREE","FRET","FROG","FROM","FUEL","FULL","FUME","FUND","FUNK","FURL","FURS","FURY","FUSE","FUSS","GABY","GAGE","GAGS","GAIN","GAIT","GALA","GALE","GALL","GALS","GAMA","GAME","GANG","GAPS","GARB","GASH","GASP","GAST","GATE","GATS","GAVE","GAWK","GAZE","GEAR","GEEK","GEES","GEEZ","GELD","GELS","GEMS","GENE","GENT","GERM","GETS","GIFT","GIGA","GIGS","GILL","GILT","GIMP","GIRL","GIRO","GIST","GIVE","GLAD","GLEE","GLEN","GLIB","GLOB","GLOW","GLUE","GLUG","GLUT","GNAT","GNUS","GOAL","GOAT","GODS","GOES","GOGO","GOLD","GOLF","GONE","GONG","GOOD","GOOF","GOON","GORE","GORY","GOSH","GOUT","GOWN","GRAB","GRAD","GRAM","GRAN","GRAY","GREE","GREW","GREY","GRID","GRIM","GRIN","GRIP","GRIT","GROW","GRUB","GUAN","GUAR","GUID","GULF","GULL","GULP","GUMS","GUNS","GUSH","GUST","GUTS","GUYS","GYMS","GYRO","HAAR","HACK","HAIL","HAIR","HALE","HALF","HALL","HALO","HALT","HAMS","HAND","HANG","HANK","HARD","HARE","HARK","HARM","HARP","HART","HASH","HAST","HATE","HATH","HATS","HAUL","HAUT","HAVE","HAWK","HAYS","HAZE","HAZY","HEAD","HEAL","HEAP","HEAR","HEAT","HECK","HEED","HEEL","HEFT","HEIL","HEIR","HELD","HELL","HELM","HELO","HELP","HEME","HEMP","HENS","HERB","HERD","HERE","HERO","HERS","HICK","HIDE","HIGH","HIKE","HILL","HILT","HIND","HINT","HIPS","HIRE","HISS","HIST","HITS","HIVE","HOAX","HOBO","HOBS","HOCK","HOGG","HOGS","HOKE","HOLD","HOLE","HOLM","HOLT","HOLY","HOME","HONE","HONG","HONK","HOOD","HOOF","HOOK","HOOP","HOOT","HOPE","HOPS","HORA","HORN","HOSE","HOST","HOUR","HOVE","HOWE","HOWL","HOYA","HUBS","HUCK","HUES","HUFF","HUGE","HUGS","HULA","HULK","HULL","HUMP","HUNG","HUNK","HUNS","HUNT","HURL","HURT","HUSH","HUSK","HUTS","HYPE","HYPO","IBIS","ICED","ICES","IDEA","IDEM","IDES","INCH","INKS","INNS","IONS","IOTA","IRIS","ITCH","ITEM","JACK","JADE","JAIL","JAKE","JAMS","JANE","JARS","JAVA","JAWS","JAYS","JEAN","JEEP","JEEZ","JERK","JESS","JEST","JETS","JIGS","JILL","JINX","JIVE","JOBS","JOCK","JOES","JOEY","JOHN","JOIN","JOKE","JOLT","JOSH","JOSS","JOTA","JOYS","JUGS","JUKE","JUMP","JUNK","JURA","JURY","JUST","JUTE","KAIN","KALE","KANA","KANE","KART","KATA","KATS","KAVA","KAYS","KECK","KEEL","KEEN","KEEP","KELP","KEMP","KENO","KENT","KEPT","KERB","KERN","KETO","KEYS","KHAN","KICK","KIDS","KILL","KILN","KILO","KILT","KIND","KINE","KING","KINK","KINO","KIRK","KISS","KITE","KITS","KNEE","KNEW","KNIT","KNOB","KNOT","KNOW","KOLA","KORS","KOSS","KRIS","LABS","LACE","LACK","LACS","LACY","LADS","LADY","LAGS","LAID","LAIN","LAIR","LAKE","LAKH","LAMA","LAMB","LAME","LAMP","LAND","LANE","LANG","LAPS","LARD","LARK","LARS","LASH","LASS","LAST","LATE","LATS","LAVA","LAWN","LAWS","LAYS","LAZY","LEAD","LEAF","LEAK","LEAN","LEAP","LEAR","LEAS","LECH","LEEK","LEER","LEES","LEFT","LEGS","LEIS","LEND","LENO","LENS","LENT","LESS","LEST","LETS","LEWD","LIAR","LIBS","LICE","LICK","LIDO","LIDS","LIED","LIEN","LIES","LIEU","LIFE","LIFT","LIKE","LILY","LIMA","LIMB","LIME","LIMO","LIMP","LINE","LING","LINK","LINN","LINO","LINT","LION","LIPS","LIRA","LIRE","LISP","LIST","LITE","LIVE","LOAD","LOAF","LOAM","LOAN","LOBE","LOBO","LOCA","LOCH","LOCI","LOCK","LODE","LOFT","LOGE","LOGO","LOGS","LOIN","LONE","LONG","LOOK","LOOM","LOON","LOOP","LOOS","LOOT","LORD","LORE","LOSE","LOSS","LOST","LOTI","LOTS","LOUD","LOUP","LOVE","LOWE","LOWS","LUAU","LUCE","LUCK","LUGE","LUGS","LULL","LULU","LUMP","LUNA","LUNE","LUNG","LURE","LURK","LUSH","LUST","LUTE","LUTZ","LUXE","LYRE","MAAR","MACE","MACH","MACK","MACS","MADE","MADS","MAES","MAGE","MAGI","MAGS","MAID","MAIL","MAIN","MAKE","MAKO","MALE","MALL","MALT","MAMA","MANA","MANE","MANO","MANS","MANY","MAPS","MARC","MARE","MARK","MARL","MARS","MART","MASH","MASK","MASS","MAST","MATE","MATH","MATS","MATT","MAUD","MAUL","MAXI","MAYA","MAYO","MAYS","MAZE","MEAD","MEAL","MEAN","MEAT","MEEK","MEET","MELD","MELT","MEMO","MEMS","MEND","MENU","MERE","MESA","MESH","MESS","META","METH","MEWS","MIBS","MICA","MICE","MICK","MIDI","MIEN","MIKE","MILD","MILE","MILK","MILL","MILO","MILS","MILT","MIME","MINA","MIND","MINE","MINI","MINK","MINT","MINX","MIRE","MISE","MISO","MISS","MIST","MITE","MITT","MOAN","MOAT","MOBS","MOCK","MODE","MODI","MODS","MOJO","MOLD","MOLE","MOLL","MOMS","MONK","MONO","MONS","MOOD","MOON","MOOR","MOOS","MOOT","MOPS","MORA","MORE","MORN","MORT","MOSS","MOST","MOTE","MOTH","MOTS","MOTT","MOVE","MUCH","MUCK","MUFF","MUGS","MULE","MULL","MUMS","MUNI","MUON","MUSE","MUSH","MUSK","MUSS","MUST","MUTE","MUTT","MYTH","NABS","NADA","NAGS","NAIL","NAME","NANA","NAPS","NARY","NAVE","NAVY","NAYS","NEAR","NEAT","NECK","NEED","NEEM","NEON","NERD","NESS","NEST","NETS","NETT","NEVE","NEWS","NEWT","NEXT","NICE","NICK","NIGH","NILS","NINE","NIPS","NITE","NITS","NODE","NODS","NOEL","NOES","NOLO","NOME","NOMS","NONE","NOOK","NOON","NOPE","NORM","NOSE","NOTA","NOTE","NOUN","NOUS","NOVA","NUDE","NUKE","NULL","NUMB","NUNS","NUTS","OAKS","OARS","OATH","OATS","OBIT","ODDS","ODES","OILS","OILY","OLDS","OMEN","OMER","OMIT","ONES","ONLY","ONUS","OOPS","OPEN","OPTS","OPUS","ORBS","ORCA","ORCS","ORES","OUCH","OURS","OUST","OUTS","OVEN","OVER","OWED","OWES","OWLS","OWNS","OXEN","PACE","PACK","PACS","PACT","PADI","PADS","PAGE","PAID","PAIL","PAIN","PAIR","PALE","PALL","PALM","PALS","PANE","PANG","PANS","PANT","PAPA","PARA","PARD","PARE","PARK","PARR","PARS","PART","PASS","PAST","PATE","PATH","PATS","PAVE","PAWN","PAWS","PAYS","PEAK","PEAR","PEAS","PEAT","PECK","PEEK","PEEL","PEEP","PEER","PEGS","PELE","PELT","PEND","PENS","PENT","PERI","PERK","PERM","PERT","PESO","PEST","PETS","PHAT","PHEW","PIAS","PICA","PICK","PICS","PIED","PIER","PIES","PIGS","PIKE","PILE","PILL","PIMA","PINA","PINE","PING","PINK","PINS","PINT","PION","PIPE","PIPS","PISO","PITA","PITS","PITY","PLAN","PLAT","PLAY","PLEA","PLED","PLOT","PLOW","PLOY","PLUG","PLUM","PLUS","POCO","PODS","POEM","POET","POKE","POLE","POLL","POLO","POLS","POLY","POMP","POMS","POND","PONG","PONS","PONY","POOF","POOH","POOL","POOP","POOR","POPE","POPS","PORE","PORK","PORT","POSE","POSH","POST","POTS","POUR","POUT","POWS","PRAM","PRAY","PREP","PREY","PREZ","PRIM","PROD","PROF","PROG","PROM","PROP","PROS","PUBS","PUCK","PUFF","PUGH","PUGS","PUJA","PUKE","PULA","PULL","PULP","PUMA","PUMP","PUNK","PUNS","PUNT","PUNY","PUPS","PURE","PURI","PURR","PUSH","PUTS","PUTT","QUAD","QUAI","QUAY","QUID","QUIN","QUIT","QUIZ","QUOD","RACE","RACK","RACY","RAFT","RAGE","RAGS","RAIA","RAID","RAIL","RAIN","RAJA","RAKE","RAMP","RAMS","RAND","RANG","RANI","RANK","RANT","RAPS","RARE","RASH","RATE","RATH","RATS","RAVE","RAYA","RAYS","READ","REAL","REAM","REAP","REAR","REBS","RECS","REDD","REDE","REDO","REDS","REED","REEF","REEL","REES","REFS","REGS","REIF","REIN","REIS","REND","RENT","REPO","REPS","REST","RETE","REVS","RHEA","RIAL","RIBS","RICE","RICH","RICK","RIDE","RIEL","RIFE","RIFF","RIFT","RIGS","RIMS","RIND","RING","RINK","RIOT","RIPE","RIPS","RISE","RISK","RITE","RITZ","RIVE","ROAD","ROAM","ROAN","ROAR","ROBE","ROBS","ROCK","RODE","RODS","ROLE","ROLF","ROLL","ROMP","ROMS","ROOD","ROOF","ROOK","ROOM","ROOT","ROPE","ROSE","ROSY","ROTA","ROTE","ROTO","ROTS","ROUT","ROUX","ROVE","ROWS","RUBS","RUBY","RUDD","RUDE","RUFF","RUGS","RUIN","RULE","RUMP","RUNE","RUNG","RUNS","RUSE","RUSH","RUSK","RUST","RUTH","SACK","SACS","SADE","SAFE","SAGA","SAGE","SAGO","SAID","SAIL","SAKE","SALE","SALT","SAME","SAND","SANE","SANG","SANK","SANS","SAPS","SARI","SARK","SASH","SASS","SAUL","SAVE","SAWS","SAYS","SCAB","SCAM","SCAN","SCAR","SCAT","SCOP","SCOT","SCUM","SEAL","SEAM","SEAR","SEAS","SEAT","SECS","SECT","SEED","SEEK","SEEM","SEEN","SEER","SEES","SELF","SELL","SEND","SENT","SEPT","SERA","SETA","SETS","SEWN","SHAD","SHAH","SHAM","SHAW","SHAY","SHEA","SHED","SHES","SHEW","SHIM","SHIN","SHIP","SHIV","SHOE","SHOP","SHOT","SHOW","SHUN","SHUT","SICK","SIDE","SIFT","SIGH","SIGN","SILK","SILL","SILO","SILT","SIMA","SIMP","SIMS","SINE","SING","SINH","SINK","SINS","SIPS","SIRE","SIRS","SITE","SITH","SITS","SIZE","SKEW","SKID","SKIM","SKIN","SKIP","SKIS","SKIT","SLAB","SLAM","SLAP","SLAT","SLAW","SLAY","SLED","SLEW","SLID","SLIM","SLIP","SLIT","SLOT","SLOW","SLUG","SLUM","SMIT","SMOG","SMUG","SMUT","SNAG","SNAP","SNIP","SNOB","SNOT","SNOW","SNUG","SOAK","SOAP","SOAR","SOCK","SODA","SOFA","SOFT","SOIL","SOLA","SOLD","SOLE","SOLO","SOMA","SOME","SONG","SONS","SOON","SOOT","SORA","SORE","SORT","SOUL","SOUP","SOUR","SOUS","SOWN","SOWS","SOYA","SPAN","SPAR","SPAS","SPAT","SPAY","SPEC","SPED","SPEW","SPIN","SPIT","SPOT","SPUD","SPUN","SPUR","STAB","STAG","STAR","STAT","STAY","STEM","STEP","STEW","STIR","STOP","STOW","STUB","STUD","STUN","SUBS","SUCH","SUCK","SUED","SUES","SUIT","SUMO","SUMP","SUMS","SUNG","SUNK","SUNS","SURE","SURF","SWAB","SWAG","SWAM","SWAN","SWAP","SWAT","SWAY","SWIG","SWIM","SWOT","TABS","TABU","TACH","TACK","TACO","TACT","TAGS","TAIL","TAIN","TAKE","TALA","TALC","TALE","TALK","TALL","TAME","TANG","TANK","TAPE","TAPS","TARO","TARP","TART","TASK","TASS","TATE","TAUT","TAXA","TAXI","TEAK","TEAL","TEAM","TEAR","TEAS","TEEN","TEES","TELE","TELL","TEMP","TEND","TENS","TENT","TERM","TERN","TEST","TEXT","THAN","THAT","THAW","THEE","THEM","THEN","THEY","THIN","THIS","THOU","THRO","THRU","THUD","THUG","THUS","TICK","TICS","TIDE","TIDY","TIED","TIER","TIES","TIFF","TILE","TILL","TILT","TIME","TINE","TING","TINS","TINT","TINY","TIPS","TIRE","TOAD","TOBY","TOED","TOES","TOGA","TOIL","TOIT","TOKE","TOLD","TOLL","TOMB","TOME","TOMS","TONE","TONG","TONS","TONY","TOOK","TOOL","TOON","TOOT","TOPS","TORA","TORE","TORI","TORN","TORO","TORR","TORS","TORT","TORY","TOSH","TOSS","TOTE","TOTS","TOUR","TOUT","TOWN","TOYO","TOYS","TRAD","TRAM","TRAP","TRAY","TREE","TREK","TREY","TRIG","TRIM","TRIO","TRIP","TROP","TROT","TROY","TRUE","TSAR","TUBA","TUBE","TUBS","TUCK","TUFF","TUGS","TUNA","TUNE","TUNG","TURF","TURK","TURN","TWAS","TWIG","TWIN","TYNE","TYPE","TYPO","TYRE","UNIT","UREA","VAIL","VAIN","VALE","VAMP","VANE","VANG","VANS","VARA","VARY","VASE","VAST","VEAL","VEER","VEIL","VEIN","VELA","VENT","VERA","VERB","VERT","VERY","VEST","VETO","VETS","VIAL","VIBE","VICE","VIDE","VILE","VILL","VINA","VINE","VINO","VIOL","VISA","VISE","VITA","VIVA","VIVE","VOLT","VOTE","VOWS","WACK","WADE","WADI","WAGE","WAIL","WAIT","WAKE","WALK","WALL","WAND","WANE","WANT","WARD","WARE","WARM","WARN","WARP","WARS","WART","WARY","WASH","WASP","WATS","WATT","WAVE","WAVY","WAXY","WAYS","WEAK","WEAR","WEBS","WEDS","WEED","WEEK","WEEN","WEEP","WEIR","WELD","WELL","WELT","WENT","WEPT","WERE","WERT","WEST","WHAM","WHAT","WHEN","WHET","WHEW","WHEY","WHIG","WHIM","WHIP","WHIT","WHIZ","WHOA","WHOM","WICK","WIDE","WIFE","WIGS","WILD","WILL","WILT","WILY","WIMP","WIND","WINE","WING","WINK","WINS","WIPE","WIRE","WISE","WISH","WISP","WITH","WITS","WOES","WOKE","WOLD","WOLF","WOMB","WONT","WOOD","WOOF","WOOL","WORD","WORE","WORK","WORM","WORN","WORT","WRAP","WREN","WRIT","YAGI","YAMS","YANG","YANK","YARD","YARN","YAWN","YEAH","YEAR","YEAS","YELL","YELP","YOGA","YOGI","YOKE","YOLK","YOUR","YUAN","YUCK","YULE","ZANY","ZEAL","ZERO","ZEST","ZETA","ZINC","ZING","ZIPS","ZONE","ZOOM","ZOOS"],"everyday":["ABBA","ACES","ACID","ACTA","ACTS","ADDS","AERO","AGED","AGES","AIDE","AIDS","AIMS","AKIN","ALAN","ALAS","ALBA","ALEC","ALFA","ALMA","ALPS","AMEN","AMID","AMPS","ANON","ANTE","ANTI","ANTS","APEX","ARCH","AREA","ARES","ARIA","ARID","ARMS","ARMY","ARTS","ASKS","ATOM","AUNT","AURA","AVID","AWAY","AXES","AXIS","BABE","BABY","BACH","BACK","BAGS","BAHT","BAIL","BAIT","BAKE","BALD","BALL","BALM","BAND","BANG","BANK","BANS","BARB","BARD","BARE","BARK","BARN","BARS","BASE","BASH","BASS","BATH","BATS","BAYS","BEAD","BEAM","BEAN","BEAR","BEAT","BEAU","BECK","BEDS","BEEF","BEEN","BEER","BEES","BEET","BELL","BELT","BEND","BENT","BERG","BEST","BETA","BETS","BIAS","BIDS","BIKE","BILL","BIND","BINS","BIOS","BIRD","BITE","BITS","BLEW","BLOC","BLOW","BLUE","BLUR","BOAT","BODY","BOIL","BOLD","BOLT","BOMB","BOND","BONE","BOOK","BOOM","BOOT","BORE","BORN","BOSS","BOTH","BOTS","BOUT","BOWL","BOWS","BOYS","BRAS","BRED","BREW","BRIT","BROS","BUCK","BUDS","BUFF","BUGS","BULB","BULK","BULL","BUMP","BUNK","BURN","BURR","BURY","BUSH","BUST","BUSY","BUYS","BYTE","CAFE","CAGE","CAIN","CAKE","CALF","CALL","CALM","CAME","CAMP","CAMS","CANE","CANS","CANT","CAPE","CAPS","CARB","CARD","CARE","CARL","CARP","CARR","CARS","CART","CASA","CASE","CASH","CAST","CATS","CAVE","CELL","CENT","CHAD","CHAP","CHAR","CHAT","CHEF","CHEW","CHIC","CHIN","CHIP","CHIT","CHOP","CHOW","CIAO","CITE","CITY","CLAD","CLAM","CLAN","CLAW","CLAY","CLIP","CLUB","CLUE","COAL","COAT","COBB","COCA","COCO","CODE","COED","COIL","COIN","COKE","COLA","COLD","COLE","COLT","COMA","COMB","COME","COMP","CONE","CONN","CONS","COOK","COOL","COOP","COPE","COPS","COPY","CORD","CORE","CORK","CORN","CORY","COST","COTE","COUP","COVE","COWS","COZY","CRAB","CREW","CRIB","CROP","CROW","CUBE","CUBS","CUES","CUFF","CULT","CUPS","CURB","CURE","CURL","CUTE","CUTS","CYAN","DADS","DALE","DAME","DAMP","DAMS","DARE","DARK","DARN","DART","DASH","DATA","DATE","DAWN","DAYS","DEAD","DEAF","DEAL","DEAR","DEBT","DECK","DECO","DEED","DEEP","DEER","DELI","DELL","DEMO","DENT","DENY","DESK","DIAL","DICE","DIED","DIES","DIET","DIME","DINE","DING","DIRE","DIRK","DIRT","DISC","DISH","DISK","DIVA","DIVE","DOCK","DOCS","DOES","DOGS","DOLL","DOME","DONE","DOOM","DOOR","DORM","DOSE","DOTS","DOVE","DOWN","DRAG","DRAM","DRAW","DREW","DRIP","DROP","DRUG","DRUM","DUAL","DUCK","DUCT","DUDE","DUEL","DUES","DUFF","DUKE","DULL","DULY","DUMB","DUMP","DUNE","DUSK","DUST","DUTY","DYER","DYES","EACH","EARL","EARN","EARS","EASE","EAST","EASY","EATS","EDIT","EGGS","ELSE","EURO","EVEN","EVER","EXIT","EYED","EYES","FACE","FACT","FADE","FAIL","FAIR","FAKE","FALL","FAME","FANS","FARE","FARM","FAST","FATE","FATS","FAUX","FAVE","FEAR","FEAT","FEED","FEEL","FEES","FEET","FELL","FELT","FERN","FIFE","FIGS","FILE","FILL","FILM","FIND","FINE","FINS","FIRE","FIRM","FISH","FIST","FITS","FIVE","FLAG","FLAP","FLAT","FLAW","FLEA","FLED","FLEE","FLEW","FLEX","FLIP","FLOP","FLOW","FLUX","FOAM","FOIL","FOLD","FOLK","FOND","FONT","FOOD","FOOL","FOOT","FORD","FORE","FORK","FORM","FORT","FOUL","FOUR","FREE","FROG","FROM","FUEL","FULL","FUND","FUNK","FURY","FUSE","GAGE","GAIN","GALA","GALE","GALS","GAME","GANG","GAPS","GATE","GAVE","GAZE","GEAR","GEEK","GEMS","GENE","GETS","GIFT","GIGS","GILL","GIMP","GIRL","GIVE","GLAD","GLEN","GLOW","GLUE","GOAL","GOAT","GODS","GOES","GOLD","GOLF","GONE","GONG","GOOD","GORE","GOWN","GRAB","GRAD","GRAM","GRAN","GRAY","GREW","GREY","GRID","GRIM","GRIN","GRIP","GROW","GULF","GULL","GUNS","GUTS","GUYS","GYMS","HACK","HAIL","HAIR","HALE","HALF","HALL","HALO","HALT","HAND","HANG","HARD","HARE","HARM","HARP","HART","HASH","HAST","HATE","HATH","HATS","HAUL","HAVE","HAWK","HAYS","HAZE","HEAD","HEAL","HEAP","HEAR","HEAT","HECK","HEEL","HELD","HELL","HELM","HELP","HEMP","HERB","HERD","HERE","HERO","HERS","HIDE","HIGH","HIKE","HILL","HINT","HIPS","HIRE","HIST","HITS","HOLD","HOLE","HOLY","HOME","HOOD","HOOK","HOOP","HOPE","HORN","HOSE","HOST","HOUR","HOWE","HUBS","HUGE","HUGS","HULK","HULL","HUNG","HUNK","HUNS","HUNT","HURT","HUSH","HYPE","IBIS","IDEA","INCH","INKS","INNS","IONS","IRIS","ITEM","JACK","JADE","JAIL","JAKE","JAMS","JANE","JARS","JAVA","JAWS","JAYS","JEEP","JERK","JESS","JETS","JILL","JIVE","JOBS","JOEY","JOHN","JOIN","JOKE","JOSH","JUMP","JUNK","JURY","JUST","KANE","KART","KEEN","KEEP","KENO","KEPT","KERN","KEYS","KICK","KIDS","KILL","KIND","KING","KISS","KITE","KITS","KNEE","KNEW","KNIT","KNOB","KNOT","KNOW","KRIS","LABS","LACE","LACK","LADY","LAID","LAKE","LAMA","LAMB","LAME","LAMP","LAND","LANE","LAPS","LARS","LAST","LATE","LAVA","LAWN","LAWS","LAYS","LAZY","LEAD","LEAF","LEAK","LEAN","LEAP","LEFT","LEGS","LEND","LENS","LENT","LESS","LEST","LETS","LIAR","LIBS","LICK","LIED","LIEN","LIES","LIEU","LIFE","LIFT","LIKE","LILY","LIMA","LIMB","LIME","LIMO","LIMP","LINE","LING","LINK","LINN","LION","LIPS","LIRA","LISP","LIST","LITE","LIVE","LOAD","LOAN","LOCH","LOCK","LOFT","LOGO","LOGS","LONE","LONG","LOOK","LOOP","LORD","LORE","LOSE","LOSS","LOST","LOTS","LOUD","LOVE","LOWS","LUCK","LULU","LUMP","LUNG","LURE","LUSH","LUST","MACH","MACK","MACS","MADE","MAGE","MAGS","MAID","MAIL","MAIN","MAKE","MALE","MALL","MAMA","MANA","MANS","MANY","MAPS","MARC","MARE","MARK","MARS","MART","MASK","MASS","MAST","MATE","MATH","MATS","MAXI","MAYA","MAYO","MAZE","MEAD","MEAL","MEAN","MEAT","MEEK","MEET","MELT","MEMO","MENU","MERE","MESA","MESH","MESS","META","METH","MICE","MICK","MIDI","MIKE","MILD","MILE","MILK","MILL","MIME","MIND","MINE","MINI","MINT","MISS","MIST","MOCK","MODE","MODS","MOJO","MOLD","MOLE","MOMS","MONK","MONO","MOOD","MOON","MORE","MOSS","MOST","MOVE","MUCH","MUGS","MULE","MUSE","MUST","MUTE","MYTH","NAIL","NAME","NAVY","NEAR","NEAT","NECK","NEED","NEON","NERD","NESS","NEST","NETS","NEWS","NEXT","NICE","NICK","NINE","NITE","NODE","NOEL","NONE","NOON","NOPE","NORM","NOSE","NOTE","NOUN","NOUS","NOVA","NUDE","NUKE","NULL","NUTS","OAKS","OATH","ODDS","OILS","OLDS","OMIT","ONES","ONLY","OOPS","OPEN","OPUS","OURS","OUTS","OVEN","OVER","OWED","OWLS","OWNS","PACE","PACK","PACT","PADS","PAGE","PAID","PAIN","PAIR","PALE","PALM","PALS","PANE","PANS","PANT","PAPA","PARA","PARK","PART","PASS","PAST","PATH","PAYS","PEAK","PEAR","PEAS","PECK","PEEK","PEEL","PEER","PENS","PESO","PEST","PETS","PHAT","PICK","PICS","PIER","PIES","PIGS","PIKE","PILE","PILL","PINE","PING","PINK","PINS","PINT","PIPE","PITS","PITY","PLAN","PLAT","PLAY","PLEA","PLOT","PLUG","PLUM","PLUS","POEM","POET","POLE","POLL","POLO","POLY","POND","PONG","PONY","POOH","POOL","POOR","POPE","POPS","PORK","PORT","POSE","POST","POTS","POUR","PRAY","PREP","PREY","PROD","PROF","PROG","PROM","PROP","PROS","PUBS","PUFF","PULL","PULP","PUMA","PUMP","PUNK","PUNT","PURE","PUSH","PUTS","QUAD","QUAY","QUIT","QUIZ","RACE","RACK","RAGE","RAID","RAIL","RAIN","RAKE","RAMP","RAMS","RANG","RANK","RANT","RARE","RASH","RATE","RATS","RAVE","RAYS","READ","REAL","REAP","REAR","REDS","REED","REEF","REEL","REGS","RENT","REPS","REST","RIBS","RICE","RICH","RICK","RIDE","RIMS","RING","RIOT","RIPE","RISE","RISK","RITE","RITZ","ROAD","ROBE","ROCK","RODE","RODS","ROLE","ROLL","ROMS","ROOF","ROOM","ROOT","ROPE","ROSE","ROVE","ROWS","RUBY","RUDE","RUGS","RUIN","RULE","RUNS","RUSH","RUST","SACK","SAFE","SAGA","SAGE","SAID","SAIL","SAKE","SALE","SALT","SAME","SAND","SANE","SANG","SANS","SAUL","SAVE","SAWS","SAYS","SCAM","SCAN","SCAR","SCAT","SEAL","SEAM","SEAS","SEAT","SECS","SECT","SEED","SEEK","SEEM","SEEN","SEES","SELF","SELL","SEND","SENT","SETS","SHAH","SHAW","SHEA","SHED","SHIN","SHIP","SHOE","SHOP","SHOT","SHOW","SHUT","SICK","SIDE","SIGH","SIGN","SILK","SIMS","SING","SINK","SINS","SIRE","SITE","SITS","SIZE","SKIN","SKIP","SKIS","SLAB","SLAM","SLAP","SLIM","SLIP","SLOT","SLOW","SLUG","SNAP","SNOW","SOAK","SOAP","SOAR","SOCK","SODA","SOFA","SOFT","SOIL","SOLD","SOLE","SOLO","SOMA","SOME","SONG","SONS","SOON","SORE","SORT","SOUL","SOUP","SOUR","SPAN","SPAS","SPEC","SPIN","SPIT","SPOT","SPUN","SPUR","STAB","STAG","STAR","STAY","STEM","STEP","STEW","STIR","STOP","STUB","STUD","SUBS","SUCH","SUCK","SUED","SUIT","SUMS","SUNG","SUNS","SURE","SURF","SWAN","SWAP","SWIM","TABS","TACK","TACO","TAGS","TAIL","TAKE","TALE","TALK","TALL","TANG","TANK","TAPE","TAPS","TASK","TATE","TAXI","TEAK","TEAL","TEAM","TEAR","TEAS","TEEN","TEES","TELE","TELL","TEMP","TEND","TENS","TENT","TERM","TEST","TEXT","THAN","THAT","THEE","THEM","THEN","THEY","THIN","THIS","THOU","THRU","THUG","THUS","TICK","TIDE","TIDY","TIED","TIER","TIES","TIFF","TILE","TILL","TILT","TIME","TINY","TIPS","TIRE","TOBY","TOES","TOLD","TOLL","TOMB","TOME","TONE","TONS","TOOK","TOOL","TOPS","TORI","TORN","TORT","TORY","TOSS","TOTE","TOUR","TOUT","TOWN","TOYS","TRAP","TRAY","TREE","TREK","TRIM","TRIO","TRIP","TROY","TRUE","TUBE","TUBS","TUCK","TUNA","TUNE","TURF","TURN","TWIN","TYNE","TYPE","TYPO","TYRE","UNIT","VAIL","VAIN","VALE","VANS","VARY","VASE","VAST","VEIL","VEIN","VENT","VERA","VERB","VERY","VEST","VETO","VETS","VIBE","VICE","VINE","VISA","VITA","VIVA","VOLT","VOTE","VOWS","WADE","WAGE","WAIT","WAKE","WALK","WALL","WAND","WANT","WARD","WARE","WARM","WARN","WARP","WARS","WASH","WATT","WAVE","WAYS","WEAK","WEAR","WEBS","WEED","WEEK","WEIR","WELD","WELL","WENT","WERE","WEST","WHAT","WHEN","WHIP","WHOM","WIDE","WIFE","WIGS","WILD","WILL","WIND","WINE","WING","WINK","WINS","WIPE","WIRE","WISE","WISH","WITH","WOES","WOKE","WOLF","WONT","WOOD","WOOL","WORD","WORE","WORK","WORM","WORN","WRAP","WRIT","YARD","YARN","YEAH","YEAR","YELL","YOGA","YOUR","YUAN","ZERO","ZETA","ZINC","ZONE","ZOOM"],"extended":["ABBA","ACES","ACID","ACTA","ACTS","ADDS","AEON","AERO","AGAR","AGED","AGES","AIDE","AIDS","AIMS","AIRS","AIRY","AKIN","ALAN","ALAS","ALBA","ALEC","ALFA","ALMA","ALPS","ALUM","AMEN","AMID","AMIN","AMIR","AMPS","ANEW","ANON","ANTE","ANTI","ANTS","APES","APEX","ARCH","ARCO","ARCS","AREA","ARES","ARIA","ARID","ARMS","ARMY","ARTS","ASKS","ATOM","ATOP","AUNT","AURA","AVID","AWAY","AXES","AXIS","AYES","BABE","BABY","BACH","BACK","BAGS","BAHT","BAIL","BAIT","BAKE","BALD","BALE","BALL","BALM","BAND","BANG","BANK","BANS","BARB","BARD","BARE","BARK","BARN","BARS","BASE","BASH","BASS","BATH","BATS","BAUD","BAYS","BEAD","BEAM","BEAN","BEAR","BEAT","BEAU","BECK","BEDS","BEEF","BEEN","BEEP","BEER","BEES","BEET","BELL","BELT","BEND","BENT","BERG","BEST","BETA","BETS","BIAS","BIBS","BIDS","BIKE","BILE","BILL","BIND","BINS","BIOS","BIRD","BITE","BITS","BLEW","BLOB","BLOC","BLOT","BLOW","BLUE","BLUR","BOAR","BOAT","BODY","BOIL","BOLD","BOLT","BOMB","BOND","BONE","BONG","BOOK","BOOM","BOON","BOOT","BORA","BORE","BORN","BOSS","BOTH","BOTS","BOUT","BOWL","BOWS","BOYS","BRAN","BRAS","BRAT","BRAY","BRED","BREW","BRIG","BRIO","BRIT","BROS","BROW","BUCK","BUDS","BUFF","BUGS","BULB","BULK","BULL","BUMP","BUNK","BUOY","BURN","BURR","BURY","BUSH","BUST","BUSY","BUYS","BYTE","CABS","CAFE","CAGE","CAIN","CAKE","CALF","CALL","CALM","CAME","CAMP","CAMS","CANE","CANS","CANT","CAPE","CAPS","CARB","CARD","CARE","CARL","CARP","CARR","CARS","CART","CASA","CASE","CASH","CAST","CATE","CATS","CAVE","CELL","CENT","CHAD","CHAO","CHAP","CHAR","CHAT","CHEF","CHEW","CHEZ","CHIC","CHIN","CHIP","CHIT","CHOP","CHOW","CIAO","CINE","CITE","CITY","CLAD","CLAM","CLAN","CLAP","CLAW","CLAY","CLIP","CLUB","CLUE","COAL","COAT","COAX","COBB","COCA","COCO","CODA","CODE","COED","COIL","COIN","COKE","COLA","COLD","COLE","COLT","COMA","COMB","COME","COMP","CONE","CONN","CONS","COOK","COOL","COOP","COPE","COPS","COPY","CORD","CORE","CORK","CORN","CORY","COST","COSY","COTE","COTS","COUP","COVE","COWS","COZY","CRAB","CRAM","CREW","CRIB","CROP","CROW","CUBE","CUBS","CUES","CUFF","CULT","CUPS","CURB","CURE","CURL","CURR","CURT","CUTE","CUTS","CYAN","CYST","DADS","DAFT","DALE","DAME","DAMP","DAMS","DANG","DARE","DARK","DARN","DART","DASH","DATA","DATE","DAWN","DAYS","DEAD","DEAF","DEAL","DEAR","DEBT","DECK","DECO","DEED","DEEM","DEEP","DEER","DEFY","DELI","DELL","DEMO","DENT","DENY","DESK","DIAL","DICE","DIED","DIES","DIET","DIGS","DILL","DIME","DINE","DING","DIPS","DIRE","DIRK","DIRT","DISC","DISH","DISK","DISS","DIVA","DIVE","DOCK","DOCS","DOES","DOGS","DOJO","DOLE","DOLL","DOME","DONE","DOOM","DOOR","DOPE","DORM","DOSE","DOTH","DOTS","DOVE","DOWN","DRAG","DRAM","DRAW","DREW","DRIP","DROP","DRUG","DRUM","DUAL","DUCK","DUCT","DUDE","DUEL","DUES","DUET","DUFF","DUKE","DULL","DULY","DUMB","DUMP","DUNE","DUNG","DUNK","DUSK","DUST","DUTY","DYED","DYER","DYES","EACH","EARL","EARN","EARS","EASE","EAST","EASY","EATS","EDIT","EGGS","EIDE","ELAN","ELSE","EMIT","EROS","EURO","EVEN","EVER","EXIT","EXON","EYED","EYES","EYRE","FACE","FACT","FADE","FAIL","FAIR","FAKE","FALL","FAME","FANG","FANS","FARE","FARM","FARO","FART","FAST","FATE","FATS","FAUX","FAVE","FEAR","FEAT","FEDS","FEED","FEEL","FEES","FEET","FELL","FELT","FERN","FIFE","FIGS","FILA","FILE","FILL","FILM","FIND","FINE","FINK","FINS","FIRE","FIRM","FISH","FIST","FITS","FIVE","FLAG","FLAP","FLAT","FLAW","FLAX","FLEA","FLED","FLEE","FLEW","FLEX","FLIP","FLOP","FLOW","FLUX","FOAM","FOES","FOIL","FOLD","FOLK","FOND","FONT","FOOD","FOOL","FOOT","FORD","FORE","FORK","FORM","FORT","FOUL","FOUR","FOWL","FRAY","FREE","FRET","FROG","FROM","FUEL","FULL","FUND","FUNK","FURY","FUSE","FUSS","GAGE","GAGS","GAIN","GAIT","GALA","GALE","GALL","GALS","GAME","GANG","GAPS","GASP","GATE","GAVE","GAZE","GEAR","GEEK","GEES","GELD","GELS","GEMS","GENE","GENT","GERM","GETS","GIFT","GIGA","GIGS","GILL","GILT","GIMP","GIRL","GIRO","GIVE","GLAD","GLEN","GLIB","GLOW","GLUE","GNUS","GOAL","GOAT","GODS","GOES","GOLD","GOLF","GONE","GONG","GOOD","GORE","GOSH","GOWN","GRAB","GRAD","GRAM","GRAN","GRAY","GREW","GREY","GRID","GRIM","GRIN","GRIP","GRIT","GROW","GRUB","GULF","GULL","GUMS","GUNS","GUST","GUTS","GUYS","GYMS","HACK","HAIL","HAIR","HALE","HALF","HALL","HALO","HALT","HAND","HANG","HARD","HARE","HARM","HARP","HART","HASH","HAST","HATE","HATH","HATS","HAUL","HAUT","HAVE","HAWK","HAYS","HAZE","HEAD","HEAL","HEAP","HEAR","HEAT","HECK","HEED","HEEL","HEIR","HELD","HELL","HELM","HELP","HEMP","HENS","HERB","HERD","HERE","HERO","HERS","HIDE","HIGH","HIKE","HILL","HIND","HINT","HIPS","HIRE","HIST","HITS","HIVE","HOAX","HOBO","HOBS","HOGS","HOLD","HOLE","HOLY","HOME","HONE","HOOD","HOOK","HOOP","HOPE","HOPS","HORN","HOSE","HOST","HOUR","HOVE","HOWE","HOWL","HOYA","HUBS","HUFF","HUGE","HUGS","HULA","HULK","HULL","HUMP","HUNG","HUNK","HUNS","HUNT","HURT","HUSH","HYPE","IBIS","ICED","IDEA","INCH","INKS","INNS","IONS","IRIS","ITCH","ITEM","JACK","JADE","JAIL","JAKE","JAMS","JANE","JARS","JAVA","JAWS","JAYS","JEEP","JERK","JESS","JEST","JETS","JILL","JIVE","JOBS","JOCK","JOEY","JOHN","JOIN","JOKE","JOLT","JOSH","JOSS","JOYS","JUGS","JUMP","JUNK","JURY","JUST","KANE","KART","KATA","KEEL","KEEN","KEEP","KEMP","KENO","KEPT","KERN","KEYS","KICK","KIDS","KILL","KILN","KIND","KING","KISS","KITE","KITS","KNEE","KNEW","KNIT","KNOB","KNOT","KNOW","KOSS","KRIS","LABS","LACE","LACK","LACY","LADS","LADY","LAID","LAIR","LAKE","LAMA","LAMB","LAME","LAMP","LAND","LANE","LAPS","LARK","LARS","LASH","LAST","LATE","LAVA","LAWN","LAWS","LAYS","LAZY","LEAD","LEAF","LEAK","LEAN","LEAP","LEAR","LEES","LEFT","LEGS","LEND","LENS","LENT","LESS","LEST","LETS","LIAR","LIBS","LICE","LICK","LIDO","LIDS","LIED","LIEN","LIES","LIEU","LIFE","LIFT","LIKE","LILY","LIMA","LIMB","LIME","LIMO","LIMP","LINE","LING","LINK","LINN","LINT","LION","LIPS","LIRA","LIRE","LISP","LIST","LITE","LIVE","LOAD","LOAF","LOAN","LOBE","LOCH","LOCI","LOCK","LOFT","LOGO","LOGS","LONE","LONG","LOOK","LOOM","LOON","LOOP","LOOT","LORD","LORE","LOSE","LOSS","LOST","LOTS","LOUD","LOVE","LOWS","LUCE","LUCK","LULU","LUMP","LUNG","LURE","LUSH","LUST","LUTZ","LUXE","MACE","MACH","MACK","MACS","MADE","MAGE","MAGS","MAID","MAIL","MAIN","MAKE","MALE","MALL","MALT","MAMA","MANA","MANS","MANY","MAPS","MARC","MARE","MARK","MARS","MART","MASH","MASK","MASS","MAST","MATE","MATH","MATS","MAUD","MAXI","MAYA","MAYO","MAYS","MAZE","MEAD","MEAL","MEAN","MEAT","MEEK","MEET","MELT","MEMO","MEMS","MENU","MERE","MESA","MESH","MESS","META","METH","MICA","MICE","MICK","MIDI","MIKE","MILD","MILE","MILK","MILL","MILO","MIME","MINA","MIND","MINE","MINI","MINK","MINT","MISS","MIST","MITE","MOAN","MOCK","MODE","MODS","MOJO","MOLD","MOLE","MOMS","MONK","MONO","MOOD","MOON","MOOR","MOOT","MORA","MORE","MORT","MOSS","MOST","MOTH","MOTT","MOVE","MUCH","MUCK","MUGS","MULE","MUNI","MUSE","MUSK","MUST","MUTE","MUTT","MYTH","NADA","NAIL","NAME","NANA","NAVY","NAYS","NEAR","NEAT","NECK","NEED","NEON","NERD","NESS","NEST","NETS","NEWS","NEWT","NEXT","NICE","NICK","NINE","NITE","NODE","NOEL","NOME","NONE","NOOK","NOON","NOPE","NORM","NOSE","NOTE","NOUN","NOUS","NOVA","NUDE","NUKE","NULL","NUMB","NUNS","NUTS","OAKS","OATH","OATS","ODDS","OILS","OILY","OLDS","OMEN","OMIT","ONES","ONLY","OOPS","OPEN","OPUS","ORCA","OUCH","OURS","OUTS","OVEN","OVER","OWED","OWES","OWLS","OWNS","PACE","PACK","PACS","PACT","PADS","PAGE","PAID","PAIN","PAIR","PALE","PALM","PALS","PANE","PANS","PANT","PAPA","PARA","PARK","PART","PASS","PAST","PATE","PATH","PATS","PAVE","PAWN","PAWS","PAYS","PEAK","PEAR","PEAS","PEAT","PECK","PEEK","PEEL","PEEP","PEER","PEGS","PENS","PERI","PERM","PESO","PEST","PETS","PHAT","PICK","PICS","PIER","PIES","PIGS","PIKE","PILE","PILL","PIMA","PINE","PING","PINK","PINS","PINT","PIPE","PITS","PITY","PLAN","PLAT","PLAY","PLEA","PLOT","PLOW","PLUG","PLUM","PLUS","PODS","POEM","POET","POKE","POLE","POLL","POLO","POLY","POND","PONG","PONY","POOH","POOL","POOP","POOR","POPE","POPS","PORE","PORK","PORT","POSE","POSH","POST","POTS","POUR","PRAY","PREP","PREY","PROD","PROF","PROG","PROM","PROP","PROS","PUBS","PUCK","PUFF","PULL","PULP","PUMA","PUMP","PUNK","PUNT","PUPS","PURE","PUSH","PUTS","PUTT","QUAD","QUAY","QUIT","QUIZ","RACE","RACK","RAFT","RAGE","RAGS","RAID","RAIL","RAIN","RAJA","RAKE","RAMP","RAMS","RANG","RANK","RANT","RARE","RASH","RATE","RATS","RAVE","RAYS","READ","REAL","REAP","REAR","REDO","REDS","REED","REEF","REEL","REES","REFS","REGS","REIN","RENT","REPO","REPS","REST","RIAL","RIBS","RICE","RICH","RICK","RIDE","RIFF","RIFT","RIGS","RIMS","RING","RINK","RIOT","RIPE","RIPS","RISE","RISK","RITE","RITZ","ROAD","ROAM","ROAR","ROBE","ROCK","RODE","RODS","ROLE","ROLF","ROLL","ROMS","ROOF","ROOM","ROOT","ROPE","ROSE","ROSY","ROVE","ROWS","RUBY","RUDE","RUFF","RUGS","RUIN","RULE","RUNE","RUNS","RUSH","RUST","SACK","SAFE","SAGA","SAGE","SAID","SAIL","SAKE","SALE","SALT","SAME","SAND","SANE","SANG","SANK","SANS","SASH","SAUL","SAVE","SAWS","SAYS","SCAM","SCAN","SCAR","SCAT","SCOT","SCUM","SEAL","SEAM","SEAS","SEAT","SECS","SECT","SEED","SEEK","SEEM","SEEN","SEER","SEES","SELF","SELL","SEND","SENT","SERA","SETS","SEWN","SHAH","SHAM","SHAW","SHAY","SHEA","SHED","SHES","SHIN","SHIP","SHOE","SHOP","SHOT","SHOW","SHUT","SICK","SIDE","SIGH","SIGN","SILK","SILT","SIMS","SINE","SING","SINH","SINK","SINS","SIPS","SIRE","SITE","SITS","SIZE","SKEW","SKID","SKIM","SKIN","SKIP","SKIS","SLAB","SLAM","SLAP","SLED","SLEW","SLID","SLIM","SLIP","SLIT","SLOT","SLOW","SLUG","SMOG","SMUT","SNAP","SNIP","SNOW","SNUG","SOAK","SOAP","SOAR","SOCK","SODA","SOFA","SOFT","SOIL","SOLD","SOLE","SOLO","SOMA","SOME","SONG","SONS","SOON","SORE","SORT","SOUL","SOUP","SOUR","SOUS","SPAN","SPAR","SPAS","SPEC","SPED","SPIN","SPIT","SPOT","SPUN","SPUR","STAB","STAG","STAR","STAY","STEM","STEP","STEW","STIR","STOP","STOW","STUB","STUD","STUN","SUBS","SUCH","SUCK","SUED","SUES","SUIT","SUMO","SUMS","SUNG","SUNK","SUNS","SURE","SURF","SWAN","SWAP","SWAT","SWAY","SWIM","TABS","TACK","TACO","TAGS","TAIL","TAKE","TALE","TALK","TALL","TAME","TANG","TANK","TAPE","TAPS","TART","TASK","TATE","TAXA","TAXI","TEAK","TEAL","TEAM","TEAR","TEAS","TEEN","TEES","TELE","TELL","TEMP","TEND","TENS","TENT","TERM","TEST","TEXT","THAN","THAT","THEE","THEM","THEN","THEY","THIN","THIS","THOU","THRU","THUG","THUS","TICK","TIDE","TIDY","TIED","TIER","TIES","TIFF","TILE","TILL","TILT","TIME","TINS","TINT","TINY","TIPS","TIRE","TOAD","TOBY","TOES","TOLD","TOLL","TOMB","TOME","TOMS","TONE","TONG","TONS","TOOK","TOOL","TOPS","TORE","TORI","TORN","TORO","TORT","TORY","TOSS","TOTE","TOUR","TOUT","TOWN","TOYS","TRAD","TRAM","TRAP","TRAY","TREE","TREK","TREY","TRIM","TRIO","TRIP","TROY","TRUE","TUBA","TUBE","TUBS","TUCK","TUFF","TUNA","TUNE","TURF","TURK","TURN","TWIN","TYNE","TYPE","TYPO","TYRE","UNIT","UREA","VAIL","VAIN","VALE","VANS","VARY","VASE","VAST","VEAL","VEIL","VEIN","VENT","VERA","VERB","VERT","VERY","VEST","VETO","VETS","VIAL","VIBE","VICE","VIDE","VILE","VINE","VISA","VITA","VIVA","VOLT","VOTE","VOWS","WADE","WAGE","WAIT","WAKE","WALK","WALL","WAND","WANT","WARD","WARE","WARM","WARN","WARP","WARS","WARY","WASH","WASP","WATT","WAVE","WAYS","WEAK","WEAR","WEBS","WEED","WEEK","WEEP","WEIR","WELD","WELL","WELT","WENT","WERE","WEST","WHAT","WHEN","WHEY","WHIP","WHOA","WHOM","WICK","WIDE","WIFE","WIGS","WILD","WILL","WILT","WIND","WINE","WING","WINK","WINS","WIPE","WIRE","WISE","WISH","WITH","WITS","WOES","WOKE","WOLF","WOMB","WONT","WOOD","WOOL","WORD","WORE","WORK","WORM","WORN","WORT","WRAP","WREN","WRIT","YARD","YARN","YEAH","YEAR","YEAS","YELL","YOGA","YOGI","YOKE","YOUR","YUAN","ZEAL","ZERO","ZETA","ZINC","ZONE","ZOOM","ZOOS"],"blocked":["AXEL","BETH","BRAD","DEAN","DIDO","FIAT","HANK","HOLT","HONG","JEAN","KENT","KHAN","KIRK","LANG","LOWE","LUNA","MATT","RAND","RUTH","SEPT","SITH","STAT","TING","TONY","TOON","TUNG","YANG"],"days":[{"start":"NEED","par":3,"difficulty":"Easy","shortest_routes":1,"legal_first_moves":8,"first_moves_on_par":["FEED"],"first_moves_plus1":["DEED","HEED","REED","SEED","WEED"],"first_moves_plus2_or_more":["NEEM","NERD"],"reference_route":["NEED","FEED","FEET","MEET"],"routes_listed":[["NEED","FEED","FEET","MEET"]]},{"start":"HELP","par":4,"difficulty":"Easy","shortest_routes":2,"legal_first_moves":8,"first_moves_on_par":["HEAP","HELD"],"first_moves_plus1":["HELL","HELM","HELO","HEMP","KELP"],"first_moves_plus2_or_more":["YELP"],"reference_route":["HELP","HEAP","HEAT","MEAT","MEET"],"routes_listed":[["HELP","HEAP","HEAT","MEAT","MEET"],["HELP","HELD","MELD","MELT","MEET"]]},{"start":"BOOK","par":5,"difficulty":"Easy","shortest_routes":6,"legal_first_moves":11,"first_moves_on_par":["BOOT"],"first_moves_plus1":["BOCK","BOOM","BOON","BOOS","HOOK","LOOK","ROOK","TOOK"],"first_moves_plus2_or_more":["COOK","NOOK"],"reference_route":["BOOK","BOOT","BOAT","BEAT","MEAT","MEET"],"routes_listed":[["BOOK","BOOT","BOAT","BEAT","BEET","MEET"],["BOOK","BOOT","BOAT","BEAT","MEAT","MEET"],["BOOK","BOOT","BOAT","MOAT","MEAT","MEET"],["BOOK","BOOT","BOLT","BELT","BEET","MEET"],["BOOK","BOOT","BOLT","BELT","MELT","MEET"],["BOOK","BOOT","MOOT","MOAT","MEAT","MEET"]]},{"start":"LOVE","par":6,"difficulty":"Medium","shortest_routes":10,"legal_first_moves":13,"first_moves_on_par":["COVE","LONE","LORE","LOSE","MOVE"],"first_moves_plus1":["DOVE","HOVE","LIVE","LOBE","LODE","LOGE","LOWE","ROVE"],"first_moves_plus2_or_more":[],"reference_route":["LOVE","MOVE","MOLE","MALE","MALT","MELT","MEET"],"routes_listed":[["LOVE","COVE","COLE","COLT","CELT","MELT","MEET"],["LOVE","LONE","BONE","BENE","BENT","BEET","MEET"],["LOVE","LORE","MORE","MORT","MOAT","MEAT","MEET"],["LOVE","LOSE","LOST","LEST","BEST","BEET","MEET"],["LOVE","LOSE","LOST","MOST","MOAT","MEAT","MEET"],["LOVE","MOVE","MOLE","MALE","MALT","MELT","MEET"],["LOVE","MOVE","MOLE","MILE","MILT","MELT","MEET"],["LOVE","MOVE","MOLE","MOLD","MELD","MELT","MEET"],["LOVE","MOVE","MORE","MORT","MOAT","MEAT","MEET"],["LOVE","MOVE","MOTE","MOTT","MOAT","MEAT","MEET"]]},{"start":"WEST","par":3,"difficulty":"Easy","shortest_routes":2,"legal_first_moves":13,"first_moves_on_par":["BEST","WELT"],"first_moves_plus1":["JEST","LEST","NEST","PEST","REST","TEST","VEST","WENT","WEPT","WERT","ZEST"],"first_moves_plus2_or_more":[],"reference_route":["WEST","BEST","BEET","MEET"],"routes_listed":[["WEST","BEST","BEET","MEET"],["WEST","WELT","MELT","MEET"]]},{"start":"BANK","par":5,"difficulty":"Easy","shortest_routes":6,"legal_first_moves":15,"first_moves_on_par":["BAND","BANE","BANS","BASK","BUNK"],"first_moves_plus1":["BACK","BALK","BANG","BARK","RANK"],"first_moves_plus2_or_more":["DANK","HANK","SANK","TANK","YANK"],"reference_route":["BANK","BAND","BEND","BENT","BEET","MEET"],"routes_listed":[["BANK","BAND","BEND","BENT","BEET","MEET"],["BANK","BANE","BENE","BENT","BEET","MEET"],["BANK","BANS","BENS","BEES","BEET","MEET"],["BANK","BANS","BENS","BENT","BEET","MEET"],["BANK","BASK","BAST","BEST","BEET","MEET"],["BANK","BUNK","BUNT","BENT","BEET","MEET"]]},{"start":"DUTY","par":7,"difficulty":"Medium","shortest_routes":25,"legal_first_moves":2,"first_moves_on_par":["DOTY","DULY"],"first_moves_plus1":[],"first_moves_plus2_or_more":[],"reference_route":["DUTY","DULY","DULL","BULL","BELL","BELT","MELT","MEET"],"routes_listed":[["DUTY","DOTY","DOTH","MOTH","MOTT","MOAT","MEAT","MEET"],["DUTY","DOTY","DOTS","BOTS","BETS","BEES","BEET","MEET"],["DUTY","DOTY","DOTS","DOES","FOES","FEES","FEET","MEET"],["DUTY","DOTY","DOTS","MOTS","MOTT","MOAT","MEAT","MEET"],["DUTY","DULY","DULL","BULL","BELL","BELT","BEET","MEET"],["DUTY","DULY","DULL","BULL","BELL","BELT","MELT","MEET"],["DUTY","DULY","DULL","CULL","CELL","CELT","MELT","MEET"],["DUTY","DULY","DULL","CULL","CULT","CELT","MELT","MEET"],["DUTY","DULY","DULL","DELL","BELL","BELT","BEET","MEET"],["DUTY","DULY","DULL","DELL","BELL","BELT","MELT","MEET"],["DUTY","DULY","DULL","DELL","CELL","CELT","MELT","MEET"],["DUTY","DULY","DULL","DELL","DEAL","MEAL","MEAT","MEET"],["DUTY","DULY","DULL","DELL","FELL","FEEL","FEET","MEET"],["DUTY","DULY","DULL","DELL","FELL","FELT","FEET","MEET"],["DUTY","DULY","DULL","DELL","FELL","FELT","MELT","MEET"],["DUTY","DULY","DULL","DELL","WELL","WELT","MELT","MEET"],["DUTY","DULY","DULL","DILL","MILL","MILT","MELT","MEET"],["DUTY","DULY","DULL","DUAL","DEAL","MEAL","MEAT","MEET"],["DUTY","DULY","DULL","DUEL","FUEL","FEEL","FEET","MEET"],["DUTY","DULY","DULL","FULL","FELL","FEEL","FEET","MEET"]]},{"start":"YEAR","par":4,"difficulty":"Easy","shortest_routes":9,"legal_first_moves":14,"first_moves_on_par":["BEAR","FEAR","HEAR","NEAR","PEAR","SEAR"],"first_moves_plus1":["DEAR","GEAR","LEAR","REAR","TEAR","WEAR","YEAS"],"first_moves_plus2_or_more":["YEAH"],"reference_route":["YEAR","BEAR","BEAT","MEAT","MEET"],"routes_listed":[["YEAR","BEAR","BEAT","BEET","MEET"],["YEAR","BEAR","BEAT","MEAT","MEET"],["YEAR","BEAR","BEER","BEET","MEET"],["YEAR","FEAR","FEAT","FEET","MEET"],["YEAR","FEAR","FEAT","MEAT","MEET"],["YEAR","HEAR","HEAT","MEAT","MEET"],["YEAR","NEAR","NEAT","MEAT","MEET"],["YEAR","PEAR","PEAT","MEAT","MEET"],["YEAR","SEAR","SEAT","MEAT","MEET"]]},{"start":"KIND","par":5,"difficulty":"Easy","shortest_routes":7,"legal_first_moves":10,"first_moves_on_par":["BIND","FIND","MIND"],"first_moves_plus1":["HIND","KINE","KINK","KINO","RIND","WIND"],"first_moves_plus2_or_more":["KING"],"reference_route":["KIND","BIND","BEND","BENT","BEET","MEET"],"routes_listed":[["KIND","BIND","BEND","BENT","BEET","MEET"],["KIND","FIND","FEND","FEED","FEET","MEET"],["KIND","MIND","MEND","MEAD","MEAT","MEET"],["KIND","MIND","MEND","MELD","MELT","MEET"],["KIND","MIND","MILD","MELD","MELT","MEET"],["KIND","MIND","MILD","MILT","MELT","MEET"],["KIND","MIND","MINT","MILT","MELT","MEET"]]},{"start":"ROCK","par":6,"difficulty":"Medium","shortest_routes":10,"legal_first_moves":10,"first_moves_on_par":["BOCK","DOCK","HOCK","MOCK","RACK","RICK","ROOK"],"first_moves_plus1":["JOCK","LOCK","SOCK"],"first_moves_plus2_or_more":[],"reference_route":["ROCK","DOCK","DECK","PECK","PEEK","MEEK","MEET"],"routes_listed":[["ROCK","BOCK","BECK","BEAK","BEAT","BEET","MEET"],["ROCK","BOCK","BECK","BEAK","BEAT","MEAT","MEET"],["ROCK","BOCK","BECK","PECK","PEEK","MEEK","MEET"],["ROCK","DOCK","DECK","PECK","PEEK","MEEK","MEET"],["ROCK","HOCK","HECK","PECK","PEEK","MEEK","MEET"],["ROCK","MOCK","MICK","MILK","MILT","MELT","MEET"],["ROCK","RACK","PACK","PECK","PEEK","MEEK","MEET"],["ROCK","RICK","MICK","MILK","MILT","MELT","MEET"],["ROCK","RICK","PICK","PECK","PEEK","MEEK","MEET"],["ROCK","ROOK","ROOT","MOOT","MOAT","MEAT","MEET"]]},{"start":"ATOM","par":8,"difficulty":"Hard","shortest_routes":2,"legal_first_moves":1,"first_moves_on_par":["ATOP"],"first_moves_plus1":[],"first_moves_plus2_or_more":[],"reference_route":["ATOM","ATOP","STOP","STEP","STEM","SEEM","SEEK","MEEK","MEET"],"routes_listed":[["ATOM","ATOP","STOP","SCOP","SCOT","SCAT","SEAT","MEAT","MEET"],["ATOM","ATOP","STOP","STEP","STEM","SEEM","SEEK","MEEK","MEET"]]},{"start":"LAST","par":4,"difficulty":"Easy","shortest_routes":3,"legal_first_moves":15,"first_moves_on_par":["BAST","LEST","MAST"],"first_moves_plus1":["CAST","EAST","FAST","GAST","HAST","LIST","LOST","LUST","PAST","VAST"],"first_moves_plus2_or_more":["LASH","LASS"],"reference_route":["LAST","LEST","BEST","BEET","MEET"],"routes_listed":[["LAST","BAST","BEST","BEET","MEET"],["LAST","LEST","BEST","BEET","MEET"],["LAST","MAST","MALT","MELT","MEET"]]},{"start":"DESK","par":5,"difficulty":"Easy","shortest_routes":1,"legal_first_moves":3,"first_moves_on_par":["DECK"],"first_moves_plus1":["DUSK"],"first_moves_plus2_or_more":["DISK"],"reference_route":["DESK","DECK","PECK","PEEK","MEEK","MEET"],"routes_listed":[["DESK","DECK","PECK","PEEK","MEEK","MEET"]]},{"start":"TOUR","par":6,"difficulty":"Medium","shortest_routes":10,"legal_first_moves":7,"first_moves_on_par":["SOUR","TORR","TOUT"],"first_moves_plus1":["FOUR","HOUR","POUR","YOUR"],"first_moves_plus2_or_more":[],"reference_route":["TOUR","TOUT","BOUT","BOAT","BEAT","MEAT","MEET"],"routes_listed":[["TOUR","SOUR","SOAR","SEAR","SEAT","MEAT","MEET"],["TOUR","TORR","TORT","MORT","MOAT","MEAT","MEET"],["TOUR","TOUT","BOUT","BOAT","BEAT","BEET","MEET"],["TOUR","TOUT","BOUT","BOAT","BEAT","MEAT","MEET"],["TOUR","TOUT","BOUT","BOAT","MOAT","MEAT","MEET"],["TOUR","TOUT","BOUT","BOLT","BELT","BEET","MEET"],["TOUR","TOUT","BOUT","BOLT","BELT","MELT","MEET"],["TOUR","TOUT","GOUT","GOAT","MOAT","MEAT","MEET"],["TOUR","TOUT","TOOT","MOOT","MOAT","MEAT","MEET"],["TOUR","TOUT","TORT","MORT","MOAT","MEAT","MEET"]]},{"start":"REAL","par":3,"difficulty":"Easy","shortest_routes":1,"legal_first_moves":13,"first_moves_on_par":["MEAL"],"first_moves_plus1":["DEAL","HEAL","READ","REEL","SEAL","TEAL","VEAL","ZEAL"],"first_moves_plus2_or_more":["REAM","REAP","REAR","RIAL"],"reference_route":["REAL","MEAL","MEAT","MEET"],"routes_listed":[["REAL","MEAL","MEAT","MEET"]]},{"start":"BIRD","par":5,"difficulty":"Easy","shortest_routes":2,"legal_first_moves":3,"first_moves_on_par":["BIND","BIRR"],"first_moves_plus1":["BARD"],"first_moves_plus2_or_more":[],"reference_route":["BIRD","BIND","BEND","BENT","BEET","MEET"],"routes_listed":[["BIRD","BIND","BEND","BENT","BEET","MEET"],["BIRD","BIRR","BIER","BEER","BEET","MEET"]]},{"start":"LAMP","par":7,"difficulty":"Medium","shortest_routes":18,"legal_first_moves":9,"first_moves_on_par":["CAMP","DAMP","LAME","LIMP","LUMP"],"first_moves_plus1":["LAMA","LAMB","RAMP","VAMP"],"first_moves_plus2_or_more":[],"reference_route":["LAMP","CAMP","CARP","CART","MART","MALT","MELT","MEET"],"routes_listed":[["LAMP","CAMP","CARP","CART","MART","MALT","MELT","MEET"],["LAMP","DAMP","DAME","DALE","MALE","MALT","MELT","MEET"],["LAMP","LAME","DAME","DALE","MALE","MALT","MELT","MEET"],["LAMP","LAME","GAME","GALE","MALE","MALT","MELT","MEET"],["LAMP","LAME","LACE","MACE","MALE","MALT","MELT","MEET"],["LAMP","LAME","LAKE","MAKE","MALE","MALT","MELT","MEET"],["LAMP","LAME","LANE","BANE","BENE","BENT","BEET","MEET"],["LAMP","LAME","LANE","MANE","MALE","MALT","MELT","MEET"],["LAMP","LAME","LATE","MATE","MALE","MALT","MELT","MEET"],["LAMP","LAME","LATE","MATE","MATT","MALT","MELT","MEET"],["LAMP","LAME","LIME","MIME","MILE","MILT","MELT","MEET"],["LAMP","LAME","SAME","SALE","MALE","MALT","MELT","MEET"],["LAMP","LAME","SAME","SALE","SALT","MALT","MELT","MEET"],["LAMP","LAME","TAME","TALE","MALE","MALT","MELT","MEET"],["LAMP","LIMP","LIME","MIME","MILE","MILT","MELT","MEET"],["LAMP","LIMP","LISP","LIST","LEST","BEST","BEET","MEET"],["LAMP","LIMP","LISP","LIST","MIST","MILT","MELT","MEET"],["LAMP","LUMP","HUMP","HEMP","HEAP","HEAT","MEAT","MEET"]]},{"start":"ROAD","par":4,"difficulty":"Easy","shortest_routes":1,"legal_first_moves":7,"first_moves_on_par":["READ"],"first_moves_plus1":["LOAD","ROAN"],"first_moves_plus2_or_more":["ROAM","ROAR","ROOD","TOAD"],"reference_route":["ROAD","READ","MEAD","MEAT","MEET"],"routes_listed":[["ROAD","READ","MEAD","MEAT","MEET"]]},{"start":"LIFE","par":6,"difficulty":"Medium","shortest_routes":20,"legal_first_moves":11,"first_moves_on_par":["FIFE","LICE","LIFT","LIKE","LIME","LINE","LIRE","LITE"],"first_moves_plus1":["LIVE","RIFE","WIFE"],"first_moves_plus2_or_more":[],"reference_route":["LIFE","LIFT","LEFT","LENT","BENT","BEET","MEET"],"routes_listed":[["LIFE","FIFE","FILE","MILE","MILT","MELT","MEET"],["LIFE","LICE","MICE","MILE","MILT","MELT","MEET"],["LIFE","LIFT","GIFT","GILT","MILT","MELT","MEET"],["LIFE","LIFT","LEFT","HEFT","HEAT","MEAT","MEET"],["LIFE","LIFT","LEFT","LENT","BENT","BEET","MEET"],["LIFE","LIFT","LEFT","LEST","BEST","BEET","MEET"],["LIFE","LIFT","LINT","LENT","BENT","BEET","MEET"],["LIFE","LIFT","LINT","MINT","MILT","MELT","MEET"],["LIFE","LIFT","LIST","LEST","BEST","BEET","MEET"],["LIFE","LIFT","LIST","MIST","MILT","MELT","MEET"],["LIFE","LIFT","SIFT","SILT","MILT","MELT","MEET"],["LIFE","LIKE","MIKE","MILE","MILT","MELT","MEET"],["LIFE","LIME","MIME","MILE","MILT","MELT","MEET"],["LIFE","LINE","LINT","LENT","BENT","BEET","MEET"],["LIFE","LINE","LINT","MINT","MILT","MELT","MEET"],["LIFE","LINE","MINE","MILE","MILT","MELT","MEET"],["LIFE","LINE","MINE","MINT","MILT","MELT","MEET"],["LIFE","LIRE","MIRE","MILE","MILT","MELT","MEET"],["LIFE","LITE","MITE","MILE","MILT","MELT","MEET"],["LIFE","LITE","MITE","MITT","MILT","MELT","MEET"]]},{"start":"HARD","par":5,"difficulty":"Easy","shortest_routes":6,"legal_first_moves":13,"first_moves_on_par":["HART","HERD"],"first_moves_plus1":["BARD","CARD","HAND","HARE","HARK","HARM","HARP","PARD","WARD"],"first_moves_plus2_or_more":["LARD","YARD"],"reference_route":["HARD","HERD","HEAD","HEAT","MEAT","MEET"],"routes_listed":[["HARD","HART","HALT","MALT","MELT","MEET"],["HARD","HART","MART","MALT","MELT","MEET"],["HARD","HERD","HEAD","HEAT","MEAT","MEET"],["HARD","HERD","HEAD","MEAD","MEAT","MEET"],["HARD","HERD","HEED","FEED","FEET","MEET"],["HARD","HERD","HELD","MELD","MELT","MEET"]]},{"start":"ARMY","par":8,"difficulty":"Hard","shortest_routes":1,"legal_first_moves":2,"first_moves_on_par":["ARMS"],"first_moves_plus1":[],"first_moves_plus2_or_more":["ARTY"],"reference_route":["ARMY","ARMS","AIMS","AIDS","BIDS","BEDS","BEES","BEET","MEET"],"routes_listed":[["ARMY","ARMS","AIMS","AIDS","BIDS","BEDS","BEES","BEET","MEET"]]},{"start":"TEAM","par":4,"difficulty":"Easy","shortest_routes":4,"legal_first_moves":9,"first_moves_on_par":["BEAM","SEAM","TEAL"],"first_moves_plus1":["REAM","TEAK","TEAR","TEAS"],"first_moves_plus2_or_more":["TERM","TRAM"],"reference_route":["TEAM","BEAM","BEAT","MEAT","MEET"],"routes_listed":[["TEAM","BEAM","BEAT","BEET","MEET"],["TEAM","BEAM","BEAT","MEAT","MEET"],["TEAM","SEAM","SEAT","MEAT","MEET"],["TEAM","TEAL","MEAL","MEAT","MEET"]]},{"start":"WAIT","par":5,"difficulty":"Easy","shortest_routes":6,"legal_first_moves":8,"first_moves_on_par":["BAIT","WANT","WART","WATT"],"first_moves_plus1":["GAIT","WAIL","WHIT","WRIT"],"first_moves_plus2_or_more":[],"reference_route":["WAIT","WANT","WENT","BENT","BEET","MEET"],"routes_listed":[["WAIT","BAIT","BAST","BEST","BEET","MEET"],["WAIT","WANT","WENT","BENT","BEET","MEET"],["WAIT","WANT","WENT","WELT","MELT","MEET"],["WAIT","WART","MART","MALT","MELT","MEET"],["WAIT","WART","WERT","WELT","MELT","MEET"],["WAIT","WATT","MATT","MALT","MELT","MEET"]]},{"start":"COOK","par":6,"difficulty":"Medium","shortest_routes":15,"legal_first_moves":10,"first_moves_on_par":["BOOK","COOL","COOS","CORK","HOOK","LOOK","ROOK","TOOK"],"first_moves_plus1":["COOP","NOOK"],"first_moves_plus2_or_more":[],"reference_route":["COOK","BOOK","BOOT","BOAT","BEAT","MEAT","MEET"],"routes_listed":[["COOK","BOOK","BOOT","BOAT","BEAT","BEET","MEET"],["COOK","BOOK","BOOT","BOAT","BEAT","MEAT","MEET"],["COOK","BOOK","BOOT","BOAT","MOAT","MEAT","MEET"],["COOK","BOOK","BOOT","BOLT","BELT","BEET","MEET"],["COOK","BOOK","BOOT","BOLT","BELT","MELT","MEET"],["COOK","BOOK","BOOT","MOOT","MOAT","MEAT","MEET"],["COOK","COOL","COAL","COAT","MOAT","MEAT","MEET"],["COOK","COOS","COLS","CELS","CELT","MELT","MEET"],["COOK","COOS","COLS","COLT","CELT","MELT","MEET"],["COOK","COOS","MOOS","MOOT","MOAT","MEAT","MEET"],["COOK","CORK","PORK","PERK","PEEK","MEEK","MEET"],["COOK","HOOK","HOOT","MOOT","MOAT","MEAT","MEET"],["COOK","LOOK","LOOT","MOOT","MOAT","MEAT","MEET"],["COOK","ROOK","ROOT","MOOT","MOAT","MEAT","MEET"],["COOK","TOOK","TOOT","MOOT","MOAT","MEAT","MEET"]]},{"start":"FILM","par":5,"difficulty":"Easy","shortest_routes":6,"legal_first_moves":5,"first_moves_on_par":["FILE","FILL","FILS"],"first_moves_plus1":["FILA"],"first_moves_plus2_or_more":["FIRM"],"reference_route":["FILM","FILL","FELL","FEEL","FEET","MEET"],"routes_listed":[["FILM","FILE","MILE","MILT","MELT","MEET"],["FILM","FILL","FELL","FEEL","FEET","MEET"],["FILM","FILL","FELL","FELT","FEET","MEET"],["FILM","FILL","FELL","FELT","MELT","MEET"],["FILM","FILL","MILL","MILT","MELT","MEET"],["FILM","FILS","MILS","MILT","MELT","MEET"]]},{"start":"STOP","par":6,"difficulty":"Medium","shortest_routes":2,"legal_first_moves":5,"first_moves_on_par":["SCOP","STEP"],"first_moves_plus1":["SHOP","STOW"],"first_moves_plus2_or_more":["ATOP"],"reference_route":["STOP","STEP","STEM","SEEM","SEEK","MEEK","MEET"],"routes_listed":[["STOP","SCOP","SCOT","SCAT","SEAT","MEAT","MEET"],["STOP","STEP","STEM","SEEM","SEEK","MEEK","MEET"]]},{"start":"TRIP","par":7,"difficulty":"Medium","shortest_routes":31,"legal_first_moves":7,"first_moves_on_par":["GRIP","TRAP","TRIG","TRIM","TRIO","TROP"],"first_moves_plus1":["DRIP"],"first_moves_plus2_or_more":[],"reference_route":["TRIP","TRAP","TRAM","TEAM","BEAM","BEAT","MEAT","MEET"],"routes_listed":[["TRIP","GRIP","GRIT","BRIT","BRAT","BEAT","BEET","MEET"],["TRIP","GRIP","GRIT","BRIT","BRAT","BEAT","MEAT","MEET"],["TRIP","TRAP","TRAD","BRAD","BEAD","BEAT","BEET","MEET"],["TRIP","TRAP","TRAD","BRAD","BEAD","BEAT","MEAT","MEET"],["TRIP","TRAP","TRAD","BRAD","BEAD","MEAD","MEAT","MEET"],["TRIP","TRAP","TRAD","BRAD","BRAT","BEAT","BEET","MEET"],["TRIP","TRAP","TRAD","BRAD","BRAT","BEAT","MEAT","MEET"],["TRIP","TRAP","TRAM","TEAM","BEAM","BEAT","BEET","MEET"],["TRIP","TRAP","TRAM","TEAM","BEAM","BEAT","MEAT","MEET"],["TRIP","TRAP","TRAM","TEAM","SEAM","SEAT","MEAT","MEET"],["TRIP","TRAP","TRAM","TEAM","TEAL","MEAL","MEAT","MEET"],["TRIP","TRAP","TRAY","BRAY","BRAT","BEAT","BEET","MEET"],["TRIP","TRAP","TRAY","BRAY","BRAT","BEAT","MEAT","MEET"],["TRIP","TRAP","TRAY","FRAY","FRAT","FEAT","FEET","MEET"],["TRIP","TRAP","TRAY","FRAY","FRAT","FEAT","MEAT","MEET"],["TRIP","TRAP","TRAY","FRAY","FRAT","FRET","FEET","MEET"],["TRIP","TRIG","BRIG","BRAG","BRAT","BEAT","BEET","MEET"],["TRIP","TRIG","BRIG","BRAG","BRAT","BEAT","MEAT","MEET"],["TRIP","TRIG","BRIG","BRIT","BRAT","BEAT","BEET","MEET"],["TRIP","TRIG","BRIG","BRIT","BRAT","BEAT","MEAT","MEET"]]},{"start":"ARCH","par":9,"difficulty":"Hard","shortest_routes":4,"legal_first_moves":2,"first_moves_on_par":["ARCS"],"first_moves_plus1":["ARCO"],"first_moves_plus2_or_more":[],"reference_route":["ARCH","ARCS","ARES","AYES","DYES","DYED","DEED","FEED","FEET","MEET"],"routes_listed":[["ARCH","ARCS","ARES","AYES","DYES","DOES","FOES","FEES","FEET","MEET"],["ARCH","ARCS","ARES","AYES","DYES","DYED","DEED","FEED","FEET","MEET"],["ARCH","ARCS","ARES","AYES","DYES","DYER","DEER","BEER","BEET","MEET"],["ARCH","ARCS","ARMS","AIMS","AIDS","BIDS","BEDS","BEES","BEET","MEET"]]},{"start":"KING","par":6,"difficulty":"Medium","shortest_routes":23,"legal_first_moves":12,"first_moves_on_par":["KIND","KINE","KINK","KINO","LING","PING","TING"],"first_moves_plus1":["DING","RING","SING","WING","ZING"],"first_moves_plus2_or_more":[],"reference_route":["KING","KIND","BIND","BEND","BENT","BEET","MEET"],"routes_listed":[["KING","KIND","BIND","BEND","BENT","BEET","MEET"],["KING","KIND","FIND","FEND","FEED","FEET","MEET"],["KING","KIND","MIND","MEND","MEAD","MEAT","MEET"],["KING","KIND","MIND","MEND","MELD","MELT","MEET"],["KING","KIND","MIND","MILD","MELD","MELT","MEET"],["KING","KIND","MIND","MILD","MILT","MELT","MEET"],["KING","KIND","MIND","MINT","MILT","MELT","MEET"],["KING","KINE","MINE","MILE","MILT","MELT","MEET"],["KING","KINE","MINE","MINT","MILT","MELT","MEET"],["KING","KINK","MINK","MILK","MILT","MELT","MEET"],["KING","KINK","MINK","MINT","MILT","MELT","MEET"],["KING","KINO","KENO","KENT","BENT","BEET","MEET"],["KING","KINO","KILO","KILT","MILT","MELT","MEET"],["KING","KINO","KILO","MILO","MILT","MELT","MEET"],["KING","LING","LINT","LENT","BENT","BEET","MEET"],["KING","LING","LINT","MINT","MILT","MELT","MEET"],["KING","PING","PINT","MINT","MILT","MELT","MEET"],["KING","PING","PINT","PENT","BENT","BEET","MEET"],["KING","PING","PINT","PENT","PEAT","MEAT","MEET"],["KING","PING","PINT","PENT","PELT","MELT","MEET"]]},{"start":"ANTE","par":10,"difficulty":"Hard","shortest_routes":7,"legal_first_moves":2,"first_moves_on_par":["ANTS"],"first_moves_plus1":["ANTI"],"first_moves_plus2_or_more":[],"reference_route":["ANTE","ANTS","ACTS","ACES","AYES","DYES","DYED","DEED","FEED","FEET","MEET"],"routes_listed":[["ANTE","ANTS","ACTS","ACES","AYES","DYES","DOES","FOES","FEES","FEET","MEET"],["ANTE","ANTS","ACTS","ACES","AYES","DYES","DYED","DEED","FEED","FEET","MEET"],["ANTE","ANTS","ACTS","ACES","AYES","DYES","DYER","DEER","BEER","BEET","MEET"],["ANTE","ANTS","ARTS","ARES","AYES","DYES","DOES","FOES","FEES","FEET","MEET"],["ANTE","ANTS","ARTS","ARES","AYES","DYES","DYED","DEED","FEED","FEET","MEET"],["ANTE","ANTS","ARTS","ARES","AYES","DYES","DYER","DEER","BEER","BEET","MEET"],["ANTE","ANTS","ARTS","ARMS","AIMS","AIDS","BIDS","BEDS","BEES","BEET","MEET"]]}],"defs":{"ACES":"Playing cards with one pip; also experts at something.","ACTS":"Things done; also the main divisions of a play.","AIDS":"Helps; also things that give help, like hearing aids.","AIMS":"Goals; or points something at a target.","ANTE":"A stake each player puts in before a hand of poker is dealt.","ANTS":"Small social insects that live in colonies.","ARCH":"A curved structure spanning an opening.","ARCS":"Curved lines, or parts of a circle.","ARES":"Plural of are, a metric unit of area equal to 100 square metres.","ARMS":"The upper limbs; also weapons.","ARMY":"A large organised force of soldiers.","ATOM":"The smallest unit of a chemical element.","ATOP":"On the top of.","AYES":"Votes in favour.","BAND":"A group of musicians; or a strip of material.","BANK":"A place that keeps money; or the land beside a river.","BEAM":"A long piece of timber or metal; or a ray of light.","BEAR":"A large heavy mammal; or to carry or put up with.","BEAT":"To defeat or strike; also a steady rhythm.","BEDS":"Pieces of furniture for sleeping on.","BEES":"Flying insects that make honey.","BEET":"A plant grown for its sweet root.","BELL":"A hollow metal object that rings when struck.","BELT":"A strap worn around the waist.","BEND":"A curve; or to make something curved.","BENT":"Not straight; past tense of bend.","BEST":"Of the highest quality.","BIDS":"Offers of a price; attempts to win something.","BIND":"To tie or fasten tightly.","BIRD":"A feathered animal with wings that lays eggs.","BOAT":"A small vessel for travelling on water.","BOOK":"A set of printed pages bound together; or to reserve.","BOOT":"A sturdy shoe that covers the ankle.","BOUT":"A short period of activity, such as a boxing match.","BULL":"An adult male of cattle.","CAMP":"A place with tents or huts for a short stay.","CARP":"A freshwater fish; or to complain about small things.","CART":"A wheeled vehicle pulled or pushed by hand or by an animal.","COOK":"To prepare food with heat; a person who does so.","DECK":"The floor of a ship; or a pack of cards.","DEED":"An action; or a legal document for property.","DESK":"A table for writing or working at.","DOCK":"A place where ships are loaded and unloaded.","DULL":"Boring; or not sharp or bright.","DULY":"In the proper or expected way.","DUTY":"Something you are obliged to do; also a tax on goods.","DYED":"Coloured with dye.","DYES":"Substances used to colour cloth or hair.","FEED":"To give food to.","FEEL":"To touch, or to experience an emotion.","FEET":"Plural of foot.","FELL":"Past tense of fall; or to cut down a tree.","FILL":"To make full.","FILM":"A movie; or a thin layer covering something.","HARD":"Firm and solid; or difficult.","HEAD":"The top part of the body; or a leader.","HEAP":"An untidy pile of things.","HEAT":"Warmth; or a round of a race.","HELP":"To make something easier for someone.","HERD":"A large group of animals that live together.","KIND":"Friendly and caring; or a sort or type.","KING":"A male ruler of a country.","LAMP":"A device that gives light.","LAST":"Coming after all others; or to continue.","LEFT":"The side opposite right; past tense of leave.","LENT":"Past tense of lend.","LEST":"In case; for fear that.","LIFE":"The state of being alive.","LIFT":"To raise; also an elevator.","LOVE":"A deep feeling of affection.","MALE":"Of the sex that does not bear young.","MALT":"Grain soaked and dried, used in brewing.","MART":"A market or shop.","MEAD":"An alcoholic drink made from honey.","MEAL":"Food eaten at one sitting; also coarsely ground grain.","MEAT":"The flesh of an animal eaten as food.","MEEK":"Quiet, gentle and easily led.","MEET":"To come together with someone. The target, every day.","MELT":"To turn from solid to liquid with heat.","MOLE":"A small burrowing mammal; or a dark spot on the skin.","MOVE":"To change position.","NEED":"To require something.","PECK":"To strike with a beak.","PEEK":"A quick look.","READ":"To look at and understand written words.","REAL":"Actually existing; not fake.","ROAD":"A way for vehicles to travel along.","ROCK":"Hard stone; or to sway back and forth.","SEEK":"To look for.","SEEM":"To appear to be.","STEM":"The main stalk of a plant.","STEP":"One movement of the foot in walking.","STOP":"To come to an end; or a place where a bus halts.","TEAM":"A group working or playing together.","TOUR":"A journey visiting several places.","TOUT":"To praise or promote something loudly.","TRAM":"A passenger vehicle that runs on rails in the street.","TRAP":"A device for catching animals.","TRIP":"A journey; or to stumble.","WAIT":"To stay until something happens.","WANT":"To wish for.","WENT":"Past tense of go.","WEST":"The direction where the sun sets.","YEAR":"Twelve months; the time Earth takes to orbit the sun."}};
+const LOGO="<svg viewBox=\"0 0 64 64\" role=\"img\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" rx=\"18\" fill=\"#fff\"/><path d=\"M3 30l11-9 9 13-11 9z\" fill=\"#ff6a4d\"/><path d=\"M61 30l-11-9-9 13 11 9z\" fill=\"#13203b\"/><path d=\"M18 25l9-4c3-1 6-1 8 1l13 4-5 11-5 3-12-6z\" fill=\"#8fb0ff\"/><path d=\"M46 24l-11-2c-3 0-5 0-7 2l-6 5c-2 2 0 5 3 4l6-3 12 9c2 2 5 0 4-2 2 1 5-1 4-3 2 0 4-2 2-4z\" fill=\"#2256e8\"/><path d=\"M31 32l9 7m-5-11l9 7m-13-1l8 6\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/></svg>";
+</script>
+<script>
+{
+// ---------- config ----------
+// Day 1 goes live at this moment (08:00 UTC). One constant to change at launch.
+const LAUNCH = Date.UTC(2026, 11, 16, 8, 0, 0);
+const DAY = 864e5;
+const SITE_URL = '';          // set to the real domain once chosen; falls back to this page's address
+const API_BASE = null;        // e.g. '/api' once the anonymous stats server exists
+const TARGET = 'MEET';
+const MAXPAR_LABEL = 10;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const fmt = n => n.toLocaleString('en-US');
+const ord = i => ['1st','2nd','3rd','4th'][i];
+
+// ---------- storage ----------
+const mem = {};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? (k in mem ? mem[k] : d) : JSON.parse(v); } catch { return k in mem ? mem[k] : d; } },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+// ---------- analytics ----------
+window.meetleEvents = [];
+function track(name, data) {
+  window.meetleEvents.push({ name, data, t: Date.now() });
+  try { window.umami && window.umami.track(name, data); } catch {}
+}
+
+// ---------- engine ----------
+const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const V = new Set(DATA.words);
+const BL = new Set(DATA.blocked);
+const EV = new Set(DATA.everyday.filter(w => !BL.has(w)));
+const EX = new Set(DATA.extended.filter(w => !BL.has(w)));
+const nbc = new Map();
+function neighbors(w) {
+  let r = nbc.get(w);
+  if (r) return r;
+  r = [];
+  for (let i = 0; i < 4; i++) for (const c of AZ) {
+    if (c === w[i]) continue;
+    const b = w.slice(0, i) + c + w.slice(i + 1);
+    if (V.has(b)) r.push(b);
+  }
+  nbc.set(w, r);
+  return r;
+}
+function oneLetterDifferent(a, b) { let d = 0; for (let i = 0; i < 4; i++) if (a[i] !== b[i]) d++; return d === 1; }
+function isValidStep(a, b) { return V.has(b) && oneLetterDifferent(a, b); }
+const distCache = new Map();
+function distances(to, S = V, key = '') {
+  const k = to + key;
+  if (distCache.has(k)) return distCache.get(k);
+  const d = new Map([[to, 0]]), q = [to];
+  for (let i = 0; i < q.length; i++) for (const b of neighbors(q[i])) if (S.has(b) && !d.has(b)) { d.set(b, d.get(q[i]) + 1); q.push(b); }
+  distCache.set(k, d);
+  return d;
+}
+const D = distances(TARGET);
+const DE = distances(TARGET, EV, ':E');
+const DX = distances(TARGET, EX, ':X');
+function enumerateShortestPaths(a, b, cap = 20, S = V, key = '') {
+  const d = distances(b, S, key), out = [];
+  if (!d.has(a)) return out;
+  const walk = p => {
+    if (out.length >= cap) return;
+    const w = p[p.length - 1];
+    if (w === b) { out.push(p.slice()); return; }
+    for (const n of [...neighbors(w)].sort()) if (S.has(n) && d.get(n) === d.get(w) - 1) { p.push(n); walk(p); p.pop(); if (out.length >= cap) return; }
+  };
+  walk([a]);
+  return out;
+}
+function shortestPath(a, b) { return enumerateShortestPaths(a, b, 1)[0] || null; }
+function countShortestPaths(a, b) {
+  const d = distances(b), memo = new Map();
+  const f = w => { if (w === b) return 1; if (memo.has(w)) return memo.get(w); let s = 0; for (const n of neighbors(w)) if (d.get(n) === d.get(w) - 1) s += f(n); memo.set(w, s); return s; };
+  return d.has(a) ? f(a) : 0;
+}
+const diffOf = p => p <= 5 ? 'Easy' : p <= 7 ? 'Medium' : 'Hard';
+function hintFrom(w) {
+  // next word on a shortest path, preferring everyday words, then extended
+  const dn = D.get(w);
+  const c = neighbors(w).filter(n => D.get(n) === dn - 1).sort();
+  return c.find(n => DE.get(n) === dn - 1) || c.find(n => DX.get(n) === dn - 1) || c[0];
+}
+function friendlyRoute(w) {
+  const p = D.get(w);
+  if (DE.get(w) === p) return enumerateShortestPaths(w, TARGET, 1, EV, ':E')[0];
+  if (DX.get(w) === p) return enumerateShortestPaths(w, TARGET, 1, EX, ':X')[0];
+  return shortestPath(w, TARGET);
+}
+function firstMoves(w) {
+  const p = D.get(w), g = { on: [], p1: [], p2: [] };
+  for (const n of [...neighbors(w)].sort()) { const e = 1 + D.get(n) - p; (e === 0 ? g.on : e === 1 ? g.p1 : g.p2).push(n); }
+  return g;
+}
+
+// ---------- puzzles ----------
+const RING = neighbors(TARGET).slice().sort();
+const launchStarts = new Set(DATA.days.map(d => d.start));
+const POOL = { Easy: [], Medium: [], Hard: [] };
+for (const w of [...EV].sort()) {
+  if (w === TARGET || RING.includes(w)) continue;
+  const p = D.get(w);
+  if (p < 3 || DX.get(w) !== p) continue;
+  POOL[diffOf(p)].push(w);
+}
+POOL.All = [...POOL.Easy, ...POOL.Medium, ...POOL.Hard];
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// After Day 30: auto-generated months, same rules (Everyday start, fair route, 16/10/4 mix, Hard days apart).
+const TEMPLATE = 'EEMEHMEMEEMHEMEMEEHMEMEMEHEMEE';
+const sched = {};
+for (const k of ['Easy', 'Medium', 'Hard']) {
+  const fair = POOL[k].filter(w => !launchStarts.has(w) && (k !== 'Easy' || DE.get(w) === D.get(w)));
+  sched[k] = shuffle(fair, rng(4242 + k.length));
+}
+function genStart(n) {
+  const i = n - 31, blk = Math.floor(i / 30), pos = i % 30, L = { E: 'Easy', M: 'Medium', H: 'Hard' }[TEMPLATE[pos]];
+  const before = [...TEMPLATE.slice(0, pos)].filter(c => c === TEMPLATE[pos]).length;
+  const per = [...TEMPLATE].filter(c => c === TEMPLATE[pos]).length;
+  const deck = sched[L];
+  return deck[(blk * per + before) % deck.length];
+}
+const pcache = new Map();
+function getPuzzle(n) {
+  if (pcache.has(n)) return pcache.get(n);
+  let P;
+  const d = DATA.days[n - 1];
+  if (d) P = { n, start: d.start, par: d.par, difficulty: d.difficulty, routes: d.shortest_routes, legal: d.legal_first_moves, ref: d.reference_route, list: d.routes_listed, fm: { on: d.first_moves_on_par, p1: d.first_moves_plus1, p2: d.first_moves_plus2_or_more } };
+  else {
+    const s = genStart(n), par = D.get(s);
+    P = { n, start: s, par, difficulty: diffOf(par), routes: countShortestPaths(s, TARGET), legal: neighbors(s).length, ref: friendlyRoute(s), list: enumerateShortestPaths(s, TARGET, 20), fm: firstMoves(s), generated: true };
+  }
+  pcache.set(n, P);
+  return P;
+}
+const debugDay = store.get('meetle.debugDay', null);
+const now = () => (debugDay ? LAUNCH + (debugDay - 1) * DAY + 3600e3 : Date.now());
+const puzzleAt = t => Math.floor((t - LAUNCH) / DAY) + 1;
+const currentN = () => puzzleAt(now());
+const nextReset = () => LAUNCH + currentN() * DAY;
+const dateOf = n => new Date(LAUNCH + (n - 1) * DAY);
+const fmtDate = (n, o = { year: 'numeric', month: 'long', day: 'numeric' }) => dateOf(n).toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
+function hms(ms) { ms = Math.max(0, ms); const s = Math.floor(ms / 1000); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+
+// ---------- rendering helpers ----------
+function tileHTML(L, i, cls = '') {
+  const hit = L && L === TARGET[i];
+  return `<div class="tile${hit ? ' hit' : ''}${cls}">${L ? esc(L) : ''}<span class="sr">${L ? (hit ? ', in the right spot' : '') : 'empty'}</span></div>`;
+}
+function rowHTML(w, cls = '', label = '') {
+  return `<div class="row${cls}" role="group" aria-label="${esc(label || w)}">${[0, 1, 2, 3].map(i => tileHTML(w[i], i)).join('')}</div>`;
+}
+const ladderHTML = words => words.map((w, i) => rowHTML(w, i === 0 ? ' lock' : '')).join('');
+const gridEmoji = words => words.map(w => [...w].map((c, i) => c === TARGET[i] ? '🟦' : '⬜').join('')).join('\n');
+const gridBlocks = words => `<div class="grid-share" aria-hidden="true">${words.map(w => `<div>${[...w].map((c, i) => `<i class="${c === TARGET[i] ? 'h' : ''}"></i>`).join('')}</div>`).join('')}</div>`;
+const miniPath = words => `<div class="minipath">${words.map(w => rowHTML(w)).join('')}</div>`;
+function changeText(a, b) { for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return `${ord(i)} letter, ${a[i]} to ${b[i]}`; return ''; }
+const siteURL = () => SITE_URL || location.href.split('#')[0];
+
+let toastT;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1800); }
+async function copyText(text, box) {
+  try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); return true; }
+  catch {
+    if (box) { box.innerHTML = `<p class="note">Copying was blocked here. Select the text below and copy it.</p><textarea class="copybox" readonly>${esc(text)}</textarea>`; const ta = $('textarea', box); ta.focus(); ta.select(); }
+    return false;
+  }
+}
+function rain() {
+  if (RM.matches) return;
+  const r = document.createElement('div'); r.className = 'rain'; r.setAttribute('aria-hidden', 'true');
+  r.innerHTML = Array.from({ length: 28 }, () => `<span style="left:${Math.random() * 100}%;animation-duration:${2.2 + Math.random() * 1.8}s;animation-delay:${Math.random() * .9}s;--rot:${Math.round(Math.random() * 360 - 180)}deg">🤝</span>`).join('');
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 5200);
+}
+
+// ---------- dialogs ----------
+const opener = new Map();
+function openDlg(id, from) {
+  const d = $('#d-' + id);
+  if (d.open) return d;
+  opener.set(d, from || document.activeElement);
+  $$('dialog[open]').forEach(x => x !== d && closeDlg(x, true));
+  d.showModal();
+  const f = $('[autofocus]', d) || $('.x', d); f && f.focus();
+  return d;
+}
+function closeDlg(d, silent) {
+  if (!d.open) return;
+  d.close();
+  d.dispatchEvent(new Event('closed'));
+  const o = opener.get(d);
+  if (!silent && o && document.contains(o)) o.focus();
+}
+for (const d of $$('dialog')) {
+  d.addEventListener('cancel', e => { e.preventDefault(); closeDlg(d); });
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) closeDlg(d); });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]');
+  if (!b) return;
+  const w = b.dataset.open;
+  if (w === 'stats') openStats(b);
+  if (w === 'demo') openDemo(b, false);
+});
+
+// ---------- game ----------
+const KROWS = ['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-'];
+const BKSP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5m0-5l-5 5"/></svg>';
+function buildKB(el, g) {
+  el.innerHTML = KROWS.map(r => `<div class="kr">${[...r].map(k => k === '+' ? '<button class="key wide enter" data-k="Enter" aria-label="Enter">ENTER</button>' : k === '-' ? `<button class="key wide" data-k="Backspace" aria-label="Backspace">${BKSP}</button>` : `<button class="key" data-k="${k}" aria-label="${k}">${k}</button>`).join('')}</div>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { g.key(b.dataset.k); } });
+  el.addEventListener('mousedown', e => e.preventDefault());
+}
+function makeGame({ board, tip, kb, onSolve, onChange, onInvalid }) {
+  const g = { start: '', words: [], cur: '', solved: false, locked: false, invalid: 0, landNext: false, popNext: -1 };
+  let tipT;
+  g.tip = t => { tip.textContent = t; tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 1600); };
+  g.load = (start, words, solved) => { g.start = start; g.words = words && words.length && words[0] === start ? words.slice() : [start]; g.cur = ''; g.solved = !!solved || g.words[g.words.length - 1] === TARGET; g.locked = g.solved; g.render(); };
+  g.render = () => {
+    const last = g.words.length - 1;
+    let h = g.words.map((w, i) => rowHTML(w, (i === 0 ? ' lock' : '') + (g.landNext && i === last && i > 0 ? ' land' : ''), (i === 0 ? 'Start word ' : `Guess ${i}: `) + w)).join('');
+    if (!g.locked) {
+      const c = g.cur;
+      h += `<div class="row entry" role="group" aria-label="Entry row: ${c ? esc(c.split('').join(' ')) : 'empty'}">${[0, 1, 2, 3].map(i => `<div class="tile${c[i] ? ' fill' : ''}${i === c.length ? ' cur' : ''}${i === g.popNext ? ' pop' : ''}">${c[i] || ''}</div>`).join('')}</div>`;
+    }
+    board.innerHTML = h;
+    g.landNext = false; g.popNext = -1;
+    kb && kb.setAttribute('aria-disabled', g.locked ? 'true' : 'false');
+    const e = $('.row.entry', board) || board.lastElementChild;
+    if (e && e.getBoundingClientRect().bottom > innerHeight - 220) e.scrollIntoView({ block: 'center', behavior: RM.matches ? 'auto' : 'smooth' });
+  };
+  g.shake = () => { const r = $('.row.entry', board); if (!r) return; r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); };
+  g.accept = w => { g.words.push(w); g.cur = ''; g.landNext = true; if (w === TARGET) { g.solved = g.locked = true; } g.render(); onChange && onChange(g); if (g.solved) setTimeout(() => onSolve && onSolve(g), RM.matches ? 0 : 520); };
+  g.key = k => {
+    if (g.locked) return;
+    if (k === 'Enter') {
+      if (g.cur.length < 4) return;
+      const prev = g.words[g.words.length - 1], w = g.cur;
+      if (!V.has(w)) { g.tip('Not in word list'); g.shake(); g.invalid++; onInvalid && onInvalid(g); return; }
+      if (!oneLetterDifferent(prev, w)) { g.tip('Not one letter different'); g.shake(); g.invalid++; onInvalid && onInvalid(g); return; }
+      g.accept(w);
+    } else if (k === 'Backspace') { if (g.cur) { g.cur = g.cur.slice(0, -1); g.render(); } }
+    else if (/^[A-Z]$/.test(k)) { if (g.cur.length < 4) { g.popNext = g.cur.length; g.cur += k; g.render(); } }
+  };
+  g.undo = () => { if (g.locked || g.words.length < 2) return false; g.words.pop(); g.cur = ''; g.render(); onChange && onChange(g); return true; };
+  board.addEventListener('click', () => board.focus());
+  kb && buildKB(kb, g);
+  return g;
+}
+let activeGame = null;
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !activeGame) return;
+  if ($('dialog[open]')) return;
+  const t = e.target;
+  if (t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+  let k = e.key;
+  if (k === 'Enter' || k === 'Backspace') { if (k === 'Enter' && t.closest && t.closest('button,a')) return; }
+  else if (/^[a-z]$/i.test(k)) k = k.toUpperCase(); else return;
+  e.preventDefault();
+  activeGame.key(k);
+});
+
+// ---------- daily ----------
+const defStats = () => ({ wins: 0, totalExtra: 0, currentStreak: 0, bestStreak: 0, dist: [0, 0, 0, 0, 0, 0, 0], lastSolved: 0, invalidTotal: 0 });
+const getStats = () => Object.assign(defStats(), store.get('meetle.stats', {}));
+let DN = 0, DP = null;
+const daily = makeGame({
+  board: $('#dboard'), tip: $('#dtip'), kb: $('#dkb'),
+  onChange: g => { store.set('meetle.guesses', g.words.map(w => w.toLowerCase())); store.set('meetle.dateLastPlayed', now()); renderDailyDone(); },
+  onInvalid: g => { const s = sess(); s.invalid = g.invalid; store.set('meetle.session', s); },
+  onSolve: g => { recordDaily(g); renderDailyDone(); openResult('daily'); rain(); }
+});
+function sess() { const s = store.get('meetle.session', null); return s && s.puzzle === DN ? s : { puzzle: DN, invalid: 0, started: now() }; }
+function initDaily() {
+  DN = currentN();
+  if (DN < 1) {
+    $('#dlabel').innerHTML = `<span>Meetle launches in <span class="count" id="prelaunch">${hms(LAUNCH - now())}</span></span>`;
+    $('#dboard').innerHTML = ''; $('#dkb').setAttribute('aria-disabled', 'true'); return;
+  }
+  DP = getPuzzle(DN);
+  $('#dlabel').innerHTML = `<span>#${DN}: ${esc(DP.start)}</span><span class="pill">Par <b>${DP.par}</b></span><span class="pill">${DP.difficulty}</span>`;
+  const last = store.get('meetle.dateLastPlayed', 0);
+  let words = (store.get('meetle.guesses', []) || []).map(w => String(w).toUpperCase());
+  if (!last || puzzleAt(last) !== DN || words[0] !== DP.start || !words.every((w, i) => i === 0 || isValidStep(words[i - 1], w))) words = [DP.start];
+  const s = sess(); daily.invalid = s.invalid; store.set('meetle.session', s);
+  daily.load(DP.start, words);
+  renderDailyDone();
+}
+function recordDaily(g) {
+  const st = getStats();
+  const e = g.words.length - 1 - DP.par;
+  if (st.lastSolved !== DN) {
+    st.wins++; st.totalExtra += e; st.dist[Math.min(6, e)]++;
+    st.currentStreak = st.lastSolved === DN - 1 ? st.currentStreak + 1 : 1;
+    st.bestStreak = Math.max(st.bestStreak, st.currentStreak);
+    st.lastSolved = DN; st.invalidTotal += g.invalid;
+    store.set('meetle.stats', st);
+    const s = sess(); s.solvedAt = now(); store.set('meetle.session', s);
+    const rec = { puzzle: DN, extra: e, invalid: g.invalid, seconds: Math.round((s.solvedAt - s.started) / 1000) };
+    track('daily_solve', rec);
+    if (store.get('meetle.shareAnon', true) && API_BASE) fetch(API_BASE + '/solves', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec) }).catch(() => {});
+  }
+}
+function renderDailyDone() {
+  const el = $('#ddone');
+  if (!daily.solved) { el.innerHTML = ''; return; }
+  const e = daily.words.length - 1 - DP.par;
+  el.innerHTML = `<div class="done"><p><b>Solved in ${daily.words.length - 1} guesses</b> · ${e === 0 ? 'on par' : `+${e} extra`}</p><p class="note">Next puzzle in <span class="cd">${hms(nextReset() - now())}</span></p><div class="ctrls"><button class="btn" id="dshow">See result</button><a class="btn ghost" href="#unlimited">Play Unlimited</a></div></div>`;
+  $('#dshow').onclick = ev => openResult('daily', ev.currentTarget);
+}
+const displayStreak = st => (st.lastSolved >= DN - 1 ? st.currentStreak : 0);
+$('#dyest').onclick = ev => {
+  const n = DN - 1, b = $('#yestbody');
+  if (n < 1) b.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><h2 id="yest-t">Yesterday's Answer</h2><p>Today is puzzle #1, so there's no answer to show yet. Come back tomorrow.</p>`;
+  else {
+    const P = getPuzzle(n);
+    b.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><h2 id="yest-t">Meetle #${n}: ${esc(P.start)}</h2><p>The shortest route to MEET took ${P.par} steps. Here is one way to get there:</p><div class="ladder" style="--ts:44px">${ladderHTML(P.ref)}</div><p style="margin-top:14px"><a href="#answer-${n}-${P.start.toLowerCase()}" data-close>Full answer page</a></p>`;
+  }
+  openDlg('yest', ev.currentTarget);
+};
+
+// ---------- stats dialog ----------
+let statsTab = 'you';
+function openStats(from) {
+  const b = $('#statsbody');
+  const draw = () => {
+    const st = getStats(), share = store.get('meetle.shareAnon', true);
+    const avg = st.wins ? (st.totalExtra / st.wins).toFixed(2) : '0.00';
+    const today = DP && st.lastSolved === DN ? Math.min(6, daily.words.length - 1 - DP.par) : -1;
+    const max = Math.max(1, ...st.dist);
+    const bars = st.dist.map((c, i) => `<div class="brow${i === today ? ' me' : ''}"><span>${i === 6 ? '6+' : i} extra</span><div class="bt"><div class="bf" style="width:${(c / max) * 100}%"></div></div><span class="bv">${c} · ${st.wins ? Math.round(c / st.wins * 100) : 0}%</span></div>`).join('');
+    b.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><h2 id="stats-t">Statistics</h2>
+    <div class="counters"><div><b>${st.wins}</b><span>Wins</span></div><div><b>${avg}</b><span>Avg. extra guesses</span></div><div><b>${displayStreak(st)}</b><span>Current streak</span></div><div><b>${st.bestStreak}</b><span>Best streak</span></div></div>
+    <div class="seg" role="group" aria-label="Distribution"><button aria-pressed="${statsTab === 'you'}" data-t="you">You</button><button aria-pressed="${statsTab === 'all'}" data-t="all">Everyone (#${Math.max(1, DN)})</button></div>
+    ${statsTab === 'you' ? `<div class="bars">${bars}</div>${st.wins ? '' : '<p class="note" style="margin-top:8px">Solve a daily puzzle to start your distribution.</p>'}` : `<p><b>Be one of the first to solve today's puzzle.</b></p><p class="note">Everyone's results appear once at least 50 solves have been recorded today. Check back later to see the latest.</p>`}
+    <label class="switch"><input type="checkbox" id="shareanon" ${share ? 'checked' : ''}><span>Share my results anonymously<br><span class="note" style="font-weight:600">No account, cookie or IP is stored with your result. You can see the shared stats either way.</span></span></label>
+    <p style="margin:18px 0 0">Next puzzle in</p><div class="count cd">${hms(nextReset() - now())}</div>
+    <p style="margin-top:12px"><a href="#hardest" data-close>Hardest puzzles</a></p>`;
+    $$('.seg button', b).forEach(x => x.onclick = () => { statsTab = x.dataset.t; draw(); $(`.seg [data-t=${statsTab}]`, b).focus(); });
+    $('#shareanon', b).onchange = e => store.set('meetle.shareAnon', e.target.checked);
+  };
+  draw();
+  openDlg('stats', from);
+}
+setInterval(() => {
+  $$('.cd').forEach(e => e.textContent = hms(nextReset() - now()));
+  const pl = $('#prelaunch'); if (pl) pl.textContent = hms(LAUNCH - now());
+  if (currentN() !== DN && !$('dialog[open]')) { initDaily(); route(); }
+}, 1000);
+
+// ---------- result dialog ----------
+function openResult(mode, from) {
+  const isD = mode === 'daily', g = isD ? daily : unl, start = g.start, par = isD ? DP.par : D.get(start);
+  const n = g.words.length - 1, e = n - par;
+  const title = isD ? `Meetle #${DN} ${n}/${par}` : `Meetle Unlimited ${n}/${par}`;
+  const text = `${title}\n${gridEmoji(g.words)}\n\n${siteURL()}${isD ? '' : '#unlimited'}`;
+  const route = isD ? DP.ref : friendlyRoute(start);
+  const st = isD ? getStats() : null;
+  const b = $('#resbody');
+  b.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><p class="res-head">SOLVED!</p><h2 id="res-t" class="big">${esc(start)} → MEET</h2>
+  <p>You used ${n} guesses. The best solution was ${par} guesses.${e === 0 ? ' <b>That\'s par.</b>' : ` That's ${e} extra.`}</p>
+  ${gridBlocks(g.words)}
+  <div class="ctrls" style="justify-content:flex-start"><button class="btn" id="rcopy" autofocus>Copy results</button>${isD ? '' : '<button class="btn ghost" id="rchal">Challenge a friend</button>'}</div><div id="rbox"></div>
+  ${isD ? '' : `<p style="margin-top:10px">You took ${uState.hints} hint${uState.hints === 1 ? '' : 's'}.</p>`}
+  <h3 style="margin-top:16px">One shortest path</h3>${miniPath(route)}
+  <h3 style="margin-top:16px">Statistics</h3>
+  <div class="counters" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 10px"><div><b>${isD ? displayStreak(st) : uStreak.cur}</b><span>Current streak</span></div><div><b>${isD ? st.bestStreak : uStreak.best}</b><span>Best streak</span></div></div>
+  ${isD ? `<p class="note">Next puzzle in <span class="cd">${hms(nextReset() - now())}</span></p><div class="ctrls" style="justify-content:flex-start"><button class="btn ghost" id="rstats">All stats</button><a class="btn ghost" href="#unlimited" data-close>Play Unlimited</a></div>` : `<div class="ctrls" style="justify-content:flex-start"><button class="btn ghost" id="rnew">New puzzle</button></div>`}`;
+  $('#rcopy').onclick = () => { copyText(text, $('#rbox')); track('share_copy', { mode }); };
+  if (isD) $('#rstats').onclick = () => { closeDlg($('#d-result'), true); openStats(from); };
+  else {
+    $('#rchal').onclick = () => copyText(`Can you get ${start} to MEET in ${par}? ${siteURL()}#unlimited-${start.toLowerCase()}`, $('#rbox'));
+    $('#rnew').onclick = () => { closeDlg($('#d-result'), true); deal(); $('#uboard').focus(); };
+  }
+  openDlg('result', from || $(isD ? '#dboard' : '#uboard'));
+}
+
+// ---------- unlimited ----------
+let uDiff = 'All';
+const decks = {};
+const uStreak = { cur: 0, best: 0 };
+const uState = { hints: 0, over: false, gaveUp: false };
+const unl = makeGame({
+  board: $('#uboard'), tip: $('#utip'), kb: $('#ukb'),
+  onChange: () => renderUnl(),
+  onSolve: g => {
+    if (uState.hints === 0) { uStreak.cur++; uStreak.best = Math.max(uStreak.best, uStreak.cur); }
+    uState.over = true; renderUnl(); openResult('unl'); rain(); track('unlimited_solve', { start: g.start, extra: g.words.length - 1 - D.get(g.start), hints: uState.hints });
+  }
+});
+function deal(word) {
+  let w = word;
+  if (!w) {
+    const d = decks[uDiff] && decks[uDiff].length ? decks[uDiff] : (decks[uDiff] = shuffle(POOL[uDiff], rng(Date.now() & 0xffffff)));
+    w = d.pop();
+    if (w === unl.start && d.length) w = d.pop();
+  }
+  uState.hints = 0; uState.over = false; uState.gaveUp = false;
+  unl.invalid = 0;
+  unl.load(w, [w]);
+  renderUnl();
+}
+function renderUnl() {
+  const s = unl.start, p = D.get(s);
+  $('#ulabel').innerHTML = `<span>${esc(s)} → MEET</span><span class="pill">Par <b>${p}</b></span><span class="pill">${diffOf(p)}</span>`;
+  $('#uchips').innerHTML = ['All', 'Easy', 'Medium', 'Hard'].map(k => `<button class="chip" aria-pressed="${k === uDiff}" data-d="${k}">${k}</button>`).join('');
+  $('#uundo').disabled = unl.locked || unl.words.length < 2;
+  $('#uhint').disabled = $('#ugive').disabled = unl.locked;
+  $('#ustreak').textContent = `Visit streak ${uStreak.cur} · best ${uStreak.best}. Solve without hints to grow it. It resets when you refresh.`;
+  const el = $('#udone');
+  if (uState.gaveUp) el.innerHTML = `<div class="done"><p><b>One shortest path</b></p><div class="ladder" style="--ts:36px;align-items:center">${ladderHTML(friendlyRoute(s))}</div><div class="ctrls" style="margin-top:10px"><button class="btn" id="unext">New puzzle</button></div></div>`;
+  else if (uState.over) el.innerHTML = `<div class="done"><p><b>Solved in ${unl.words.length - 1}</b> · par ${p}</p><div class="ctrls"><button class="btn" id="unext">New puzzle</button><button class="btn ghost" id="ures">See result</button></div></div>`;
+  else el.innerHTML = '';
+  const nx = $('#unext'); if (nx) nx.onclick = () => { deal(); $('#uboard').focus(); };
+  const rs = $('#ures'); if (rs) rs.onclick = ev => openResult('unl', ev.currentTarget);
+}
+$('#uchips').addEventListener('click', e => { const c = e.target.closest('[data-d]'); if (!c) return; uDiff = c.dataset.d; deal(); $(`#uchips [data-d=${uDiff}]`).focus(); });
+$('#uundo').onclick = () => unl.undo();
+$('#uhint').onclick = () => { if (unl.locked) return; uState.hints++; unl.cur = ''; unl.accept(hintFrom(unl.words[unl.words.length - 1])); track('unlimited_hint'); };
+$('#ugive').onclick = () => { if (unl.locked) return; uState.gaveUp = true; uState.over = true; uStreak.cur = 0; unl.locked = true; unl.render(); renderUnl(); track('unlimited_give_up'); };
+$('#unew').onclick = () => { deal(); $('#uboard').focus(); };
+
+// ---------- quiz widget ----------
+function mountQuiz(el, cb = {}) {
+  const reset = () => {
+    el.innerHTML = `<p class="qline" aria-label="BELT, blank, MEET">BELT → <span class="blank">____</span> → MEET</p><p><b>Which word changes just one letter?</b></p><div class="choices"><button class="choice" data-c="MELT">A. MELT</button><button class="choice" data-c="FEET">B. FEET</button></div><p class="qmsg" role="status"></p><div class="qexp" hidden></div>`;
+    $$('.choice', el).forEach(b => b.onclick = () => pick(b.dataset.c));
+  };
+  const pick = c => {
+    if (c === 'FEET') { $('.qmsg', el).textContent = 'Not quite. FEET changes more than one letter from BELT.'; cb.wrong && cb.wrong(); return; }
+    $('.blank', el).outerHTML = '<span><u><b>M</b></u>ELT</span>';
+    $('.qline', el).innerHTML = 'BELT → <u><b>M</b></u>ELT → ME<u><b>E</b></u>T';
+    $('.qline', el).setAttribute('aria-label', 'BELT, MELT, MEET');
+    $$('.choice', el).forEach(b => b.disabled = true);
+    $('.qmsg', el).textContent = 'Nice. BELT → MELT → MEET.';
+    const x = $('.qexp', el); x.hidden = false;
+    x.innerHTML = `<p>BELT to MELT changes the first letter (B to M). MELT to MEET changes the third letter (L to E). Two moves, both real words.</p><button class="btn ghost" data-r>Try again</button>${cb.extra || ''}`;
+    $('[data-r]', x).onclick = () => { reset(); $('.choice', el).focus(); };
+    cb.right && cb.right(x);
+  };
+  reset();
+}
+mountQuiz($('#homequiz'), { right: () => track('WORD_LADDER_EXAMPLE_COMPLETE') });
+mountQuiz($('#guidequiz'));
+mountQuiz($('#faqquiz'));
+
+// ---------- first-run demo ----------
+let demoTok = 0, beat = 0, demoFrom = null;
+const sleep = (ms, t) => new Promise((res, rej) => setTimeout(() => (t === demoTok ? res() : rej('x')), ms));
+const CAPS = [
+  '<b>How to play Meetle.</b> Turn the starting word into MEET by changing one letter at a time.',
+  'Every step must be a real word that changes <b>exactly one letter</b>.',
+  'Tiles fill in when a letter is already in the right spot for MEET.',
+  'Par is the shortest ladder. Steps beyond par are extra guesses. Fewer is better, and the grid never shows your words.',
+  '<b>Which word changes just one letter?</b>'
+];
+const DL = ['FULL', 'FUEL', 'FEEL', 'FEET', 'MEET'];
+function demoBoard(rows, entry, opts = {}) {
+  let h = rows.map((w, i) => rowHTML(w, (i === 0 ? ' lock' : '') + (opts.land && i === rows.length - 1 ? ' land' : ''))).join('');
+  if (entry != null) h += `<div class="row entry${opts.shake ? ' shake' : ''}">${[0, 1, 2, 3].map(i => `<div class="tile${entry[i] ? ' fill' : ''}${i === entry.length ? ' cur' : ''}">${entry[i] || ''}</div>`).join('')}</div>`;
+  return `<div class="boardwrap"><div class="tip${opts.tip ? ' on' : ''}">${opts.tip || ''}</div><div class="board" aria-hidden="true">${h}</div></div><div class="enterpill${opts.press ? ' press' : ''}" aria-hidden="true">ENTER</div>`;
+}
+async function typeWord(stage, rows, w, t) { for (let i = 1; i <= 4; i++) { stage.innerHTML = demoBoard(rows, w.slice(0, i)); await sleep(170, t); } stage.innerHTML = demoBoard(rows, w, { press: true }); await sleep(260, t); }
+function markChanged(stage, rows) { const r = $$('.board .row', stage), a = rows[rows.length - 2], b = rows[rows.length - 1]; for (let i = 0; i < 4; i++) if (a[i] !== b[i]) r[r.length - 1].children[i].classList.add('pulse'); }
+async function runBeat(i) {
+  const t = ++demoTok, stage = $('#dstage'), auto = !RM.matches;
+  beat = i;
+  $('#dcap').innerHTML = CAPS[i];
+  $('#ddots').innerHTML = [0, 1, 2, 3, 4].map(k => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+  $('#dnext').hidden = i === 4;
+  track('demo_beat_' + (i + 1));
+  try {
+    if (i === 0) {
+      stage.innerHTML = `<div class="logo-big" aria-hidden="true">${LOGO}</div><div class="target">MEET</div>`;
+      if (auto) { await sleep(4000, t); runBeat(1); }
+    } else if (i === 1) {
+      if (!auto) { stage.innerHTML = demoBoard(['FULL', 'FUEL'], null, { tip: 'MEET: Not one letter different' }); markChanged(stage, ['FULL', 'FUEL']); return; }
+      stage.innerHTML = demoBoard(['FULL'], ''); await sleep(500, t);
+      await typeWord(stage, ['FULL'], 'MEET', t);
+      stage.innerHTML = demoBoard(['FULL'], 'MEET', { shake: true, tip: 'Not one letter different' }); await sleep(1300, t);
+      for (let k = 3; k >= 0; k--) { stage.innerHTML = demoBoard(['FULL'], 'MEET'.slice(0, k)); await sleep(90, t); }
+      await typeWord(stage, ['FULL'], 'FUEL', t);
+      stage.innerHTML = demoBoard(['FULL', 'FUEL'], '', { land: true }); markChanged(stage, ['FULL', 'FUEL']);
+      await sleep(1500, t); runBeat(2);
+    } else if (i === 2) {
+      if (!auto) { stage.innerHTML = demoBoard(DL, null); return; }
+      let rows = ['FULL', 'FUEL'];
+      stage.innerHTML = demoBoard(rows, '');
+      for (const w of ['FEEL', 'FEET', 'MEET']) {
+        await sleep(350, t); await typeWord(stage, rows, w, t); rows = [...rows, w];
+        stage.innerHTML = demoBoard(rows, w === 'MEET' ? null : '', { land: true }); markChanged(stage, rows); await sleep(1150, t);
+      }
+      await sleep(400, t); runBeat(3);
+    } else if (i === 3) {
+      stage.innerHTML = `<div class="scorecard"><dl><dt>Par</dt><dd>4</dd><dt>You</dt><dd>4</dd><dt>Extra guesses</dt><dd>0</dd></dl>${gridBlocks(DL)}</div>`;
+      if (auto) { await sleep(5000, t); runBeat(4); }
+    } else {
+      stage.innerHTML = '<div class="quiz" id="dquiz"></div>';
+      mountQuiz($('#dquiz'), {
+        wrong: () => track('demo_quiz_wrong'),
+        right: () => track('demo_quiz_correct')
+      });
+      stage.insertAdjacentHTML('beforeend', `<div class="ctrls"><button class="btn" id="dstart">Start playing</button></div><p class="note" style="text-align:center;margin:0"><a href="#unlimited" id="dunl">Practice in Unlimited</a> · <a href="#guide" id="dguide">See the worked example</a></p>`);
+      $('#dstart').onclick = () => { track('demo_cta', { target: 'daily' }); closeDemo(); };
+      $('#dunl').onclick = () => { track('demo_cta', { target: 'unlimited' }); closeDemo(); };
+      $('#dguide').onclick = () => { track('demo_cta', { target: 'guide' }); closeDemo(); };
+      $('.choice', stage).focus();
+    }
+  } catch {}
+}
+function openDemo(from, first) {
+  demoFrom = from;
+  track('demo_open', { first: !!first });
+  openDlg('demo', from);
+  runBeat(0);
+}
+function closeDemo() { closeDlg($('#d-demo'), true); }
+function focusBoard() { const b = view === 'unlimited' ? $('#uboard') : $('#dboard'); if (view === 'daily' || view === 'unlimited') b.focus(); }
+$('#d-demo').addEventListener('closed', () => { demoTok++; if (!store.get('meetle.introSeen', false)) store.set('meetle.introSeen', true); if (beat < 4) track('demo_skip', { beat: beat + 1 }); setTimeout(focusBoard, 0); });
+$('#dnext').onclick = () => runBeat(Math.min(4, beat + 1));
+$('#dskip').onclick = () => closeDemo();
+$('#dstage').addEventListener('click', e => { if (RM.matches && beat < 4 && !e.target.closest('button,a')) runBeat(beat + 1); });
+
+// ---------- answers archive ----------
+function closedList() { const n = currentN(); const a = []; for (let i = 1; i < n; i++) a.push(getPuzzle(i)); return a; }
+function renderAnswers(scrollHardest) {
+  const el = $('#answers'), list = closedList();
+  if (!list.length) {
+    el.innerHTML = `<h1>Meetle answers</h1><p class="lead">Answers are published after each puzzle closes at <span class="resetlocal">08:00 UTC</span>. Puzzle #1 is live right now, so the archive opens tomorrow.</p><p>Next answer in <span class="count cd">${hms(nextReset() - now())}</span></p><p><a class="btn" href="#">Play today's puzzle</a></p>`;
+    fillReset(); return;
+  }
+  const L = list[list.length - 1];
+  const months = {};
+  for (const P of list.slice().reverse()) (months[fmtDate(P.n, { year: 'numeric', month: 'long' })] ||= []).push(P);
+  const hardest = list.slice().sort((a, b) => b.par - a.par || a.routes - b.routes || a.n - b.n).slice(0, 5);
+  el.innerHTML = `<h1>Meetle answers</h1><p class="lead">Every finished puzzle with its full solution. Today's answer appears here once it closes.</p>
+  <div class="box"><p class="res-head">LATEST ANSWER · ${fmtDate(L.n)}</p><h2>Meetle #${L.n}: ${esc(L.start)}</h2><p>Par ${L.par} · <span class="tag ${L.difficulty}">${L.difficulty}</span></p><div class="routes"><div class="route">${L.ref.join(' → ')}</div></div><p style="margin-top:10px"><a href="#answer-${L.n}-${L.start.toLowerCase()}">Full answer page</a></p></div>
+  <form class="field" id="asearch" role="search"><label>Search by start word or #number<input id="aq" class="long" placeholder="LAST or #12"></label><button class="btn">Search</button></form><p class="msg" id="amsg" role="status"></p>
+  <h2 id="hardest" style="margin-top:28px">Hardest puzzles so far</h2><div class="arch">${hardest.map(P => arch(P)).join('')}</div>
+  ${Object.entries(months).map(([m, ps]) => `<h2 style="margin-top:28px">${m}</h2><div class="arch">${ps.map(P => arch(P)).join('')}</div>`).join('')}`;
+  $('#asearch').onsubmit = e => {
+    e.preventDefault();
+    const q = $('#aq').value.trim().toUpperCase().replace(/^#/, '');
+    const P = /^\d+$/.test(q) ? list.find(p => p.n === +q) : list.find(p => p.start === q);
+    if (P) location.hash = `answer-${P.n}-${P.start.toLowerCase()}`;
+    else $('#amsg').textContent = /^\d+$/.test(q) && +q >= currentN() ? `Puzzle #${q} hasn't closed yet.` : `No finished puzzle matches "${q}".`;
+  };
+  if (scrollHardest) $('#hardest').scrollIntoView();
+}
+const arch = P => `<a href="#answer-${P.n}-${P.start.toLowerCase()}"><b>#${P.n} ${esc(P.start)}</b><span>par ${P.par} · ${P.difficulty}</span></a>`;
+function renderAnswer(n) {
+  const el = $('#answer'), cur = currentN();
+  if (!(n >= 1) || n >= cur) {
+    el.innerHTML = `<h1>Not available yet</h1><p class="lead">${n >= cur ? `Puzzle #${n} hasn't closed yet. Its answer is published after it closes.` : 'That puzzle number does not exist.'}</p><p><a class="btn" href="#">Play today's puzzle</a> <a class="btn ghost" href="#answers">All answers</a></p>`;
+    return;
+  }
+  const P = getPuzzle(n), r = P.ref;
+  const steps = []; for (let k = 1; k < P.par; k++) { const s = [...new Set(P.list.map(x => x[k]))].sort(); steps.push(s); }
+  const pinch = steps.map((s, k) => s.length === 1 ? s[0] : null).filter(Boolean);
+  const neighborsN = neighbors(P.start).length;
+  el.innerHTML = `<p class="res-head">${fmtDate(n)}</p><h1>Meetle #${n}: ${esc(P.start)}</h1><p class="lead">Par ${P.par} · <span class="tag ${P.difficulty}">${P.difficulty}</span></p>
+  <div class="split">
+   <div><h2>Full solution</h2><div class="steps">${r.map((w, i) => `<div class="step sol"><div class="ladder" style="--ts:34px">${rowHTML(w, i === 0 ? ' lock' : '')}</div><span class="note">${i === 0 ? 'Start' : changeText(r[i - 1], w)}</span></div>`).join('')}</div></div>
+   <div><h2>Just want a hint?</h2><div id="hints"></div>
+    <h2 style="margin-top:24px">About this puzzle</h2>
+    <p>Par is <b>${P.par}</b> out of a maximum of ${MAXPAR_LABEL} in Meetle's dictionary, rated <b>${P.difficulty}</b>. There ${P.routes === 1 ? 'is <b>1</b> shortest path' : `are <b>${P.routes}</b> distinct shortest paths`}. ${esc(P.start)} connects to <b>${neighborsN}</b> valid word${neighborsN === 1 ? '' : 's'}.</p>
+    <p>${P.list.length < P.routes ? '' : pinch.length ? `Every shortest route passes through <b>${pinch.join(', ')}</b>.` : 'The shortest routes never all share a middle word.'}${P.list.length < P.routes ? ` Showing ${P.list.length} of ${P.routes} routes.` : ''}</p>
+    <div class="steps">${steps.map((s, k) => `<div class="step"><span class="note">Step ${k + 1}</span><div class="opts">${s.map(w => `<span class="${r[k + 1] === w ? 'on' : ''}">${esc(w)}</span>`).join('')}</div></div>`).join('')}</div>
+   </div>
+  </div>
+  <h2 style="margin-top:28px">Bridge words</h2><div class="scroll"><table><tbody>${r.map(w => `<tr><td><b>${esc(w)}</b></td><td>${esc(DATA.defs[w] || 'A valid word in Meetle\'s dictionary.')}</td></tr>`).join('')}</tbody></table></div>
+  <h2 style="margin-top:28px">First moves</h2><p class="note">${esc(P.start)} has ${P.legal} legal first move${P.legal === 1 ? '' : 's'}.</p>
+  <div class="fm"><div><b>Stays on the shortest path</b>${P.fm.on.join(', ') || 'None'}</div><div><b>Costs one extra move</b>${P.fm.p1.join(', ') || 'None'}</div><div><b>Costs two extra moves</b>${P.fm.p2.join(', ') || 'None'}</div></div>
+  <h2 style="margin-top:28px">All shortest routes</h2><div class="routes">${P.list.map(x => `<div class="route">${x.join(' → ')}</div>`).join('')}</div>
+  <h2 style="margin-top:28px">Solve stats</h2><p class="note">Solve stats appear once at least 50 players have recorded a solve for this puzzle.</p>
+  <div class="box"><h2>Stuck on a different word?</h2><form class="field" id="stuck"><label>Your word<input id="stuckw" maxlength="4"></label><button class="btn">Show next step</button></form><p class="msg" id="stuckm" role="status"></p><p><a class="btn" href="#">Play today's puzzle</a></p></div>`;
+  const hints = [`The first move changes the ${ord([0, 1, 2, 3].find(i => r[0][i] !== r[1][i]))} letter.`, `The first word after ${P.start} is ${r[1]}.`, `The last word before MEET is ${r[r.length - 2]}.`];
+  let shown = 0;
+  const drawH = () => { $('#hints').innerHTML = hints.slice(0, shown).map((h, i) => `<p><b>Hint ${i + 1}.</b> ${esc(h)}</p>`).join('') + (shown < 3 ? `<button class="btn ghost" id="hbtn">Show hint ${shown + 1}</button>` : ''); const b = $('#hbtn'); if (b) b.onclick = () => { shown++; drawH(); }; };
+  drawH();
+  $('#stuck').onsubmit = e => {
+    e.preventDefault();
+    const w = $('#stuckw').value.trim().toUpperCase(), m = $('#stuckm');
+    if (!V.has(w)) m.textContent = w.length !== 4 ? 'Enter a four-letter word.' : 'That word is not in the word list.';
+    else if (w === TARGET) m.textContent = 'You are already at MEET.';
+    else if (DP && w === DP.start) m.textContent = "That's today's start word. Its route unlocks when the puzzle closes.";
+    else m.textContent = `${w} is ${D.get(w)} step${D.get(w) === 1 ? '' : 's'} from MEET. Next on a shortest path: ${hintFrom(w)}.`;
+  };
+}
+
+// ---------- solver ----------
+$('#solveform').onsubmit = e => {
+  e.preventDefault();
+  const a = $('#sfrom').value.trim().toUpperCase(), b = $('#sto').value.trim().toUpperCase(), m = $('#smsg'), out = $('#sout');
+  out.innerHTML = '';
+  for (const w of [a, b]) { if (!/^[A-Z]{4}$/.test(w)) { m.textContent = 'Both words need exactly four letters.'; return; } if (!V.has(w)) { m.textContent = `${w} is not in Meetle's word list.`; return; } }
+  if (DP && (a === DP.start || b === DP.start)) { m.textContent = `${DP.start} is today's puzzle. The solver unlocks it once the puzzle closes, in ${hms(nextReset() - now())}.`; return; }
+  if (a === b) { m.textContent = 'Those are the same word.'; return; }
+  const routes = enumerateShortestPaths(a, b, 20), c = countShortestPaths(a, b);
+  if (!routes.length) { m.textContent = `No ladder connects ${a} and ${b}.`; return; }
+  m.textContent = `${a} to ${b}: ${routes[0].length - 1} steps, ${c} shortest route${c === 1 ? '' : 's'}${c > 20 ? ', showing the first 20' : ''}.`;
+  out.innerHTML = `<div class="routes">${routes.map(r => `<div class="route">${r.join(' → ')}</div>`).join('')}</div>`;
+};
+
+// ---------- guide numbers ----------
+function fillGuide() {
+  const words = [...V].filter(w => w !== TARGET);
+  const hist = {}; for (const w of words) hist[D.get(w)] = (hist[D.get(w)] || 0) + 1;
+  const maxP = Math.max(...Object.keys(hist).map(Number));
+  const avg = words.reduce((s, w) => s + D.get(w), 0) / words.length;
+  $('#gavg').textContent = `Average par ${avg.toFixed(2)} across ${fmt(words.length)} words. The hardest words need ${maxP} steps.`;
+  const hm = Math.max(...Object.values(hist));
+  $('#gpar').innerHTML = Object.entries(hist).map(([p, c]) => `<div class="brow"><span>Par ${p}</span><div class="bt"><div class="bf" style="width:${c / hm * 100}%"></div></div><span class="bv">${fmt(c)} · ${(c / words.length * 100).toFixed(1)}%</span></div>`).join('');
+  const lt = {}; for (const w of words) (lt[w[0]] ||= []).push(D.get(w));
+  const la = Object.entries(lt).filter(([, a]) => a.length >= 5).map(([l, a]) => [l, a.reduce((s, x) => s + x, 0) / a.length]).sort((x, y) => x[1] - y[1]);
+  const lm = la[la.length - 1][1];
+  $('#gletters').innerHTML = la.map(([l, a]) => `<div class="brow"><span>${l}</span><div class="bt"><div class="bf" style="width:${a / lm * 100}%"></div></div><span class="bv">${a.toFixed(2)}</span></div>`).join('');
+  $('#gring').innerHTML = RING.map(w => [w, neighbors(w).length]).sort((a, b) => b[1] - a[1]).map(([w, c]) => `<tr><td><b>${w}</b></td><td>${c}</td><td>${changeText(w, TARGET)}</td></tr>`).join('');
+  const hubs = [...V].map(w => [w, neighbors(w).length]).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 8);
+  $('#ghubs').innerHTML = hubs.map(([w, c]) => `<tr><td><b>${w}</b></td><td>${c}</td><td>${D.get(w)}</td></tr>`).join('');
+  const dead = [...V].filter(w => neighbors(w).length === 1).sort();
+  $('#gdead').innerHTML = `<b>${dead.length}</b> words have only one neighbour, so the first move is forced. Examples: ${dead.filter(w => EV.has(w)).slice(0, 12).join(', ')}. When a start word sits in a sparse corner like this, the challenge is in the middle of the ladder, not the opening.`;
+  $('#gladder').innerHTML = ladderHTML(['NEED', 'FEED', 'FEET', 'MEET']);
+  $$('.nwords').forEach(e => e.textContent = fmt(V.size));
+  $('#n-max').textContent = maxP;
+  return { avg, hist, maxP, dead: dead.length, hubs, la };
+}
+window.meetleGuide = fillGuide();
+window.meetle = { getPuzzle, D, DE, DX, EV, EX, POOL, neighbors, isValidStep, enumerateShortestPaths, countShortestPaths, currentN, diffOf };
+$('#exladder').innerHTML = ladderHTML(DL);
+$('#ringladder').innerHTML = RING.map(w => rowHTML(w)).join('');
+function fillReset() { const d = new Date(Date.UTC(2026, 0, 1, 8)); $$('.resetlocal').forEach(e => e.textContent = `08:00 UTC (${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} your time)`); }
+fillReset();
+
+// share row
+{
+  const u = encodeURIComponent(siteURL()), t = encodeURIComponent('Can you turn today\'s word into MEET? Play Meetle, the daily word ladder.');
+  const S = [['LINE', `https://social-plugins.line.me/lineit/share?url=${u}`], ['X', `https://twitter.com/intent/tweet?text=${t}&url=${u}`], ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`], ['Telegram', `https://t.me/share/url?url=${u}&text=${t}`], ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`], ['Tumblr', `https://www.tumblr.com/widgets/share/tool?canonicalUrl=${u}`], ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`]];
+  $('#sharerow').innerHTML = `<button id="copylink">Copy link</button>` + S.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('');
+  $('#copylink').onclick = () => copyText(siteURL(), null).then(ok => { if (!ok) toast('Copy blocked. Use the address bar.'); });
+}
+
+// ---------- menu ----------
+$('#burger').onclick = () => { const m = $('#menu'), o = m.hidden; m.hidden = !o; $('#burger').setAttribute('aria-expanded', o); if (o) $('a', m).focus(); };
+document.addEventListener('click', e => { if (!e.target.closest('#menu,#burger')) { $('#menu').hidden = true; $('#burger').setAttribute('aria-expanded', 'false'); } });
+$('#menu').addEventListener('keydown', e => { if (e.key === 'Escape') { $('#menu').hidden = true; $('#burger').focus(); } });
+
+// ---------- router ----------
+let view = 'daily';
+const TITLES = { daily: 'Meetle daily word ladder', unlimited: 'Meetle Unlimited', answers: 'Meetle answers', answer: 'Meetle answer', solver: 'Word ladder solver', guide: 'Meetle guide', faq: 'Meetle FAQ' };
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  let v = h || 'daily', arg = null, m;
+  if ((m = h.match(/^unlimited-([a-z]{4})$/))) { v = 'unlimited'; arg = m[1].toUpperCase(); }
+  else if ((m = h.match(/^answer-(\d+)/))) { v = 'answer'; arg = +m[1]; }
+  else if (h === 'hardest') { v = 'answers'; arg = 'hardest'; }
+  if (!$(`[data-view="${v}"]`)) v = 'daily';
+  const changed = v !== view;
+  view = v;
+  $$('[data-view]').forEach(s => s.hidden = s.dataset.view !== v);
+  document.title = TITLES[v] || `Meetle ${v.replace('-', ' ')}`;
+  activeGame = v === 'daily' ? (DN >= 1 ? daily : null) : v === 'unlimited' ? unl : null;
+  if (v === 'unlimited') {
+    if (arg && V.has(arg) && arg !== TARGET) { if (arg !== unl.start) deal(arg); }
+    else if (!unl.start) deal();
+  }
+  if (v === 'answers') renderAnswers(arg === 'hardest');
+  if (v === 'answer') renderAnswer(arg);
+  if (changed || v === 'answer') scrollTo(0, 0);
+  $('#menu').hidden = true;
+}
+addEventListener('hashchange', route);
+
+// ---------- hot reload state ----------
+const hot = window.claude && window.claude.hot;
+function boot(data) {
+  initDaily();
+  if (data && data.unl && V.has(data.unl.start)) { uDiff = data.unl.diff || 'All'; uState.hints = data.unl.hints | 0; unl.load(data.unl.start, data.unl.words); }
+  route();
+  if (view === 'unlimited') renderUnl();
+  if (!store.get('meetle.introSeen', false) && view === 'daily' && DN >= 1) openDemo($('#dboard'), true);
+  else if (view === 'daily') $('#dboard').focus({ preventScroll: true });
+}
+try { hot && hot.snapshot(() => ({ unl: unl.start ? { start: unl.start, words: unl.words, hints: uState.hints, diff: uDiff } : null })); } catch {}
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || {});
+}
+
+</script>
+</body>
+</html>

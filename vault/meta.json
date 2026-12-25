@@ -6,6 +6,7 @@
   "cipher": "AES-256-GCM",
   "stubs": [
     "beat-the-reveal/index.html",
+    "chefmaster/index.html",
     "chopknife/index.html",
     "how-it-works.html",
     "krillion/index.html",

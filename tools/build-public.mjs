@@ -13,6 +13,7 @@
               side  : the tall ads beside the game (wide screens only)
               below : the ad under the game
               home  : the ad on the homepage
+    standalone - folders that open as their own page (no game frame, no ads), e.g. ["webatent"]
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,7 +48,10 @@ const names = {};
 for (const m of home.matchAll(/<a class="game" href="([^"]+)\/"[^>]*>[\s\S]*?<span>([^<]+)/g)) names[m[1]] = m[2].trim();
 
 /* ---------- a page around every game ---------- */
-const games = fs.readdirSync(OUT).filter(d => fs.existsSync(path.join(OUT, d, 'index.html')) && fs.statSync(path.join(OUT, d)).isDirectory());
+// Folders listed in ads.json "standalone" (apps like Webatent that need the whole page, camera and downloads)
+// keep their own page: no game frame and no ads around them.
+const STANDALONE = new Set(ADS.standalone || []);
+const games = fs.readdirSync(OUT).filter(d => !STANDALONE.has(d) && fs.existsSync(path.join(OUT, d, 'index.html')) && fs.statSync(path.join(OUT, d)).isDirectory());
 for (const d of games) {
   fs.renameSync(path.join(OUT, d, 'index.html'), path.join(OUT, d, 'game.html'));
   const name = names[d] || d;

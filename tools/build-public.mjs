@@ -129,6 +129,19 @@ for (const p of sitePages) {
   fs.writeFileSync(path.join(OUT, p), s);
 }
 
+/* ---------- site name: the open site is called ameetphysics ---------- */
+// Site pages and game wrappers only; the games themselves (game.html) and standalone apps are left alone.
+const SITE_NAME = 'ameetphysics';
+(function rename(dir, top) {
+  for (const f of fs.readdirSync(dir)) {
+    const full = path.join(dir, f);
+    if (fs.statSync(full).isDirectory()) { if (top && !STANDALONE.has(f) && f !== 'tools' && f !== 'images') rename(full, false); continue; }
+    if (!f.endsWith('.html') || f === 'game.html') continue;
+    const t = fs.readFileSync(full, 'utf8');
+    if (t.includes('Ameet Games')) fs.writeFileSync(full, t.split('Ameet Games').join(SITE_NAME));
+  }
+})(OUT, true);
+
 /* ---------- site-wide files ---------- */
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n');

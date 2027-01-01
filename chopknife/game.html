@@ -260,7 +260,7 @@ button { font-family: var(--ui-font); cursor: pointer; }
         <div id="sum-date" class="fine" style="margin:-1.5% 0 2%"></div>
         <div id="sum-total"></div>
         <div id="sum-rounds"></div>
-        <button id="btn-share" class="big">Share result</button>
+        <button id="btn-share" class="big">Copy result</button>
         <div id="share-note" class="fine"></div>
         <div id="sum-stats"></div>
         <div id="countdown" class="fine"></div>
@@ -11310,11 +11310,18 @@ function tickCountdown() {
 setInterval(() => { if (!$('summary').hidden) tickCountdown(); }, 1000);
 async function share() {
   const text = shareText(dayState());
-  try {
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return; }
-    await navigator.clipboard.writeText(text);
-    $('share-note').textContent = 'Copied to clipboard!';
-  } catch { $('share-note').textContent = text; }
+  // Always copy the result to the clipboard (no share sheet).
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy'); ta.remove();
+    } catch {}
+  }
+  $('share-note').textContent = ok ? 'Copied to clipboard!' : text;
 }
 
 // ---------- calendar (archive) ----------

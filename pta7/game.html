@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTA</title>
+<meta name="claude:search" content="A 3D open-world crime game set in a stylized Philadelphia that runs in the browser. Drive cars, walk the city, take missions, dodge the police and visit landmarks like City Hall, LOVE Park, Independence Hall, the Art Museum steps, South Street and Boathouse Row. Realistic textured streets, HDR golden-hour and neon lighting, motion-captured characters and a clean condensed-type interface, opened by a loading screen with a video carousel.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js" crossorigin>
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js",
+    "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@2.0.2/dist/N8AO.js",
+    "simplex-noise": "https://cdn.jsdelivr.net/npm/simplex-noise@4.0.3/dist/esm/simplex-noise.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loader">
+  <div id="reel"><div id="reel-track"></div></div>
+  <div id="loader-shade"></div>
+  <div id="loader-ui">
+    <div class="logo">PTA</div>
+    <div class="tagline">how Philadelphia must feel like...</div>
+    <div id="load-bar"><div id="load-fill"></div></div>
+    <div id="load-status">Warming up the flat-top…</div>
+    <div id="load-tip"></div>
+    <button id="start-btn" hidden>Press any key or click to play</button>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" hidden>
+  <div id="minimap-wrap">
+    <canvas id="minimap" width="264" height="172"></canvas>
+    <div id="vitals"><div><i id="bar-hp"></i></div><div><i id="bar-armor"></i></div><div><i id="bar-stam"></i></div></div>
+    <div id="mm-district"></div>
+  </div>
+  <div id="topright">
+    <div id="clock"></div>
+    <div id="stars"></div>
+    <div id="heat"></div>
+    <div id="cash"></div>
+    <div id="bank"></div>
+    <div id="weapon"></div>
+  </div>
+  <div id="char-tag"></div>
+  <div id="objective"></div>
+  <div id="mission-timer"></div>
+  <div id="prompt"></div>
+  <div id="dialog"></div>
+  <div id="subtitle"></div>
+  <div id="toasts"></div>
+  <div id="speedo"><div id="car-keys"></div><div id="speed-num">0</div><div id="speed-unit">MPH</div><div id="fuel"><div id="fuel-fill"></div></div><div id="car-hp"><div id="car-hp-fill"></div></div><div id="radio-name"></div><div id="radio-song"></div></div>
+  <div id="big-msg"></div>
+  <div id="crosshair"></div>
+  <div id="waypoint" hidden><i></i><span></span></div>
+  <div id="meter"><div id="meter-fill"></div><div id="meter-zone"></div></div>
+  <div id="phone" hidden>
+    <div class="phone-notch"></div>
+    <div id="phone-screen"></div>
+  </div>
+</div>
+
+<div id="fade"></div>
+
+<div id="pause" hidden>
+  <div class="pause-side">
+    <div class="logo small">PTA</div>
+    <button data-tab="map">Map</button>
+    <button data-tab="brief">Brief</button>
+    <button data-tab="stats">Stats &amp; skills</button>
+    <button data-tab="awards">Progress</button>
+    <button data-tab="settings">Settings</button>
+    <button data-tab="controls">Controls</button>
+    <button data-tab="save">Save / load</button>
+    <button id="resume">Resume</button>
+  </div>
+  <div class="pause-body" id="pause-body"></div>
+</div>
+
+<div id="photo-ui" hidden>
+  <div class="sticker">how Philadelphia must feel like...</div>
+  <div class="photo-help">Photo mode. Mouse to look, WASD to move, 1 to 4 for filters, F to hide this text, P or Esc to exit</div>
+</div>
+
+<div id="fatal" hidden></div>
+
+<script>
+// Tiny pre-boot: show loader instantly and surface fatal errors.
+window.__boot = { t0: performance.now() };
+window.addEventListener('error', e => {
+  if (window.__ready || !e.message || e.message === 'Script error.') return; // once the game runs, the loop recovers by itself; extensions' errors aren't ours
+  const f = document.getElementById('fatal');
+  f.hidden = false; f.textContent = 'The game could not start: ' + e.message + ' Try reloading the page.';
+});
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

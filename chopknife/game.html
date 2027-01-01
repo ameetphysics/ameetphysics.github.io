@@ -241,7 +241,7 @@ button { font-family: var(--ui-font); cursor: pointer; }
           <li>A knife keeps chopping a blurry picture into <b>sharper and sharper pixels</b>. It never stops.</li>
           <li>Hit <kbd>space</kbd> (or <b>CHOP!</b>) to freeze it and type your guess.</li>
           <li>The <b>blurrier</b> it is when you get it right, the <b>more points</b>. 3 guesses per round.</li>
-          <li><b>5 rounds a day</b>. The last one is a <b>twist round worth 2×</b>.</li>
+          <li><b>3 rounds a day</b>. Every third day ends with a <b>twist round worth 2×</b>.</li>
         </ul>
         <button id="btn-play" class="big">Play today's puzzle</button>
         <button id="btn-today" class="ghost" hidden>Back to today</button>
@@ -10026,516 +10026,6 @@ const PUZZLES = {
    "page": "https://commons.wikimedia.org/wiki/File:Iomega_Zip_100_drive_with_a_disk.jpg"
   }
  ],
- "texture": [
-  {
-   "a": "Aluminium foil",
-   "al": [
-    "aluminum foil",
-    "tin foil",
-    "foil"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Aluminio.jpg/500px-Aluminio.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Aluminio.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/d/dc/Aluminio.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Aluminio.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Bamboo",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Bamboo_forest.jpg/500px-Bamboo_forest.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Bamboo_forest.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/f/f3/Bamboo_forest.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Bamboo_forest.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Tree bark",
-   "al": [
-    "bark",
-    "wood"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/%E9%BB%91%E6%9D%BE_Pinus_thunbergii_20211007185113_01.jpg/500px-%E9%BB%91%E6%9D%BE_Pinus_thunbergii_20211007185113_01.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/%E9%BB%91%E6%9D%BE_Pinus_thunbergii_20211007185113_01.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/1/1e/%E9%BB%91%E6%9D%BE_Pinus_thunbergii_20211007185113_01.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:%E9%BB%91%E6%9D%BE_Pinus_thunbergii_20211007185113_01.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Brick",
-   "al": [
-    "bricks",
-    "brick wall"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Brick.jpg/500px-Brick.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Brick.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/0/01/Brick.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Brick.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Bubble wrap",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Bubble_Wrap.jpg/500px-Bubble_Wrap.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Bubble_Wrap.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/6/6b/Bubble_Wrap.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Bubble_Wrap.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Carbon fiber",
-   "al": [
-    "carbon fibre"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Woven_carbon_fiber_fabric.jpg/500px-Woven_carbon_fiber_fabric.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Woven_carbon_fiber_fabric.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/2/2a/Woven_carbon_fiber_fabric.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Woven_carbon_fiber_fabric.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Chain mail",
-   "al": [
-    "chainmail",
-    "mail",
-    "chain"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cotte_de_Maille%2C_El_Bayadh%2C_Alg%C3%A9rie%2C_17%C3%A8me_si%C3%A8cle.jpg/500px-Cotte_de_Maille%2C_El_Bayadh%2C_Alg%C3%A9rie%2C_17%C3%A8me_si%C3%A8cle.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Cotte_de_Maille%2C_El_Bayadh%2C_Alg%C3%A9rie%2C_17%C3%A8me_si%C3%A8cle.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/5/59/Cotte_de_Maille%2C_El_Bayadh%2C_Alg%C3%A9rie%2C_17%C3%A8me_si%C3%A8cle.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Cotte_de_Maille%2C_El_Bayadh%2C_Alg%C3%A9rie%2C_17%C3%A8me_si%C3%A8cle.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Charcoal",
-   "al": [
-    "coal"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Charcoal_8.jpg/500px-Charcoal_8.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Charcoal_8.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/5/51/Charcoal_8.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Charcoal_8.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Concrete",
-   "al": [
-    "cement",
-    "cinder block"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Bloczek_betonowy.jpg/500px-Bloczek_betonowy.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Bloczek_betonowy.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b4/Bloczek_betonowy.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Bloczek_betonowy.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Corduroy",
-   "al": [
-    "cord"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Mansestr.jpg/500px-Mansestr.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Mansestr.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/4/48/Mansestr.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Mansestr.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Cork",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Cork.jpg/500px-Cork.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Cork.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/a/ad/Cork.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Cork.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Cardboard",
-   "al": [
-    "corrugated cardboard"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Corrugated_Cardboard.JPG/500px-Corrugated_Cardboard.JPG",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Corrugated_Cardboard.JPG?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Corrugated_Cardboard.JPG"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Corrugated_Cardboard.JPG",
-   "zoom": 1.8
-  },
-  {
-   "a": "Denim",
-   "al": [
-    "jeans",
-    "jean"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Denim_texture_03.jpg/500px-Denim_texture_03.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Denim_texture_03.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/6/6b/Denim_texture_03.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Denim_texture_03.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Felt",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Colored_felt_cloth.jpg/500px-Colored_felt_cloth.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Colored_felt_cloth.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/1/1b/Colored_felt_cloth.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Colored_felt_cloth.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Glitter",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Glitter_close_up.jpg/500px-Glitter_close_up.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Glitter_close_up.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/2/2a/Glitter_close_up.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Glitter_close_up.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Granite",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Bianco_Sardo_Granit_mit_polierter_Oberfl%C3%A4che.jpg/500px-Bianco_Sardo_Granit_mit_polierter_Oberfl%C3%A4che.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Bianco_Sardo_Granit_mit_polierter_Oberfl%C3%A4che.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/7/71/Bianco_Sardo_Granit_mit_polierter_Oberfl%C3%A4che.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Bianco_Sardo_Granit_mit_polierter_Oberfl%C3%A4che.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Gravel",
-   "al": [
-    "pebbles",
-    "stones"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Varieties_of_Gravel_in_different_shapes_and_size._01.jpg/500px-Varieties_of_Gravel_in_different_shapes_and_size._01.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Varieties_of_Gravel_in_different_shapes_and_size._01.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/2/29/Varieties_of_Gravel_in_different_shapes_and_size._01.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Varieties_of_Gravel_in_different_shapes_and_size._01.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Burlap",
-   "al": [
-    "hessian",
-    "jute",
-    "sackcloth"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Burlap_%288963603095%29.jpg/500px-Burlap_%288963603095%29.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Burlap_%288963603095%29.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/f/f6/Burlap_%288963603095%29.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Burlap_%288963603095%29.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Honeycomb",
-   "al": [
-    "honey comb",
-    "beeswax",
-    "honey"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Honey_comb.jpg/500px-Honey_comb.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Honey_comb.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/f/f7/Honey_comb.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Honey_comb.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Lace",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Verknipte_kantstrook.JPG/500px-Verknipte_kantstrook.JPG",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Verknipte_kantstrook.JPG?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/e/ec/Verknipte_kantstrook.JPG"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Verknipte_kantstrook.JPG",
-   "zoom": 1.8
-  },
-  {
-   "a": "Marble",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Marmo_z17.JPG/500px-Marmo_z17.JPG",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Marmo_z17.JPG?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/0/05/Marmo_z17.JPG"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Marmo_z17.JPG",
-   "zoom": 1.8
-  },
-  {
-   "a": "Mosaic",
-   "al": [
-    "tiles"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/MosaicEpiphany-of-Dionysus.jpg/500px-MosaicEpiphany-of-Dionysus.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/MosaicEpiphany-of-Dionysus.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/9/99/MosaicEpiphany-of-Dionysus.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:MosaicEpiphany-of-Dionysus.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Moss",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Tionesta-ac-moss2.jpg/500px-Tionesta-ac-moss2.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Tionesta-ac-moss2.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/f/f8/Tionesta-ac-moss2.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Tionesta-ac-moss2.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Obsidian",
-   "al": [
-    "volcanic glass"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Lipari-Obsidienne_%285%29.jpg/500px-Lipari-Obsidienne_%285%29.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Lipari-Obsidienne_%285%29.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/1/17/Lipari-Obsidienne_%285%29.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Lipari-Obsidienne_%285%29.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Plywood",
-   "al": [
-    "wood"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Spruce_plywood.JPG/500px-Spruce_plywood.JPG",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Spruce_plywood.JPG?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/f/fe/Spruce_plywood.JPG"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Spruce_plywood.JPG",
-   "zoom": 1.8
-  },
-  {
-   "a": "Pumice",
-   "al": [
-    "pumice stone"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Teidepumice.jpg/500px-Teidepumice.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Teidepumice.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/7/7b/Teidepumice.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Teidepumice.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Rattan",
-   "al": [
-    "cane",
-    "wicker"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Thatiyan_Cuural_%28Malayalam-_%E0%B4%A4%E0%B4%9F%E0%B4%BF%E0%B4%AF%E0%B4%A8%E0%B5%8D%E2%80%8D_%E0%B4%9A%E0%B5%82%E0%B4%B0%E0%B4%B2%E0%B5%8D%E2%80%8D%29_%285661614812%29.jpg/500px-Thatiyan_Cuural_%28Malayalam-_%E0%B4%A4%E0%B4%9F%E0%B4%BF%E0%B4%AF%E0%B4%A8%E0%B5%8D%E2%80%8D_%E0%B4%9A%E0%B5%82%E0%B4%B0%E0%B4%B2%E0%B5%8D%E2%80%8D%29_%285661614812%29.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Thatiyan_Cuural_%28Malayalam-_%E0%B4%A4%E0%B4%9F%E0%B4%BF%E0%B4%AF%E0%B4%A8%E0%B5%8D%E2%80%8D_%E0%B4%9A%E0%B5%82%E0%B4%B0%E0%B4%B2%E0%B5%8D%E2%80%8D%29_%285661614812%29.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/7/7b/Thatiyan_Cuural_%28Malayalam-_%E0%B4%A4%E0%B4%9F%E0%B4%BF%E0%B4%AF%E0%B4%A8%E0%B5%8D%E2%80%8D_%E0%B4%9A%E0%B5%82%E0%B4%B0%E0%B4%B2%E0%B5%8D%E2%80%8D%29_%285661614812%29.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Thatiyan_Cuural_%28Malayalam-_%E0%B4%A4%E0%B4%9F%E0%B4%BF%E0%B4%AF%E0%B4%A8%E0%B5%8D%E2%80%8D_%E0%B4%9A%E0%B5%82%E0%B4%B0%E0%B4%B2%E0%B5%8D%E2%80%8D%29_%285661614812%29.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Rust",
-   "al": [
-    "rusty metal",
-    "iron oxide"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Rust_on_iron.jpg/500px-Rust_on_iron.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Rust_on_iron.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/a/a4/Rust_on_iron.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Rust_on_iron.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Sand",
-   "al": [
-    "sand dunes",
-    "dunes"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Libya_4608_Idehan_Ubari_Dunes_Luca_Galuzzi_2007.jpg/500px-Libya_4608_Idehan_Ubari_Dunes_Luca_Galuzzi_2007.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Libya_4608_Idehan_Ubari_Dunes_Luca_Galuzzi_2007.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/8/8b/Libya_4608_Idehan_Ubari_Dunes_Luca_Galuzzi_2007.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Libya_4608_Idehan_Ubari_Dunes_Luca_Galuzzi_2007.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Sandpaper",
-   "al": [
-    "sand paper"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Schleifpapier_verschiedene_Sorten.jpg/500px-Schleifpapier_verschiedene_Sorten.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Schleifpapier_verschiedene_Sorten.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/9/90/Schleifpapier_verschiedene_Sorten.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Schleifpapier_verschiedene_Sorten.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Sandstone",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/USDA_Mineral_Sandstone_93c3955.jpg/500px-USDA_Mineral_Sandstone_93c3955.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/USDA_Mineral_Sandstone_93c3955.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/a/af/USDA_Mineral_Sandstone_93c3955.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:USDA_Mineral_Sandstone_93c3955.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Satin",
-   "al": [
-    "silk"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Satin_weave_in_silk_90.jpg/500px-Satin_weave_in_silk_90.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Satin_weave_in_silk_90.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/d/dc/Satin_weave_in_silk_90.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Satin_weave_in_silk_90.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Sequins",
-   "al": [
-    "sequin",
-    "paillettes"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Mineirinha_Biju_-_paet%C3%AA.jpg/500px-Mineirinha_Biju_-_paet%C3%AA.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Mineirinha_Biju_-_paet%C3%AA.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/8/81/Mineirinha_Biju_-_paet%C3%AA.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Mineirinha_Biju_-_paet%C3%AA.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Silk",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Silk_raw_01a.jpg/500px-Silk_raw_01a.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Silk_raw_01a.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/2/2e/Silk_raw_01a.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Silk_raw_01a.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Slate",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Slate_%28Knife_Lake_Formation%2C_metamorphism_at_2.7_Ga%2C_Neoarchean%3B_Rt._135_roadcut%2C_Gilbert%2C_Minnesota%2C_USA%29_3_%2823140002749%29.jpg/500px-Slate_%28Knife_Lake_Formation%2C_metamorphism_at_2.7_Ga%2C_Neoarchean%3B_Rt._135_roadcut%2C_Gilbert%2C_Minnesota%2C_USA%29_3_%2823140002749%29.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Slate_%28Knife_Lake_Formation%2C_metamorphism_at_2.7_Ga%2C_Neoarchean%3B_Rt._135_roadcut%2C_Gilbert%2C_Minnesota%2C_USA%29_3_%2823140002749%29.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/f/f4/Slate_%28Knife_Lake_Formation%2C_metamorphism_at_2.7_Ga%2C_Neoarchean%3B_Rt._135_roadcut%2C_Gilbert%2C_Minnesota%2C_USA%29_3_%2823140002749%29.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Slate_%28Knife_Lake_Formation%2C_metamorphism_at_2.7_Ga%2C_Neoarchean%3B_Rt._135_roadcut%2C_Gilbert%2C_Minnesota%2C_USA%29_3_%2823140002749%29.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Sponge",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/%C3%89ponge_type_3_%281%29.jpg/500px-%C3%89ponge_type_3_%281%29.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89ponge_type_3_%281%29.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/7/75/%C3%89ponge_type_3_%281%29.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:%C3%89ponge_type_3_%281%29.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Terrazzo",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Terrazzo_entryway.jpg/500px-Terrazzo_entryway.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Terrazzo_entryway.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/8/89/Terrazzo_entryway.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Terrazzo_entryway.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Tweed",
-   "al": [
-    "wool"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Harris_tweed.jpg/500px-Harris_tweed.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Harris_tweed.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Harris_tweed.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Harris_tweed.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Velvet",
-   "al": [],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Blue_velvet_%28cropped%29.jpg/500px-Blue_velvet_%28cropped%29.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Blue_velvet_%28cropped%29.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Blue_velvet_%28cropped%29.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Blue_velvet_%28cropped%29.jpg",
-   "zoom": 1.8
-  },
-  {
-   "a": "Wood",
-   "al": [
-    "wood grain",
-    "timber"
-   ],
-   "src": [
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Lodgepole_pine_spiral_grain.jpg/500px-Lodgepole_pine_spiral_grain.jpg",
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Lodgepole_pine_spiral_grain.jpg?width=500",
-    "https://upload.wikimedia.org/wikipedia/commons/1/12/Lodgepole_pine_spiral_grain.jpg"
-   ],
-   "page": "https://commons.wikimedia.org/wiki/File:Lodgepole_pine_spiral_grain.jpg",
-   "zoom": 1.8
-  }
- ],
  "emoji": [
   {
    "a": "Unicorn",
@@ -10897,8 +10387,8 @@ const PUZZLES = {
   }
  ]
 };
-// One entry per day from 12 Nov 2026 to 15 May 2027: 4 main rounds [cat, idx] + 1 twist round.
-const SCHEDULE = [[["skyline",52],["person",114],["logo",67],["flag",35],{"t":"texture","i":30}],[["skyline",18],["animal",35],["flag",19],["person",93],{"t":"tech","i":9}],[["logo",9],["skyline",35],["animal",41],["flag",13],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["animal",54],["landmark",60],["animal",83],["animal",123]],"k":1}],[["animal",39],["flag",40],["skyline",6],["landmark",71],{"t":"emoji","i":32}],[["skyline",50],["person",78],["animal",14],["landmark",104],{"t":"texture","i":33}],[["flag",8],["logo",37],["person",132],["landmark",12],{"t":"tech","i":29}],[["logo",61],["landmark",90],["skyline",47],["person",84],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",1],["flag",103],["flag",50],["logo",62]],"k":3}],[["person",103],["skyline",4],["landmark",101],["flag",91],{"t":"emoji","i":5}],[["animal",95],["flag",24],["landmark",53],["logo",76],{"t":"texture","i":32}],[["animal",102],["landmark",98],["person",21],["flag",23],{"t":"tech","i":22}],[["animal",18],["person",50],["flag",130],["logo",5],{"t":"odd","cat":"person","odd":"animal","tiles":[["animal",88],["person",18],["person",20],["person",62]],"k":0}],[["logo",34],["animal",77],["skyline",27],["person",46],{"t":"emoji","i":17}],[["logo",44],["animal",73],["person",94],["landmark",4],{"t":"texture","i":6}],[["animal",100],["landmark",44],["skyline",49],["logo",23],{"t":"tech","i":8}],[["landmark",102],["logo",51],["skyline",9],["flag",70],{"t":"odd","cat":"skyline","odd":"flag","tiles":[["skyline",11],["skyline",7],["flag",11],["skyline",34]],"k":2}],[["animal",97],["skyline",45],["flag",7],["logo",28],{"t":"emoji","i":11}],[["person",71],["logo",56],["flag",59],["landmark",7],{"t":"texture","i":25}],[["animal",117],["person",105],["skyline",13],["landmark",18],{"t":"tech","i":33}],[["logo",46],["landmark",93],["animal",19],["skyline",19],{"t":"odd","cat":"landmark","odd":"person","tiles":[["person",41],["landmark",0],["landmark",62],["landmark",33]],"k":0}],[["animal",56],["logo",36],["person",72],["landmark",52],{"t":"emoji","i":12}],[["flag",100],["animal",93],["landmark",96],["skyline",46],{"t":"texture","i":2}],[["logo",78],["landmark",75],["flag",49],["skyline",36],{"t":"tech","i":24}],[["skyline",55],["flag",93],["logo",73],["person",53],{"t":"odd","cat":"logo","odd":"animal","tiles":[["animal",99],["logo",30],["logo",32],["logo",50]],"k":0}],[["flag",121],["animal",69],["landmark",36],["logo",13],{"t":"emoji","i":33}],[["flag",51],["animal",21],["landmark",25],["person",74],{"t":"texture","i":31}],[["person",111],["logo",1],["animal",74],["flag",77],{"t":"tech","i":28}],[["skyline",10],["logo",83],["person",55],["animal",65],{"t":"odd","cat":"animal","odd":"skyline","tiles":[["animal",70],["skyline",59],["animal",92],["animal",34]],"k":1}],[["landmark",49],["person",58],["skyline",26],["logo",25],{"t":"emoji","i":51}],[["flag",92],["skyline",37],["landmark",55],["person",54],{"t":"texture","i":9}],[["animal",94],["flag",55],["skyline",8],["person",16],{"t":"tech","i":36}],[["animal",119],["skyline",56],["landmark",68],["logo",33],{"t":"odd","cat":"flag","odd":"person","tiles":[["person",10],["flag",107],["flag",38],["flag",0]],"k":0}],[["logo",65],["person",98],["skyline",30],["animal",23],{"t":"emoji","i":49}],[["logo",19],["landmark",89],["animal",46],["person",12],{"t":"texture","i":38}],[["flag",46],["landmark",2],["skyline",39],["person",35],{"t":"tech","i":31}],[["flag",81],["animal",52],["person",48],["skyline",44],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["animal",58],["landmark",15],["animal",96],["animal",57]],"k":1}],[["skyline",61],["logo",7],["flag",75],["person",85],{"t":"emoji","i":25}],[["landmark",31],["flag",48],["skyline",54],["animal",61],{"t":"texture","i":19}],[["skyline",42],["flag",9],["animal",31],["logo",74],{"t":"tech","i":32}],[["flag",127],["person",2],["landmark",17],["animal",42],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",31],["flag",69],["logo",85],["flag",120]],"k":2}],[["skyline",41],["logo",53],["person",106],["landmark",21],{"t":"emoji","i":28}],[["skyline",3],["person",32],["landmark",107],["animal",51],{"t":"texture","i":37}],[["flag",89],["logo",0],["animal",8],["landmark",99],{"t":"tech","i":4}],[["logo",8],["flag",85],["person",91],["animal",71],{"t":"odd","cat":"person","odd":"animal","tiles":[["person",65],["animal",15],["person",120],["person",23]],"k":1}],[["logo",41],["skyline",65],["landmark",112],["flag",74],{"t":"emoji","i":6}],[["logo",71],["person",88],["flag",12],["landmark",64],{"t":"texture","i":29}],[["landmark",78],["flag",94],["person",75],["logo",82],{"t":"tech","i":13}],[["animal",108],["logo",16],["flag",122],["landmark",106],{"t":"odd","cat":"skyline","odd":"flag","tiles":[["skyline",23],["skyline",60],["skyline",38],["flag",30]],"k":3}],[["skyline",14],["flag",37],["landmark",54],["person",49],{"t":"emoji","i":52}],[["skyline",58],["person",131],["flag",26],["animal",64],{"t":"texture","i":4}],[["skyline",17],["landmark",10],["flag",99],["animal",122],{"t":"tech","i":0}],[["animal",26],["person",118],["logo",52],["skyline",16],{"t":"odd","cat":"landmark","odd":"person","tiles":[["person",116],["landmark",34],["landmark",14],["landmark",5]],"k":0}],[["skyline",0],["logo",68],["landmark",35],["person",25],{"t":"emoji","i":43}],[["person",70],["logo",21],["flag",15],["skyline",12],{"t":"texture","i":10}],[["skyline",29],["person",29],["animal",38],["landmark",13],{"t":"tech","i":27}],[["skyline",48],["logo",79],["landmark",70],["animal",120],{"t":"odd","cat":"logo","odd":"animal","tiles":[["logo",35],["logo",87],["logo",49],["animal",20]],"k":3}],[["flag",34],["landmark",57],["skyline",22],["logo",58],{"t":"emoji","i":48}],[["animal",76],["person",87],["landmark",84],["flag",129],{"t":"texture","i":18}],[["flag",22],["skyline",57],["logo",4],["animal",98],{"t":"tech","i":5}],[["landmark",109],["animal",12],["person",123],["logo",27],{"t":"odd","cat":"animal","odd":"skyline","tiles":[["skyline",64],["animal",105],["animal",0],["animal",13]],"k":0}],[["person",59],["logo",10],["animal",37],["flag",65],{"t":"emoji","i":18}],[["person",89],["animal",63],["landmark",6],["logo",17],{"t":"texture","i":23}],[["logo",42],["animal",30],["flag",21],["landmark",46],{"t":"tech","i":35}],[["landmark",82],["person",43],["logo",40],["skyline",2],{"t":"odd","cat":"flag","odd":"person","tiles":[["flag",3],["flag",64],["person",117],["flag",66]],"k":2}],[["skyline",43],["animal",116],["landmark",114],["logo",47],{"t":"emoji","i":15}],[["animal",2],["flag",102],["skyline",24],["person",63],{"t":"texture","i":8}],[["logo",57],["person",60],["flag",97],["landmark",115],{"t":"tech","i":30}],[["skyline",40],["animal",59],["flag",113],["logo",59],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["animal",114],["animal",124],["landmark",87],["animal",17]],"k":2}],[["flag",76],["person",47],["landmark",43],["animal",75],{"t":"emoji","i":34}],[["logo",70],["person",67],["animal",32],["flag",80],{"t":"texture","i":3}],[["animal",111],["landmark",80],["skyline",33],["person",97],{"t":"tech","i":6}],[["person",115],["skyline",21],["flag",52],["landmark",91],{"t":"odd","cat":"flag","odd":"logo","tiles":[["logo",18],["flag",17],["flag",32],["flag",101]],"k":0}],[["flag",78],["skyline",5],["logo",24],["landmark",26],{"t":"emoji","i":54}],[["skyline",32],["flag",42],["logo",75],["person",1],{"t":"texture","i":20}],[["animal",78],["landmark",92],["skyline",28],["flag",104],{"t":"tech","i":11}],[["animal",103],["logo",12],["skyline",31],["person",40],{"t":"odd","cat":"person","odd":"animal","tiles":[["person",119],["person",45],["person",0],["animal",107]],"k":3}],[["landmark",110],["skyline",1],["animal",3],["flag",54],{"t":"emoji","i":3}],[["landmark",105],["flag",116],["animal",109],["person",81],{"t":"texture","i":21}],[["logo",54],["animal",67],["flag",60],["person",51],{"t":"tech","i":12}],[["landmark",103],["skyline",53],["flag",58],["logo",20],{"t":"odd","cat":"skyline","odd":"flag","tiles":[["flag",25],["skyline",63],["skyline",25],["skyline",51]],"k":0}],[["animal",82],["flag",47],["logo",39],["skyline",20],{"t":"emoji","i":47}],[["person",104],["landmark",40],["skyline",15],["logo",6],{"t":"texture","i":15}],[["skyline",62],["landmark",8],["animal",11],["person",33],{"t":"tech","i":23}],[["logo",2],["person",113],["skyline",102],["animal",16],{"t":"odd","cat":"landmark","odd":"person","tiles":[["person",133],["landmark",67],["landmark",24],["landmark",86]],"k":0}],[["logo",43],["animal",1],["landmark",20],["skyline",104],{"t":"emoji","i":30}],[["skyline",117],["flag",62],["landmark",72],["person",39],{"t":"texture","i":13}],[["flag",14],["person",37],["skyline",118],["animal",106],{"t":"tech","i":19}],[["landmark",1],["flag",124],["animal",45],["logo",15],{"t":"odd","cat":"logo","odd":"animal","tiles":[["animal",9],["logo",81],["logo",11],["logo",38]],"k":0}],[["logo",66],["person",109],["landmark",69],["animal",89],{"t":"emoji","i":46}],[["flag",20],["person",56],["skyline",67],["logo",3],{"t":"texture","i":14}],[["person",36],["landmark",39],["logo",72],["flag",84],{"t":"tech","i":7}],[["logo",80],["skyline",70],["person",96],["flag",110],{"t":"odd","cat":"animal","odd":"skyline","tiles":[["animal",50],["skyline",97],["animal",5],["animal",4]],"k":1}],[["landmark",51],["logo",63],["flag",96],["animal",10],{"t":"emoji","i":40}],[["person",38],["landmark",81],["logo",29],["skyline",130],{"t":"texture","i":35}],[["skyline",120],["landmark",28],["flag",119],["animal",7],{"t":"tech","i":25}],[["landmark",11],["flag",128],["animal",33],["person",7],{"t":"odd","cat":"flag","odd":"person","tiles":[["flag",95],["flag",41],["person",82],["flag",118]],"k":2}],[["skyline",121],["person",76],["flag",44],["landmark",32],{"t":"emoji","i":27}],[["logo",86],["flag",88],["person",73],["landmark",47],{"t":"texture","i":7}],[["logo",69],["animal",49],["skyline",73],["flag",45],{"t":"tech","i":37}],[["logo",60],["person",79],["animal",110],["skyline",86],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["animal",101],["animal",55],["animal",44],["landmark",85]],"k":3}],[["person",52],["flag",98],["skyline",122],["animal",66],{"t":"emoji","i":53}],[["logo",22],["animal",60],["person",112],["landmark",41],{"t":"texture","i":39}],[["flag",36],["landmark",22],["logo",45],["skyline",77],{"t":"tech","i":2}],[["flag",123],["person",68],["animal",24],["logo",55],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",33],["logo",84],["flag",27],["flag",2]],"k":1}],[["animal",90],["logo",14],["skyline",71],["landmark",73],{"t":"emoji","i":24}],[["person",126],["animal",81],["landmark",108],["skyline",110],{"t":"texture","i":27}],[["flag",87],["person",22],["logo",77],["landmark",59],{"t":"tech","i":16}],[["person",17],["skyline",116],["landmark",19],["animal",27],{"t":"odd","cat":"person","odd":"animal","tiles":[["person",86],["person",9],["animal",68],["person",83]],"k":2}],[["person",108],["flag",126],["logo",31],["skyline",88],{"t":"emoji","i":23}],[["logo",48],["skyline",75],["person",30],["landmark",76],{"t":"texture","i":17}],[["person",92],["flag",61],["skyline",119],["animal",104],{"t":"tech","i":18}],[["logo",88],["flag",111],["animal",62],["person",8],{"t":"odd","cat":"skyline","odd":"flag","tiles":[["skyline",84],["skyline",109],["flag",117],["skyline",96]],"k":2}],[["animal",118],["landmark",65],["logo",64],["skyline",115],{"t":"emoji","i":29}],[["logo",26],["landmark",3],["animal",85],["person",99],{"t":"texture","i":22}],[["landmark",113],["skyline",128],["person",107],["flag",6],{"t":"tech","i":14}],[["logo",39],["flag",57],["animal",25],["skyline",107],{"t":"odd","cat":"landmark","odd":"person","tiles":[["person",102],["landmark",38],["landmark",61],["landmark",63]],"k":0}],[["animal",22],["skyline",127],["landmark",45],["flag",72],{"t":"emoji","i":16}],[["flag",83],["person",122],["animal",79],["landmark",83],{"t":"texture","i":0}],[["flag",68],["skyline",92],["logo",79],["landmark",58],{"t":"tech","i":21}],[["person",24],["animal",121],["logo",85],["skyline",93],{"t":"odd","cat":"logo","odd":"animal","tiles":[["logo",10],["logo",8],["animal",48],["logo",14]],"k":2}],[["landmark",9],["flag",109],["logo",4],["animal",53],{"t":"emoji","i":21}],[["logo",52],["skyline",85],["landmark",27],["flag",39],{"t":"texture","i":36}],[["skyline",76],["person",28],["animal",40],["logo",56],{"t":"tech","i":17}],[["person",101],["animal",29],["skyline",80],["landmark",111],{"t":"odd","cat":"animal","odd":"skyline","tiles":[["animal",87],["animal",47],["animal",84],["skyline",125]],"k":3}],[["person",90],["flag",73],["animal",112],["logo",57],{"t":"emoji","i":36}],[["person",11],["flag",56],["logo",50],["landmark",79],{"t":"texture","i":5}],[["animal",115],["person",3],["skyline",112],["flag",125],{"t":"tech","i":20}],[["flag",43],["logo",36],["animal",91],["landmark",100],{"t":"odd","cat":"flag","odd":"person","tiles":[["flag",105],["person",110],["flag",10],["flag",71]],"k":1}],[["flag",16],["landmark",94],["skyline",72],["person",14],{"t":"emoji","i":19}],[["logo",73],["flag",114],["animal",72],["skyline",114],{"t":"texture","i":12}],[["logo",49],["skyline",74],["person",95],["landmark",16],{"t":"tech","i":10}],[["animal",86],["landmark",29],["skyline",100],["flag",5],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["animal",36],["animal",28],["animal",80],["landmark",56]],"k":3}],[["logo",29],["person",15],["animal",113],["landmark",77],{"t":"emoji","i":20}],[["logo",38],["person",129],["flag",108],["skyline",91],{"t":"texture","i":28}],[["landmark",88],["logo",13],["animal",43],["skyline",124],{"t":"tech","i":1}],[["person",100],["flag",82],["animal",6],["landmark",74],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",67],["logo",77],["flag",106],["flag",29]],"k":1}],[["person",31],["flag",112],["logo",62],["animal",18],{"t":"emoji","i":37}],[["logo",18],["person",80],["landmark",97],["skyline",111],{"t":"texture","i":1}],[["landmark",42],["logo",54],["person",27],["animal",108],{"t":"tech","i":3}],[["animal",115],["skyline",68],["landmark",23],["flag",28],{"t":"odd","cat":"person","odd":"animal","tiles":[["person",4],["person",61],["animal",107],["person",125]],"k":2}],[["skyline",87],["animal",119],["logo",58],["landmark",30],{"t":"emoji","i":8}],[["animal",28],["logo",66],["person",124],["skyline",103],{"t":"texture","i":34}],[["person",5],["skyline",105],["flag",63],["animal",10],{"t":"tech","i":34}],[["logo",9],["person",127],["flag",4],["skyline",79],{"t":"odd","cat":"skyline","odd":"flag","tiles":[["skyline",89],["skyline",82],["skyline",66],["flag",53]],"k":3}],[["flag",18],["landmark",37],["skyline",108],["logo",31],{"t":"emoji","i":13}],[["person",26],["skyline",106],["landmark",66],["flag",90],{"t":"texture","i":11}],[["person",121],["skyline",83],["landmark",50],["animal",3],{"t":"tech","i":15}],[["logo",1],["animal",61],["flag",115],["landmark",95],{"t":"odd","cat":"landmark","odd":"person","tiles":[["landmark",48],["person",57],["landmark",77],["landmark",50]],"k":1}],[["flag",79],["landmark",23],["person",44],["logo",80],{"t":"emoji","i":39}],[["logo",19],["flag",86],["animal",76],["skyline",69],{"t":"texture","i":26}],[["flag",111],["landmark",76],["animal",0],["person",128],{"t":"tech","i":26}],[["skyline",113],["person",19],["flag",34],["logo",46],{"t":"odd","cat":"logo","odd":"animal","tiles":[["logo",87],["animal",122],["logo",41],["logo",65]],"k":1}],[["animal",111],["person",42],["logo",42],["landmark",55],{"t":"emoji","i":0}],[["flag",105],["animal",89],["logo",68],["person",66],{"t":"texture","i":16}],[["flag",29],["logo",23],["skyline",99],["landmark",101],{"t":"tech","i":14}],[["landmark",40],["logo",25],["skyline",98],["animal",49],{"t":"odd","cat":"animal","odd":"skyline","tiles":[["animal",19],["skyline",126],["animal",124],["animal",48]],"k":1}],[["landmark",85],["skyline",94],["animal",60],["flag",10],{"t":"emoji","i":44}],[["logo",15],["landmark",115],["flag",115],["animal",7],{"t":"texture","i":24}],[["logo",51],["animal",109],["skyline",101],["person",77],{"t":"tech","i":31}],[["person",6],["logo",26],["landmark",10],["skyline",129],{"t":"odd","cat":"flag","odd":"person","tiles":[["flag",50],["flag",112],["flag",107],["person",13]],"k":3}],[["flag",0],["person",69],["landmark",54],["skyline",78],{"t":"emoji","i":26}],[["person",64],["flag",89],["skyline",90],["animal",15],{"t":"texture","i":16}],[["flag",85],["person",130],["logo",33],["landmark",8],{"t":"tech","i":5}],[["logo",72],["flag",4],["skyline",95],["animal",22],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["landmark",35],["animal",29],["animal",58],["animal",67]],"k":0}],[["person",34],["landmark",72],["flag",31],["animal",41],{"t":"emoji","i":38}],[["skyline",81],["landmark",52],["animal",39],["person",52],{"t":"texture","i":2}],[["flag",121],["landmark",44],["person",81],["logo",11],{"t":"tech","i":19}],[["flag",39],["logo",48],["animal",100],["landmark",42],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",47],["logo",84],["flag",61],["flag",3]],"k":1}],[["logo",76],["animal",117],["person",67],["flag",23],{"t":"emoji","i":14}],[["skyline",123],["logo",81],["landmark",19],["person",94],{"t":"texture","i":12}],[["person",12],["animal",12],["flag",113],["landmark",2],{"t":"tech","i":28}],[["flag",114],["skyline",52],["landmark",73],["person",53],{"t":"odd","cat":"person","odd":"animal","tiles":[["person",71],["person",76],["animal",73],["person",99]],"k":2}],[["landmark",97],["skyline",18],["animal",74],["logo",12],{"t":"emoji","i":1}],[["logo",53],["animal",82],["skyline",35],["person",5],{"t":"texture","i":0}],[["landmark",18],["logo",70],["animal",103],["person",98],{"t":"tech","i":27}],[["flag",45],["landmark",9],["animal",121],["skyline",6],{"t":"odd","cat":"skyline","odd":"flag","tiles":[["flag",75],["skyline",50],["skyline",47],["skyline",4]],"k":0}],[["animal",105],["skyline",27],["landmark",93],["person",58],{"t":"emoji","i":4}],[["skyline",49],["animal",24],["logo",60],["flag",71],{"t":"texture","i":22}],[["skyline",9],["flag",125],["animal",21],["person",23],{"t":"tech","i":37}],[["flag",82],["skyline",11],["logo",7],["person",41],{"t":"odd","cat":"landmark","odd":"person","tiles":[["person",48],["landmark",109],["landmark",99],["landmark",56]],"k":0}],[["landmark",25],["skyline",7],["logo",0],["flag",64],{"t":"emoji","i":35}],[["landmark",28],["logo",28],["flag",93],["skyline",34],{"t":"texture","i":37}],[["skyline",45],["flag",49],["landmark",108],["animal",71],{"t":"tech","i":4}],[["skyline",13],["landmark",57],["person",117],["logo",69],{"t":"odd","cat":"logo","odd":"animal","tiles":[["logo",67],["animal",6],["logo",71],["logo",44]],"k":1}],[["animal",93],["person",62],["flag",25],["landmark",14],{"t":"emoji","i":50}],[["person",85],["logo",22],["animal",13],["skyline",19],{"t":"texture","i":32}]];
+// One entry per day from 12 Nov 2026 to 2027-05-30: 3 rounds, [cat, idx] or a twist object.
+const SCHEDULE = [[["landmark",78],["skyline",9],["tool",35]],[["person",50],["skyline",42],["flag",77]],[["landmark",24],["person",83],{"t":"tech","i":26}],[["logo",67],["person",43],["food",21]],[["animal",85],["flag",29],["person",95]],[["person",9],["logo",8],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["animal",40],["landmark",62],["animal",55],["animal",0]],"k":1}],[["person",48],["landmark",21],["logo",44]],[["food",3],["person",103],["flag",11]],[["person",45],["tool",9],{"t":"emoji","i":25}],[["food",11],["landmark",2],["tool",16]],[["tool",26],["food",2],["person",110]],[["landmark",53],["tool",23],{"t":"tech","i":31}],[["landmark",60],["tool",10],["food",13]],[["person",54],["tool",47],["animal",47]],[["animal",119],["landmark",15],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",83],["logo",77],["flag",69],["flag",47]],"k":1}],[["logo",60],["landmark",28],["skyline",7]],[["food",32],["person",79],["logo",76]],[["person",84],["animal",77],{"t":"emoji","i":14}],[["tool",34],["flag",23],["landmark",9]],[["tool",48],["animal",30],["landmark",77]],[["person",88],["flag",90],{"t":"tech","i":23}],[["tool",3],["landmark",40],["logo",86]],[["landmark",87],["person",75],["tool",27]],[["logo",1],["person",77],{"t":"odd","cat":"food","odd":"tool","tiles":[["tool",33],["food",12],["food",14],["food",7]],"k":0}],[["person",53],["skyline",62],["tool",0]],[["person",20],["animal",89],["skyline",27]],[["logo",12],["landmark",41],{"t":"emoji","i":51}],[["food",24],["person",61],["animal",100]],[["person",102],["logo",26],["skyline",4]],[["person",113],["animal",49],{"t":"tech","i":20}],[["landmark",42],["person",89],["food",5]],[["person",14],["animal",18],["flag",87]],[["landmark",51],["tool",37],{"t":"odd","cat":"logo","odd":"food","tiles":[["logo",42],["logo",24],["logo",23],["food",4]],"k":3}],[["landmark",34],["flag",9],["logo",88]],[["flag",74],["animal",36],["landmark",12]],[["person",32],["animal",113],{"t":"emoji","i":35}],[["landmark",90],["animal",15],["food",31]],[["flag",62],["person",86],["logo",7]],[["person",49],["landmark",113],{"t":"tech","i":6}],[["logo",80],["food",6],["landmark",63]],[["animal",34],["tool",21],["landmark",0]],[["animal",24],["person",44],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",14],["logo",63],["flag",60],["flag",102]],"k":1}],[["logo",6],["person",116],["food",28]],[["person",34],["animal",72],["landmark",52]],[["person",8],["landmark",29],{"t":"emoji","i":4}],[["tool",7],["person",81],["food",18]],[["person",38],["skyline",26],["logo",50]],[["flag",113],["person",26],{"t":"tech","i":27}],[["landmark",74],["flag",59],["food",22]],[["skyline",0],["tool",8],["person",65]],[["flag",75],["landmark",26],{"t":"odd","cat":"food","odd":"tool","tiles":[["food",25],["food",1],["food",23],["tool",32]],"k":3}],[["person",30],["skyline",12],["landmark",98]],[["animal",52],["landmark",30],["logo",9]],[["person",42],["flag",71],{"t":"emoji","i":9}],[["animal",64],["tool",17],["person",71]],[["landmark",103],["food",27],["logo",35]],[["person",21],["logo",59],{"t":"tech","i":22}],[["flag",10],["person",4],["skyline",57]],[["tool",12],["person",76],["animal",96]],[["landmark",106],["person",12],{"t":"odd","cat":"logo","odd":"food","tiles":[["logo",71],["logo",70],["logo",61],["food",19]],"k":3}],[["landmark",46],["logo",16],["food",9]],[["person",0],["animal",33],["logo",87]],[["logo",38],["landmark",83],{"t":"emoji","i":37}],[["food",20],["landmark",17],["logo",72]],[["flag",46],["landmark",99],["logo",29]],[["flag",66],["person",41],{"t":"tech","i":10}],[["landmark",89],["skyline",28],["logo",11]],[["tool",4],["person",132],["flag",38]],[["logo",25],["landmark",69],{"t":"odd","cat":"person","odd":"animal","tiles":[["animal",28],["person",62],["person",90],["person",130]],"k":0}],[["landmark",45],["food",15],["flag",122]],[["logo",41],["landmark",11],["skyline",25]],[["person",5],["animal",95],{"t":"emoji","i":46}],[["food",0],["animal",83],["landmark",104]],[["animal",90],["tool",29],["landmark",112]],[["person",51],["logo",4],{"t":"tech","i":21}],[["flag",107],["landmark",5],["person",120]],[["skyline",61],["landmark",35],["person",111]],[["tool",13],["person",10],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["animal",12],["animal",108],["animal",104],["landmark",72]],"k":3}],[["tool",49],["person",55],["logo",83]],[["logo",30],["landmark",50],["animal",103]],[["landmark",1],["person",98],{"t":"emoji","i":48}],[["skyline",11],["logo",53],["person",56]],[["landmark",109],["animal",9],["person",108]],[["landmark",61],["logo",13],{"t":"tech","i":5}],[["skyline",37],["landmark",54],["logo",27]],[["logo",21],["food",8],["person",17]],[["animal",31],["landmark",59],{"t":"odd","cat":"flag","odd":"logo","tiles":[["logo",78],["flag",25],["flag",53],["flag",8]],"k":0}],[["skyline",30],["landmark",101],["food",16]],[["logo",58],["flag",79],["landmark",107]],[["flag",37],["landmark",111],{"t":"emoji","i":43}],[["person",82],["animal",93],["flag",61]],[["landmark",108],["flag",12],["person",85]],[["flag",110],["person",93],{"t":"tech","i":19}],[["animal",66],["person",22],["logo",56]],[["logo",68],["person",99],["food",30]],[["person",91],["flag",100],{"t":"odd","cat":"food","odd":"tool","tiles":[["food",26],["food",17],["tool",1],["food",10]],"k":2}],[["skyline",44],["person",57],["landmark",81]],[["flag",18],["logo",66],["person",59]],[["tool",19],["landmark",48],{"t":"emoji","i":45}],[["logo",54],["animal",56],["landmark",64]],[["food",33],["tool",39],["person",107]],[["landmark",4],["person",13],{"t":"tech","i":3}],[["landmark",71],["logo",39],["flag",54]],[["landmark",36],["animal",84],["logo",28]],[["skyline",2],["landmark",96],{"t":"odd","cat":"logo","odd":"food","tiles":[["food",29],["logo",34],["logo",3],["logo",46]],"k":0}],[["person",70],["tool",28],["flag",48]],[["landmark",67],["skyline",3],["person",3]],[["landmark",22],["person",127],{"t":"emoji","i":55}],[["landmark",47],["person",29],["flag",32]],[["landmark",13],["logo",51],["tool",31]],[["landmark",66],["animal",50],{"t":"tech","i":25}],[["flag",114],["person",58],["animal",111]],[["person",28],["animal",86],["skyline",47]],[["landmark",16],["animal",78],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",94],["logo",0],["flag",4],["flag",118]],"k":1}],[["skyline",45],["logo",85],["landmark",27]],[["person",124],["skyline",14],["landmark",25]],[["skyline",34],["landmark",97],{"t":"emoji","i":49}],[["flag",129],["tool",6],["person",125]],[["person",11],["landmark",68],["flag",24]],[["tool",2],["landmark",58],{"t":"tech","i":13}],[["logo",65],["flag",13],["person",92]],[["logo",49],["person",60],["landmark",44]],[["skyline",55],["landmark",115],{"t":"odd","cat":"person","odd":"animal","tiles":[["person",39],["animal",38],["person",87],["person",73]],"k":1}],[["animal",45],["landmark",100],["flag",30]],[["person",115],["flag",84],["landmark",10]],[["flag",120],["landmark",32],{"t":"emoji","i":33}],[["skyline",38],["person",126],["logo",73]],[["skyline",52],["landmark",88],["flag",57]],[["landmark",95],["animal",59],{"t":"tech","i":4}],[["logo",43],["flag",17],["person",36]],[["logo",47],["landmark",23],["flag",63]],[["logo",82],["person",35],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["animal",51],["landmark",8],["animal",124],["animal",11]],"k":1}],[["animal",19],["landmark",92],["flag",125]],[["animal",60],["landmark",43],["tool",5]],[["landmark",105],["person",94],{"t":"emoji","i":19}],[["skyline",43],["person",80],["flag",67]],[["skyline",24],["animal",97],["landmark",114]],[["skyline",19],["person",106],{"t":"tech","i":24}],[["landmark",19],["person",6],["logo",74]],[["landmark",94],["tool",45],["animal",68]],[["logo",18],["person",25],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["landmark",37],["animal",27],["animal",99],["animal",98]],"k":0}],[["skyline",51],["logo",64],["person",96]],[["logo",15],["person",37],["skyline",18]],[["logo",45],["person",72],{"t":"emoji","i":44}],[["landmark",76],["flag",0],["person",131]],[["logo",52],["landmark",91],["animal",54]],[["animal",37],["person",112],{"t":"tech","i":33}],[["animal",74],["tool",24],["person",119]],[["skyline",35],["logo",48],["person",47]],[["person",27],["logo",57],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["landmark",70],["animal",106],["animal",43],["animal",122]],"k":0}],[["person",23],["logo",5],["animal",82]],[["animal",94],["landmark",39],["tool",22]],[["landmark",7],["flag",2],{"t":"emoji","i":6}],[["tool",18],["animal",76],["person",52]],[["landmark",33],["logo",81],["tool",14]],[["flag",116],["landmark",110],{"t":"tech","i":16}],[["logo",14],["person",121],["flag",91]],[["person",133],["landmark",55],["animal",48]],[["animal",20],["person",19],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",27],["logo",84],["flag",82],["flag",41]],"k":1}],[["animal",10],["skyline",53],["person",123]],[["animal",73],["landmark",18],["flag",95]],[["person",63],["tool",36],{"t":"emoji","i":38}],[["animal",62],["logo",17],["person",100]],[["person",7],["animal",118],["logo",2]],[["logo",75],["person",105],{"t":"tech","i":28}],[["tool",15],["skyline",10],["landmark",75]],[["logo",79],["person",101],["skyline",15]],[["landmark",84],["tool",41],{"t":"odd","cat":"person","odd":"animal","tiles":[["person",18],["person",67],["person",122],["animal",1]],"k":3}],[["flag",121],["landmark",57],["animal",123]],[["logo",22],["animal",87],["person",118]],[["flag",43],["person",40],{"t":"emoji","i":10}],[["skyline",46],["logo",40],["landmark",3]],[["flag",98],["skyline",49],["person",104]],[["person",31],["tool",30],{"t":"tech","i":34}],[["logo",62],["flag",51],["landmark",86]],[["landmark",56],["logo",10],["tool",20]],[["landmark",49],["person",74],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",35],["logo",32],["flag",6],["flag",117]],"k":1}],[["person",64],["skyline",1],["logo",19]],[["person",117],["tool",43],["animal",7]],[["landmark",80],["flag",19],{"t":"emoji","i":31}],[["landmark",102],["animal",107],["skyline",6]],[["skyline",31],["animal",101],["person",129]],[["landmark",20],["person",46],{"t":"tech","i":7}],[["flag",5],["logo",31],["landmark",73]],[["skyline",23],["logo",69],["landmark",38]],[["person",33],["tool",42],{"t":"odd","cat":"animal","odd":"landmark","tiles":[["landmark",93],["animal",17],["animal",63],["animal",102]],"k":0}],[["animal",41],["person",1],["logo",36]],[["landmark",82],["tool",38],["person",128]],[["logo",33],["landmark",14],{"t":"emoji","i":15}],[["tool",11],["person",16],["animal",105]],[["landmark",31],["flag",123],["skyline",29]],[["person",97],["landmark",65],{"t":"tech","i":15}],[["person",109],["flag",20],["logo",55]],[["logo",20],["person",24],["tool",46]],[["landmark",79],["person",78],{"t":"odd","cat":"flag","odd":"logo","tiles":[["flag",78],["flag",111],["flag",68],["logo",37]],"k":3}],[["person",15],["animal",4],["skyline",16]],[["animal",65],["person",66],["tool",25]],[["tool",44],["person",114],{"t":"emoji","i":20}],[["skyline",8],["animal",121],["person",2]],[["animal",91],["landmark",6],["person",69]]];
 
 // ---- timeline.js ----
 // Reveal timeline measured frame-by-frame from the reference video.
@@ -11332,10 +10822,10 @@ class SceneRenderer {
 }
 
 // ---- daily.js ----
-// Daily puzzle selection. Days 1..SCHEDULE.length (12 Nov 2026 to 15 May 2027) come from the
+// Daily puzzle selection. Days 1..SCHEDULE.length (12 Nov 2026 to 30 May 2027) come from the
 // pre-built schedule in puzzles.js; later days loop through it again.
 
-const MAIN_CATS = ['logo', 'flag', 'animal', 'skyline', 'person', 'landmark'];
+const MAIN_CATS = ['person', 'landmark', 'logo', 'food', 'tool', 'flag', 'animal', 'skyline'];
 const CAT_INFO = {
   person:   { label: 'Famous Person', prompt: 'THE FAMOUS PERSON?', emoji: '🧑', plural: 'FAMOUS PEOPLE' },
   logo:     { label: 'Logo',          prompt: 'THE LOGO?',          emoji: '🏷️', plural: 'LOGOS' },
@@ -11346,14 +10836,13 @@ const CAT_INFO = {
   food:     { label: 'Food',          prompt: 'THE FOOD?',          emoji: '🍕', plural: 'FOODS' },
   tool:     { label: 'Kitchen Tool',  prompt: 'THE KITCHEN TOOL?',  emoji: '🍳', plural: 'KITCHEN TOOLS' },
   // twist rounds (2x points)
-  texture:  { label: 'Texture Close-up', prompt: 'WHAT MATERIAL<br>IS THIS?', emoji: '🔍', twist: true, how: 'A super close-up of a material. Name it!' },
   tech:     { label: 'Then vs Now',      prompt: 'WHAT IS THIS<br>OLD TECH?', emoji: '📼', twist: true, how: 'Old-school gadgets and gizmos. What is it?' },
   odd:      { label: 'Odd One Out',      prompt: 'WHICH ONE DOESN\'T BELONG?', emoji: '🧩', twist: true, how: 'Four pictures, one doesn\'t belong. Stop the knife and pick it. One try only!' },
   emoji:    { label: 'Emoji Reveal',     prompt: 'CAN YOU GUESS<br>THE EMOJI?',       emoji: '😀', twist: true, how: 'A blown-up emoji. What is it?' },
 };
-const ROUNDS = 5;
+const ROUNDS = 3;
 const TWIST_MULT = 2;
-const MAX_DAY_POINTS = 4 * 1000 + 1000 * TWIST_MULT;
+const maxPoints = rounds => rounds.reduce((a, p) => a + 1000 * (p.mult || 1), 0);
 const EPOCH = Date.UTC(2026, 10, 12); // puzzle #1 = 12 Nov 2026
 const LAST_SCHEDULED = SCHEDULE.length;
 
@@ -11391,7 +10880,7 @@ const POS_LABEL = POS;
 function randomPuzzle() {
   const r = Math.random();
   if (r < 0.12) { // practice twist
-    const t = ['texture', 'tech', 'emoji'][Math.floor(Math.random() * 3)];
+    const t = ['tech', 'emoji'][Math.floor(Math.random() * 2)];
     return { ...ref(t, Math.floor(Math.random() * PUZZLES[t].length)), twist: true, mult: TWIST_MULT };
   }
   if (r < 0.18) {
@@ -11399,7 +10888,7 @@ function randomPuzzle() {
     const o = day.find(x => x.t === 'odd') || SCHEDULE[2][4];
     return roundFromRef(o);
   }
-  const cats = [...MAIN_CATS, 'food', 'tool'];
+  const cats = MAIN_CATS;
   const cat = cats[Math.floor(Math.random() * cats.length)];
   return { ...ref(cat, Math.floor(Math.random() * PUZZLES[cat].length)), mult: 1 };
 }
@@ -11449,7 +10938,7 @@ function isCorrect(guess, p) {
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('en-US');
 const SITE = location.protocol === 'file:' ? 'https://ameet-rao.github.io/chop-game/' : location.origin + location.pathname.replace(/index\.html$/, '');
-const KEY = 'chop:v2:'; // v2 = 5 rounds a day
+const KEY = 'chop:v3:'; // v3 = back to 3 rounds a day (31 Dec 2026)
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(KEY + k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch {} },
@@ -11796,14 +11285,14 @@ function statsHTML() {
 function shareText(st) {
   const total = st.rounds.reduce((a, r) => a + r.points, 0);
   const lines = st.rounds.map(r => `${CAT_INFO[r.cat].emoji} ${CAT_INFO[r.cat].label}${r.twist ? ' (2×)' : ''}: ${r.won ? `${fmt(r.points)} (${r.cols}×${r.rows})` : '❌'}`);
-  return `CHOPKNIFE #${S.day} 🔪 ${fmt(total)} / ${fmt(MAX_DAY_POINTS)}\n${lines.join('\n')}\n${SITE}`;
+  return `CHOPKNIFE #${S.day} 🔪 ${fmt(total)} / ${fmt(maxPoints(puzzlesFor(S.day)))}\n${lines.join('\n')}\n${SITE}`;
 }
 function showSummary() {
   const st = dayState();
   const total = st.rounds.reduce((a, r) => a + (r?.points || 0), 0);
   $('sum-title').textContent = `CHOPKNIFE #${S.day}`;
   $('sum-date').textContent = fmtDate(S.day) + (S.day === dayNumber() ? '' : ' · archive');
-  $('sum-total').innerHTML = `${fmt(total)} <small>/ ${fmt(MAX_DAY_POINTS)}</small>`;
+  $('sum-total').innerHTML = `${fmt(total)} <small>/ ${fmt(maxPoints(puzzlesFor(S.day)))}</small>`;
   $('sum-rounds').innerHTML = st.rounds.map(r => {
     const pic = r.emoji ? `<span class="emo">${r.emoji}</span>` : `<img alt="" src="${r.img}" onerror="this.style.visibility='hidden'">`;
     return `<div class="sum-row${r.twist ? ' twist' : ''}">${pic}<div class="info"><b>${r.a}</b>${CAT_INFO[r.cat].emoji} ${CAT_INFO[r.cat].label}${r.twist ? ' · 2×' : ''} · ${r.won ? `${fmt(r.cuts)} cuts, ${r.cols}×${r.rows}` : 'missed'}</div><div class="pts">${r.won ? fmt(r.points) : '✗'}</div></div>`;
@@ -11862,11 +11351,11 @@ function openCalendar() {
 function modal(html) { $('modal-body').innerHTML = html; show('modal'); }
 function helpHTML() {
   return `<h2>HOW TO PLAY</h2><ol>
-  <li>Every day you get <b>5 rounds</b>: 4 pictures from 4 of 6 categories (logos, flags, animals, city skylines, famous people and landmarks), then a <b>twist round worth 2× points</b>.</li>
-  <li>The twist rotates daily: 🔍 <b>Texture close-up</b> (name the material), 📼 <b>Then vs now</b> (name the old tech), 🧩 <b>Odd one out</b> (four pictures, pick the one that doesn't belong, one try) and 😀 <b>Emoji reveal</b>.</li>
+  <li>Every day you get <b>3 pictures</b>, mostly <b>famous people</b> and <b>landmarks</b>, plus logos, food, kitchen tools, flags, animals and city skylines.</li>
   <li>Each picture starts as <b>one single pixel</b>. A knife keeps chopping it into finer pixels until it's crystal clear, and it never stops on its own.</li>
   <li>Press <kbd>space</kbd> or tap <b>CHOP!</b> to freeze it, then type your guess. Wrong? It keeps chopping. You have 3 guesses.</li>
-  <li>Points depend on how blurry it was when you froze it: <b>1,000</b> at 1 pixel, down to <b>10</b> when crystal clear. Twist rounds double it, so a perfect day is <b>6,000</b>.</li>
+  <li>Points depend on how blurry it was when you froze it: <b>1,000</b> at 1 pixel, down to <b>10</b> when crystal clear.</li>
+  <li>Every third day the last round is a <b>twist worth 2× points</b>: 📼 <b>Then vs now</b> (name the old tech), 🧩 <b>Odd one out</b> (four pictures, tap the one that doesn't belong, one try) or 😀 <b>Emoji reveal</b>.</li>
   </ol><p>Spelling is forgiving: small typos, accents and “the” don't matter.</p>`;
 }
 function creditsHTML() {

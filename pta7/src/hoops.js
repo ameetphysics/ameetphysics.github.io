@@ -65,15 +65,19 @@ export class Court {
     c.fillStyle = '#e9edf0'; c.fillRect(0, 0, 360, 210); c.strokeStyle = '#20252b'; c.lineWidth = 9; c.strokeRect(5, 5, 350, 200); c.strokeStyle = '#d8451a'; c.lineWidth = 9; c.strokeRect(119, 86, 122, 92);
     const tex = new THREE.CanvasTexture(bt); tex.colorSpace = THREE.SRGBColorSpace; const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.25 });
     this.hoops = hoops.map((h) => {
-      const s = Math.sign(h.x - h.shootFrom.x), rim = V(h.x, h.y, h.z), add = (geo, m, x, y, z, rz = 0, rx = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = true; scene.add(o); return o; };
-      const ring = add(new THREE.TorusGeometry(RIM_R, RIM_W, 8, 36), orange, rim.x, rim.y, rim.z, 0, Math.PI / 2);
-      const bx = rim.x + s * 0.4; // glass front face is 0.38 m behind the ring centre
-      add(new THREE.BoxGeometry(0.04, 1.07, 1.83), [face, face, steel, steel, steel, steel], bx, 3.42, rim.z);
-      add(new THREE.BoxGeometry(0.16, 0.07, 0.16), orange, rim.x + s * (RIM_R + 0.07), rim.y - 0.02, rim.z);
-      add(new THREE.CylinderGeometry(0.09, 0.11, 3.1, 16), steel, rim.x + s * 1.5, 1.55, rim.z); const arm = add(new THREE.CylinderGeometry(0.06, 0.07, 1.25, 12), steel, rim.x + s * 0.95, 3.28, rim.z); arm.rotation.z = Math.PI / 2 - s * 0.32;
-      add(new THREE.CylinderGeometry(0.2, 0.2, 1.7, 16), new THREE.MeshStandardMaterial({ color: 0x24508a, roughness: 0.85 }), rim.x + s * 1.5, 0.95, rim.z); // pole pad
-      return { s, rim, ring, bx, net: new Net(scene, rim, cord), shootFrom: h.shootFrom, shake: 0 };
+      // (dx, dz): unit vector from the court to the hoop. Each hoop is built in its own frame, where that way is +x
+      const ex = h.x - h.shootFrom.x, ez = h.z - h.shootFrom.z, dx = Math.abs(ex) > Math.abs(ez) ? Math.sign(ex) : 0, dz = dx ? 0 : Math.sign(ez), rim = V(h.x, h.y, h.z), frame = new THREE.Group(); frame.position.set(h.x, 0, h.z); frame.rotation.y = Math.atan2(-dz, dx); scene.add(frame);
+      const add = (geo, m, x, y, z, rz = 0, rx = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = true; frame.add(o); return o; };
+      const ring = add(new THREE.TorusGeometry(RIM_R, RIM_W, 8, 36), orange, 0, rim.y, 0, 0, Math.PI / 2);
+      const bx = 0.4; // glass front face is 0.38 m behind the ring centre
+      add(new THREE.BoxGeometry(0.04, 1.07, 1.83), [face, face, steel, steel, steel, steel], bx, 3.42, 0);
+      add(new THREE.BoxGeometry(0.16, 0.07, 0.16), orange, RIM_R + 0.07, rim.y - 0.02, 0);
+      add(new THREE.CylinderGeometry(0.09, 0.11, 3.1, 16), steel, 1.5, 1.55, 0); const arm = add(new THREE.CylinderGeometry(0.06, 0.07, 1.25, 12), steel, 0.95, 3.28, 0); arm.rotation.z = Math.PI / 2 - 0.32;
+      add(new THREE.CylinderGeometry(0.2, 0.2, 1.7, 16), new THREE.MeshStandardMaterial({ color: 0x24508a, roughness: 0.85 }), 1.5, 0.95, 0); // pole pad
+      return { dx, dz, rim, ring, at: (a, b) => ({ x: rim.x - dx * a + Math.abs(dz) * b, z: rim.z - dz * a + Math.abs(dx) * b }), net: new Net(scene, rim, cord), shootFrom: h.shootFrom, shake: 0 };
     });
+    const [a, b] = this.hoops; this.mid = { x: (a.rim.x + b.rim.x) / 2, z: (a.rim.z + b.rim.z) / 2 }; // the ball stays on the court (sideline and fence)
+    const along = hyp(a.rim.x - b.rim.x, a.rim.z - b.rim.z) / 2 + 1.6, across = 7.7; this.ext = a.dx ? { x: along, z: across } : { x: across, z: along };
   }
   ball() { const b = new Ball(this.g.scene, this.geo, this.mat); this.balls.push(b); return b; }
   dropBall(b) { this.g.scene.remove(b.mesh); const i = this.balls.indexOf(b); if (i >= 0) this.balls.splice(i, 1); }
@@ -90,7 +94,7 @@ export class Court {
         const d = hyp(dx, dz) || 1e-4; t1.set(h.rim.x + dx / d * RIM_R, h.rim.y, h.rim.z + dz / d * RIM_R); t2.subVectors(b.p, t1); const l = t2.length();
         if (l < BALL_R + RIM_W && l > 1e-5) { t2.multiplyScalar(1 / l); b.p.copy(t1).addScaledVector(t2, BALL_R + RIM_W); const vn = b.v.dot(t2); if (vn < 0) { b.v.addScaledVector(t2, -1.52 * vn); if (vn < -0.5) { au.rim(Math.min(1, -vn / 5), b.p.x, b.p.z); h.shake = Math.min(1, -vn / 5); h.net.kick(-t2.x * 0.6 * -vn * 0.3, vn * 0.12, -t2.z * 0.6 * -vn * 0.3); } b.touched++; } }
         // glass
-        const nx = clamp(b.p.x, h.bx - 0.02, h.bx + 0.02), ny = clamp(b.p.y, 2.885, 3.955), nz = clamp(b.p.z, h.rim.z - 0.915, h.rim.z + 0.915); t2.set(b.p.x - nx, b.p.y - ny, b.p.z - nz); const g = t2.length();
+        const px = h.rim.x + h.dx * 0.4, pz = h.rim.z + h.dz * 0.4, tx = h.dx ? 0.02 : 0.915, tz = h.dx ? 0.915 : 0.02, nx = clamp(b.p.x, px - tx, px + tx), ny = clamp(b.p.y, 2.885, 3.955), nz = clamp(b.p.z, pz - tz, pz + tz); t2.set(b.p.x - nx, b.p.y - ny, b.p.z - nz); const g = t2.length();
         if (g < BALL_R && g > 1e-5) { t2.multiplyScalar(1 / g); b.p.set(nx, ny, nz).addScaledVector(t2, BALL_R); const vn = b.v.dot(t2); if (vn < 0) { b.v.addScaledVector(t2, -1.68 * vn); if (vn < -0.6) au.board(Math.min(1, -vn / 6), b.p.x, b.p.z); b.touched++; } }
         // through the ring, going down
         if (!b.scored && py >= h.rim.y && b.p.y < h.rim.y && b.v.y < 0 && d < RIM_R - 0.02) { b.scored = true; b.net = h; au.swish(b.p.x, b.p.z); h.net.kick(0, b.v.y * 0.25, 0); }
@@ -98,14 +102,13 @@ export class Court {
       if (b.net) { if (b.p.y > b.net.rim.y - 0.5) { const k = Math.exp(-7 * dt); b.v.x *= k; b.v.z *= k; if (b.v.y < -2.8) b.v.y = -2.8 + (b.v.y + 2.8) * Math.exp(-14 * dt); } else { b.net.net.kick(0, 0.9, 0); b.net = null; } }
       const fl = heightAt(b.p.x, b.p.z) + 0.03 + BALL_R;
       if (b.p.y < fl) { b.p.y = fl; if (b.v.y < -0.35) { au.ballBounce(Math.min(1, -b.v.y / 6), b.p.x, b.p.z); b.v.y *= -0.74; b.v.x *= 0.93; b.v.z *= 0.93; } else { b.v.y = 0; const k = Math.exp(-0.55 * dt); b.v.x *= k; b.v.z *= k; } b.w.set(b.v.z, 0, -b.v.x).multiplyScalar(1 / BALL_R); b.grounded = true; }
-      const cx = this.hoops[0].rim.x / 2 + this.hoops[1].rim.x / 2, cz = this.hoops[0].rim.z; // the ball stays on the court (sideline and fence)
-      if (Math.abs(b.p.x - cx) > 15.2) { b.p.x = cx + 15.2 * Math.sign(b.p.x - cx); b.v.x *= -0.5; } if (Math.abs(b.p.z - cz) > 8.8) { b.p.z = cz + 8.8 * Math.sign(b.p.z - cz); b.v.z *= -0.5; }
+      for (const k of ['x', 'z']) { const o = b.p[k] - this.mid[k], e = this.ext[k]; if (Math.abs(o) > e) { b.p[k] = this.mid[k] + e * Math.sign(o); b.v[k] *= -0.5; } }
     }
     for (const h of this.hoops) h.net.step(dt, this.balls);
   }
 
   update(dt) {
-    const g = this.g, P = g.player.pos, c = this.hoops[0].rim, near = hyp(P.x - (c.x + this.hoops[1].rim.x) / 2, P.z - c.z) < 130;
+    const g = this.g, P = g.player.pos, near = hyp(P.x - this.mid.x, P.z - this.mid.z) < 130;
     this.ambient(dt, near); if (!near && !this.games.length) return;
     this.sideline();
     for (const s of this.games) s.update(dt);
@@ -123,8 +126,8 @@ export class Court {
     f.forEach((p, i) => {
       if (p.seat === undefined) { p.seat = i; p.hoopIdle = R.pick(['idle', 'idle', 'phone']); p.idleAnim = p.hoopIdle; }
       // everyone stays on the side of the court they arrived on
-      p.side ??= p.pos.z > h.rim.z ? 1 : -1; p.home = { x: h.rim.x - h.s * (1.6 + p.seat * 1.25), z: h.rim.z + p.side * (9.7 + (p.seat % 3) * 0.4) };
-      if (hyp(p.pos.x - p.home.x, p.pos.z - p.home.z) < 1.6) p.h += angDiff(p.h, Math.atan2(h.rim.x - h.s * 2 - p.pos.x, h.rim.z - p.pos.z)) * 0.08;
+      p.side ??= (h.dx ? p.pos.z - h.rim.z : p.pos.x - h.rim.x) > 0 ? 1 : -1; p.home = h.at(1.6 + p.seat * 1.25, p.side * (7.35 + (p.seat % 3) * 0.2));
+      if (hyp(p.pos.x - p.home.x, p.pos.z - p.home.z) < 1.6) p.h += angDiff(p.h, Math.atan2(h.at(2, 0).x - p.pos.x, h.at(2, 0).z - p.pos.z)) * 0.08;
     });
   }
   react(good, streak, hoop, close) {
@@ -139,8 +142,8 @@ export class Court {
     const g = this.g, h = this.hoops[0]; let a = this.locals;
     if (a && (!near || a.peds.some((p) => p.removed || p.dead || p.state !== 'script'))) { this.games.splice(this.games.indexOf(a.game), 1); this.dropBall(a.game.ball); for (const p of a.peds) { p.keep = false; p.scrub = undefined; if (p.state === 'script') { p.state = 'walk'; p.flee(p.pos); p.t = 0.1; } } this.locals = a = null; this.wait = 40; }
     this.wait = (this.wait || 0) - dt; if (a || !near || this.wait > 0 || g.police.stars > 1) return;
-    const mk = (x, z) => { const p = g.peds.spawn({ ...g.peds.makeLook('civ'), female: false, hat: null, shoes: '#f4f4f4' }, x, z, { role: 'civ', state: 'script' }); p.keep = true; p.baller = true; p.scriptAnim = 'idle'; return p; };
-    const p1 = mk(h.rim.x - h.s * 4.3, h.rim.z), p2 = mk(h.rim.x - h.s * 1.8, h.rim.z + 1.6); const game = new Shootaround(this, h, p1, p2, false); this.games.push(game); this.locals = { peds: [p1, p2], game };
+    const mk = ({ x, z }) => { const p = g.peds.spawn({ ...g.peds.makeLook('civ'), female: false, hat: null, shoes: '#f4f4f4' }, x, z, { role: 'civ', state: 'script' }); p.keep = true; p.baller = true; p.scriptAnim = 'idle'; return p; };
+    const p1 = mk(h.at(4.3, 0)), p2 = mk(h.at(1.8, 1.6)); const game = new Shootaround(this, h, p1, p2, false); this.games.push(game); this.locals = { peds: [p1, p2], game };
   }
   play(hoop, onShot, onEnd) {
     const g = this.g, h = this.hoops.find((q) => q.shootFrom === hoop.shootFrom) || this.hoops[1];
@@ -160,7 +163,7 @@ class Shootaround {
   constructor(court, hoop, ped, reb, isPlayer) { Object.assign(this, { court, hoop, ped, reb, isPlayer, m: 0, t: 0, shots: 0, made: 0, streak: 0, phase: 'walk', spot: 0, anim: 'idle', scrub: undefined, rt: 0, rp: 'wait' }); this.ball = court.ball(); this.ball.mode = 'held'; this.holder = 'shooter'; }
   get half() { return Math.max(0.045, (this.dist() > 5.5 ? 0.06 : 0.08) - this.shots * 0.002); }
   get zone() { return [ZONE - this.half, ZONE + this.half]; }
-  spotPos() { const [a, b] = SPOTS[this.spot % SPOTS.length]; return { x: this.hoop.rim.x - this.hoop.s * a, z: this.hoop.rim.z + b }; }
+  spotPos() { const [a, b] = SPOTS[this.spot % SPOTS.length]; return this.hoop.at(a, b); }
   dist() { return hyp(this.ped.pos.x - this.hoop.rim.x, this.ped.pos.z - this.hoop.rim.z); }
   face(p, x, z, dt, k = 9) { p.h += angDiff(p.h, Math.atan2(x - p.pos.x, z - p.pos.z)) * (1 - Math.exp(-k * dt)); }
   go(phase) { this.phase = phase; this.t = 0; }
@@ -215,7 +218,7 @@ class Shootaround {
       // step around the shooter instead of through them
       const sx = this.ped.pos.x - p.pos.x, sz = this.ped.pos.z - p.pos.z, sd = hyp(sx, sz) || 1; if (sd < 1.6) { const k = (1.6 - sd) * 1.6, side = Math.sign(dx * sz - dz * sx) || 1; dx = dx / d - sx / sd * k + sz / sd * side * k; dz = dz / d - sz / sd * k - sx / sd * side * k; } p.move(dt, dx, dz, Math.min(sp, d * 4)); p.scriptAnim = sp > 3 ? 'run' : 'walk'; p.scriptSpeed = sp; return false; } return true; };
     if (this.rp === 'wait') {
-      if (run(rim.x - this.hoop.s * 1.5, rim.z + 1.9, 2.2, 0.3)) { p.scriptAnim = 'idle'; this.face(p, b.p.x, b.p.z, dt, 5); }
+      const w = this.hoop.at(1.5, 1.9); if (run(w.x, w.z, 2.2, 0.3)) { p.scriptAnim = 'idle'; this.face(p, b.p.x, b.p.z, dt, 5); }
       if (this.result !== undefined && this.result !== null) { this.rp = 'chase'; this.rt = 0; }
     } else if (this.rp === 'chase') {
       run(b.p.x + b.v.x * 0.25, b.p.z + b.v.z * 0.25, 4.6, 0.25); if (hyp(b.p.x - p.pos.x, b.p.z - p.pos.z) < 0.75 && b.p.y < 2 || this.rt > 4.5) { this.rp = 'hold'; this.rt = 0; this.holder = 'reb'; b.mode = 'held'; }

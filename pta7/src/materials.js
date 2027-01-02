@@ -1,7 +1,7 @@
 // Shared materials, including the world-space facade and ground shaders.
 import * as THREE from 'three';
 import { makeFacadeAtlas, makeGlow } from './textures.js';
-import { X_LINES, Z_LINES, BOUNDS } from './map.js';
+import { X_LINES, Z_LINES, BOUNDS, JOG } from './map.js';
 import { shopAtlas, SHOP_GLSL } from './shops.js';
 import { LITE, matte, liteGround, liteFacade } from './lite.js';
 import { noiseGlsl, grime, planks, waterlineCaustics } from './shading.js';
@@ -157,7 +157,7 @@ export function facadeMaterial() {
           else if (st == 1) { wsz = vec2(1.3, 2.1); sill = 0.8; frameC = vec3(0.15, 0.13, 0.11); ft = 0.06; panes = vec2(2.0, 3.0); }
           else if (st == 6) { wsz = vec2(bw - 0.6, fh - 1.0); sill = 0.65; frameC = vec3(0.2, 0.2, 0.22); ft = 0.05; panes = vec2(2.0, 1.0); }
           else if (st == 3) { wsz = vec2(min(3.2, bw - 1.0), 2.3); sill = 0.8; frameC = vec3(0.12, 0.13, 0.13); ft = 0.05; panes = vec2(4.0, 4.0); lintel = 0.28; lintelC = wall * 0.8; }
-          if (fl < 0.5) {
+          if (fl < 0.5 && !(sd >= 200.0)) { // landmarks (places.js) have no shops
             if (st == 1 || st == 5 || st == 6) {
               shop = 1.0; depth = 7.0;
               if (mod(bay + sd, 3.0) < 0.5 && bw > 2.0) { door = 1.0; wsz = vec2(1.15, 2.35); sill = 0.08; }
@@ -249,7 +249,7 @@ export function facadeMaterial() {
             vec3 shC = vec3(0.08, 0.2, 0.13) * (0.8 + 0.2 * step(0.5, fract(l.y * 12.0)));
             alb = mix(alb, shC, shM); tn = mix(tn, vec3(0.0, 0.0, 1.0), shM);
             // storefront sign band with lettering
-            if (m.y < 3.7 && (st == 1 || st == 5 || st == 6)) { // measured from the street: on low buildings the sign runs up past the first floor line
+            if (m.y < 3.7 && sd < 200.0 && (st == 1 || st == 5 || st == 6)) { // measured from the street: on low buildings the sign runs up past the first floor line
               float band = boxm(vec2(l.x, m.y), vec2(0.0, 3.25), vec2(bw * 0.5 + 0.02, 0.32), aa) * (1.0 - opening);
               vec3 sg = shopSign(bay, bw, m.x, (m.y - 2.93) / 0.64, dmx, dmy);
               alb = mix(alb, sg * 0.85, band); emi += sg * sg * band * uNight * 0.55; rough = mix(rough, 0.55, band);
@@ -327,6 +327,7 @@ export function groundMaterial(zoneTex) {
       // nearest grid lines
       float lx = clamp(floor(w.x / 100.0 + 0.5) * 100.0, -600.0, 700.0);
       float lz = clamp(floor(w.y / 100.0 + 0.5) * 100.0, -800.0, 800.0);
+      if (w.y > ${(JOG.z0 + 7).toFixed(1)} && w.y < ${(JOG.z1 - 7).toFixed(1)} && w.x > 100.0 && w.x < 300.0) lx = w.x < 173.0 ? 100.0 : w.x < 273.0 ? ${JOG.x.toFixed(1)} : 300.0; // see JOG in map.js
       float hx = abs(lx) < 1.0 ? 11.0 : 7.0, hz = abs(lz) < 1.0 ? 11.0 : 7.0;
       float dx = abs(w.x - lx), dz = abs(w.y - lz);
       bool bridgeZ = (abs(lz + 400.0) < 1.0 || abs(lz) < 1.0 || abs(lz - 400.0) < 1.0);
@@ -335,7 +336,9 @@ export function groundMaterial(zoneTex) {
       bool onX = dx < hx && inX, onZ = dz < hz && inZ;
       bool swX = dx < hx + 5.0 && inX, swZ = dz < hz + 5.0 && inZ;
       vec2 zuv = (w - uB.xy) / uB.zw; zuv.y = 1.0 - zuv.y;
-      float zone = floor(texture2D(uZone, zuv).r * 255.0 + 0.5);
+      vec4 zt = texture2D(uZone, zuv); float zone = floor(zt.r * 255.0 + 0.5);
+      // on a lot made of several blocks the streets in between are gone (LOTS in map.js): 1 = none north-south here, 2 = none east-west, 3 = neither
+      float off = floor(zt.g * 255.0 + 0.5); if (off == 1.0 || off == 3.0) { dx = 50.0; onX = false; swX = false; } if (off >= 2.0) { dz = 50.0; onZ = false; swZ = false; }
       vec3 col; float rough = 0.9;
       if (zone >= 5.0) { // overriding zones
         if (zone == 5.0) { col = tile(0.0, w, 7.0, 0.7); gRoad = 1.0; }

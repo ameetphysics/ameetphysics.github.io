@@ -51,7 +51,7 @@ const BAY = { 1: 3.0, 5: 2.6, 6: 2.0 };
 export function dressWalls(scene, facades, MAT, clear) {
   const r = rng(77), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), sv = new THREE.Vector3(), pv = new THREE.Vector3(), awn = [], blade = [], esc = [], ac = [];
   for (const f of facades) {
-    if (f.y > 0.1) continue;
+    if (f.y > 0.1 || f.civic) continue; // no shops or fire escapes on the landmarks
     for (const [nx, nz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const w = nx ? f.d : f.w, ry = Math.atan2(nx, nz), wx = f.x + nx * f.w / 2, wz = f.z + nz * f.d / 2, P = (a, out) => [nx ? wx + nx * out : f.x + a * nz + 0, nx ? f.z - a * nx : wz + nz * out];
       if (!clear(...P(0, 1.6))) continue; // bricked up against a neighbour

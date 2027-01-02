@@ -57,7 +57,7 @@ export function pillionOn(P, v, other) { other.riding = true; other.h = v.h; if 
 // ---------------------------------------------------------------- docks
 // x, z: the curb behind the middle of the row. h: the way the parked bikes face (into the curb)
 const DOCKS = [
-  { name: 'LOVE Park', x: -93, z: -45, h: Math.PI / 2 }, { name: 'Rittenhouse Square', x: -262, z: 207, h: 0 }, { name: "Penn's Landing", x: 707, z: 160, h: Math.PI / 2 },
+  { name: 'Dilworth Park', x: -93, z: -45, h: Math.PI / 2 }, { name: 'Rittenhouse Square', x: -262, z: 207, h: 0 }, { name: "Penn's Landing", x: 707, z: 160, h: Math.PI / 2 },
   { name: 'Boathouse Row', x: -626, z: -665, h: Math.PI / 2 }, { name: 'Temple', x: 238, z: -793, h: 0 },
 ];
 const SLOT = 0.82, SLOTS = 6;

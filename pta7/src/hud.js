@@ -1,5 +1,5 @@
 // HUD: minimap with GPS, health/armor/stamina arcs, wanted stars + heat icons, money, prompts, toasts, big messages.
-import { X_LINES, Z_LINES, roadHalf, BOUNDS, SCHUYLKILL, DELAWARE, BRIDGES_Z, POI, ATMS, districtAt, colliders } from './map.js';
+import { JOG, LOTS, X_LINES, Z_LINES, roadHalf, BOUNDS, SCHUYLKILL, DELAWARE, BRIDGES_Z, POI, ATMS, districtAt, colliders } from './map.js';
 import { fmtMoney, clamp } from './util.js';
 import { WEAPONS } from './player.js';
 
@@ -40,13 +40,15 @@ export class HUD {
     g.fillStyle = '#1d3a52'; g.fillRect(X(SCHUYLKILL.x0), 0, (SCHUYLKILL.x1 - SCHUYLKILL.x0) * MAP_SCALE, H); g.fillRect(X(DELAWARE.x0), 0, W, H);
     // roads
     g.fillStyle = '#7d838d';
-    for (const x of X_LINES) { if (x === -600) { g.fillRect(X(x - 7), Z(-807), 14 * MAP_SCALE, Z(-693) - Z(-807)); g.fillRect(X(x - 7), Z(-507), 14 * MAP_SCALE, Z(807) - Z(-507)); continue; } const h = roadHalf('x', x); g.fillRect(X(x - h), Z(-807), 2 * h * MAP_SCALE, Z(807) - Z(-807)); }
+    for (const x of X_LINES) { if (x === -600) { g.fillRect(X(x - 7), Z(-807), 14 * MAP_SCALE, Z(-693) - Z(-807)); g.fillRect(X(x - 7), Z(-507), 14 * MAP_SCALE, Z(807) - Z(-507)); continue; } const h = roadHalf('x', x), bar = (q, a, b) => g.fillRect(X(q - h), Z(a), 2 * h * MAP_SCALE, Z(b) - Z(a)); if (x === JOG.from) { bar(x, -807, JOG.z0); bar(JOG.x, JOG.z0, JOG.z1); bar(x, JOG.z1, 807); } else bar(x, -807, 807); }
     for (const z of Z_LINES) { const h = roadHalf('z', z); const x0 = z === -600 ? -493 : -607; g.fillRect(X(x0), Z(z - h), X(707) - X(x0), 2 * h * MAP_SCALE); if (BRIDGES_Z.includes(z)) g.fillRect(X(-1000), Z(z - h), X(-600) - X(-1000), 2 * h * MAP_SCALE); }
     g.fillRect(X(-640), Z(-800), 14 * MAP_SCALE, Z(800) - Z(-800));
-    g.strokeStyle = '#7d838d'; g.lineWidth = 14 * MAP_SCALE; g.beginPath(); g.moveTo(X(-32), Z(-32)); g.lineTo(X(-510), Z(-510)); g.stroke();
+    g.strokeStyle = '#7d838d'; g.lineWidth = 14 * MAP_SCALE; g.beginPath(); g.moveTo(X(-200), Z(-200)); g.lineTo(X(-510), Z(-510)); g.stroke();
     g.fillStyle = '#4a4c50'; g.beginPath(); g.arc(X(-300), Z(-300), 17 * MAP_SCALE, 0, 7); g.fill();
     g.fillStyle = '#c9a55a'; for (const x of [0]) g.fillRect(X(x - 11), Z(-807), 22 * MAP_SCALE, Z(807) - Z(-807)); g.fillRect(X(-607), Z(-11), X(707) - X(-607), 22 * MAP_SCALE);
-    g.fillStyle = '#9a9488'; g.fillRect(X(-30), Z(-30), 60 * MAP_SCALE, 60 * MAP_SCALE);
+    // landmarks on lots of several blocks: the streets in between are not there
+    for (const l of LOTS) { g.fillStyle = ['cityhall', 'reading', 'comcast'].includes(l.type) ? '#46474a' : '#344e38'; g.fillRect(X(l.ix0), Z(l.iz0), (l.ix1 - l.ix0) * MAP_SCALE, (l.iz1 - l.iz0) * MAP_SCALE); }
+    for (const b of colliders.all) if (b.kind === 'bldg' && LOTS.some((l) => b.x0 > l.ix0 && b.x1 < l.ix1 && b.z0 > l.iz0 && b.z1 < l.iz1)) { g.fillStyle = Math.abs(b.x0) < 100 && Math.abs(b.z0) < 100 ? '#9a9488' : '#5c626d'; g.fillRect(X(b.x0), Z(b.z0), (b.x1 - b.x0) * MAP_SCALE, (b.z1 - b.z0) * MAP_SCALE); }
     // labels
     g.fillStyle = 'rgba(243,240,233,.55)'; g.font = `600 ${Math.round(15 * MAP_SCALE * 2)}px "Saira Condensed", sans-serif`; g.textAlign = 'center';
     const lbl = [['CENTER CITY', 0, -230], ['OLD CITY', 610, -150], ['SOCIETY HILL', 450, 330], ['SOUTH PHILLY', 300, 690], ['FAIRMOUNT', -420, -700], ['NORTH PHILLY', 200, -620], ['RITTENHOUSE', -300, 330], ['UNIVERSITY CITY', -900, 300], ['NORTHERN LIBERTIES', 520, -620]];

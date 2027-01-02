@@ -21,7 +21,7 @@ const COURSES = {
   owl: { name: 'North Philly loop', laps: 3, start: [175, -800], pts: [[400, -800], [400, -600], [100, -600], [100, -800]], where: 'Cecil B Moore, 6th, Fairmount, 12th' },
   kelly: { name: 'River run', start: [-430, -400], pts: [[-385, -400], [KELLY, -400], [KELLY, 400], [400, 400], [400, 795]], end: 130, where: 'Callowhill, Kelly Drive, Pine, South 6th' },
   italian: { name: 'Market loop', laps: 2, start: [-180, 700], pts: [[300, 700], [300, 500], [-400, 500], [-400, 700]], where: 'Washington, 8th, South, 20th' },
-  crosstown: { name: 'River to river', start: [700, 570], pts: [[700, 615], [700, 300], [-500, 300], [-500, 100], [400, 100], [400, 500], [0, 500], [0, 795]], end: 130, where: 'Spruce, 22nd, Chestnut, 6th, South, Broad' },
+  crosstown: { name: 'River to river', start: [700, 570], pts: [[700, 615], [700, 400], [-500, 400], [-500, 100], [400, 100], [400, 500], [0, 500], [0, 795]], end: 130, where: 'Lombard, 22nd, Chestnut, 6th, South, Broad' },
   slips: { name: 'Pink slips', start: [700, 750], pts: [[700, 795], [700, -200], [400, -200], [400, 600], [0, 600], [0, 795]], end: 130, where: 'All of Columbus, then Race, 6th and Christian' },
 };
 // ---- where people meet. cars: where the curb runs, from the start line backwards

@@ -1,7 +1,7 @@
 // Builds the city: ground, roads, rivers, blocks of buildings, street furniture, glow lights.
 import * as THREE from 'three';
 import { leafSSS } from './shading.js';
-import { X_LINES, Z_LINES, SIDEWALK, roadHalf, allBlocks, SCHUYLKILL, DELAWARE, BRIDGES_Z, BOUNDS, WATER_Y, colliders, seededRng, POI, ATMS } from './map.js';
+import { X_LINES, Z_LINES, SIDEWALK, roadHalf, allBlocks, firstBlocks, wasType, LOTS, lotAt, SCHUYLKILL, DELAWARE, BRIDGES_Z, BOUNDS, WATER_Y, colliders, seededRng, POI, ATMS } from './map.js';
 import { dressWalls } from './shops.js';
 import { SOLIDS } from './solids.js';
 import { furnish } from './furniture.js';
@@ -40,6 +40,9 @@ function chunked(scene, mesh, cell = 320) {
 export function buildCity(scene, quality, progress = () => {}) {
   const city = { lamps: [], glow: [], updaters: [], trafficLights: [], parkedSpots: [], benches: [], crowdSpots: [], hoops: [], pretzels: [] };
   const blocks = allBlocks(), before = scene.children.length;
+  // blocks that changed shape are dealt twice: once as they were, which only uses up the random numbers, and at the end as they are
+  const laid = firstBlocks().concat(blocks.filter((b) => !lotAt(b.cx, b.cz) && wasType(b.cx, b.cz)).concat(blocks.filter((b) => lotAt(b.cx, b.cz))).map((b) => ({ ...b, own: true })));
+  const own = rng(1020); let ghost = false;
 
   // ---------- zone map (2 m per pixel) ----------
   const ZW = Math.ceil((BOUNDS.x1 - BOUNDS.x0) / 2), ZH = Math.ceil((BOUNDS.z1 - BOUNDS.z0) / 2);
@@ -58,42 +61,42 @@ export function buildCity(scene, quality, progress = () => {}) {
   zrect(BOUNDS.x0, 812, BOUNDS.x1, BOUNDS.z1, 0); zrect(BOUNDS.x0, BOUNDS.z0, BOUNDS.x1, -812, 0);
   // Kelly Drive (road along the Schuylkill) as plain asphalt
   zrect(-640, -800, -626, 800, 5);
-  // Parkway: diagonal boulevard City Hall -> Art Museum
+  // Parkway: diagonal boulevard LOVE Park -> Art Museum
   const pw = (k) => { const d = k / Math.SQRT2; return d; };
-  zpoly([[-40, -20], [-20, -40], [-505, -525], [-525, -505]], 1);           // lawns
-  zpoly([[-36, -28], [-28, -36], [-498, -506], [-506, -498]], 5);           // road (14 m)
-  zpoly([[-60, -32], [-32, -60], [-48, -76], [-76, -48]], 0);
+  zpoly([[-210, -190], [-190, -210], [-505, -525], [-525, -505]], 1);       // lawns
+  zpoly([[-204, -196], [-196, -204], [-498, -506], [-506, -498]], 5);       // road (14 m)
   zcircle(-300, -300, 64, 5); zcircle(-300, -300, 34, 1);                   // Logan Circle
-  // City Hall: Penn Square ring
-  zrect(-46, -46, 46, 46, 5); zrect(-31, -31, 31, 31, 7);
   zrect(-612, -698, -588, -502, 10); zrect(-612, -612, -502, -588, 10); // Art Museum hill replaces these streets
   zcircle(-512, -512, 30, 7);
   void pw;
 
   const facades = []; // {x,z,w,d,h,y,style,tint}
   const add = (x0, z0, x1, z1, h, style, tint = [1, 1, 1], y = 0, collide = true) => {
-    facades.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, w: x1 - x0, d: z1 - z0, h, y, style, tint });
+    const f = { x: (x0 + x1) / 2, z: (z0 + z1) / 2, w: x1 - x0, d: z1 - z0, h, y, style, tint }; facades.push(f); if (ghost) { f.ghost = true; return f; }
     if (collide) colliders.add({ x0, z0, x1, z1, h: h + y, kind: 'bldg' });
+    return f;
   };
+  add.was = (...a) => { const k = ghost; ghost = true; const f = add(...a); ghost = k; return f; };
   city.addFacade = add;
-  const props = new Builder();
+  const props = new Builder(), spare = new Builder();
 
   // tints
   const brickTints = [[1, 1, 1], [1.06, 0.95, 0.9], [0.9, 0.88, 0.86], [1.1, 1.02, 0.95], [0.95, 0.85, 0.8]];
   const paintTints = [[1, 1, 1], [1.15, 1.05, 0.9], [0.85, 0.95, 1.1], [1.1, 0.95, 0.95], [0.95, 1.08, 0.95]];
-  const T = (arr) => r.pick(arr);
+  const T = (arr, q = r) => q.pick(arr);
 
   // rows of narrow houses along each edge of a lot rect
-  function rowhouses(rc, { minW = 5, maxW = 6.5, depth = 13, h0 = 9, h1 = 12, styles = [FS.rowhouse], storefront = 0, sides = 'nsew' }) {
+  function rowhouses(rc, { minW = 5, maxW = 6.5, depth = 13, h0 = 9, h1 = 12, styles = [FS.rowhouse], storefront = 0, sides = 'nsew', r = seededRng }) {
     const out = [];
     const edge = (axis, fixed, a0, a1, dir) => {
       let a = a0;
       while (a < a1 - minW * 0.8) {
         const w = Math.min(r.range(minW, maxW), a1 - a); const h = r.range(h0, h1);
         const st = storefront && r() < storefront ? FS.painted : r.pick(styles);
-        const tint = st === FS.painted ? T(paintTints) : T(brickTints);
-        if (axis === 'x') add(a, dir > 0 ? fixed : fixed - depth, a + w, dir > 0 ? fixed + depth : fixed, h, st, tint);
-        else add(dir > 0 ? fixed : fixed - depth, a, dir > 0 ? fixed + depth : fixed, a + w, h, st, tint);
+        const tint = st === FS.painted ? T(paintTints, r) : T(brickTints, r); let f;
+        if (axis === 'x') f = add(a, dir > 0 ? fixed : fixed - depth, a + w, dir > 0 ? fixed + depth : fixed, h, st, tint);
+        else f = add(dir > 0 ? fixed : fixed - depth, a, dir > 0 ? fixed + depth : fixed, a + w, h, st, tint);
+        if (r !== seededRng) { f.seed = r() * 100; f.own = true; }
         out.push({ axis, a, w, h, fixed, dir });
         a += w;
       }
@@ -129,7 +132,7 @@ export function buildCity(scene, quality, progress = () => {}) {
         const s = (rc.x1 - rc.x0 - 2 * inset) * 0.28;
         const ch = r.range(12, 30), sh = r.range(20, 50);
         add(rc.x0 + inset + s, rc.z0 + inset + s, rc.x1 - inset - s, rc.z1 - inset - s, ch, st, [1, 1, 1], h, false);
-        if (r() < 0.6) props.add('metal', G.cone((rc.x1 - rc.x0 - 2 * inset - 2 * s) * 0.7, sh, 4), '#8fb0d0', { pos: [cx, h + ch + sh / 2, cz], rot: [0, Math.PI / 4, 0] });
+        if (r() < 0.6) (ghost ? spare : props).add('metal', G.cone((rc.x1 - rc.x0 - 2 * inset - 2 * s) * 0.7, sh, 4), '#8fb0d0', { pos: [cx, h + ch + sh / 2, cz], rot: [0, Math.PI / 4, 0] });
       }
     } else {
       const w = (rc.x1 - rc.x0) / 2;
@@ -138,9 +141,13 @@ export function buildCity(scene, quality, progress = () => {}) {
   }
 
   // ---------- blocks ----------
-  for (const b of blocks) {
-    const rc = b.rect, { cx, cz } = b;
+  for (const b of laid) {
+    const rc = b.rect, { cx, cz } = b; ghost = !!b.ghost; if (b.own) zrect(rc.x0, rc.z0, rc.x1, rc.z1, 0);
     switch (b.type) {
+      case 'lombard': rowhouses(rc, { styles: [FS.rowhouse, FS.rowhouse, FS.colonial], h0: 10.4, h1: 14, minW: 4.3, maxW: 5.6, depth: 11, r: own }); zrect(rc.x0 + 14, rc.z0 + 14, rc.x1 - 14, rc.z1 - 14, 1); break; // sizes as mapped in OpenStreetMap
+      case 'richies': { const q = { styles: [FS.rowhouse, FS.rowhouse, FS.painted], depth: 13, r: own }; rowhouses(rc, { ...q, sides: 'nse' }); rowhouses({ ...rc, z1: -747.3 }, { ...q, sides: 'w' }); zrect(rc.x0 + 17, rc.z0 + 14, rc.x1 - 14, rc.z1 - 14, 4); break; } // around Richie's Cafe (places.js)
+      case 'magicgardens': { const q = { styles: [FS.painted, FS.mosaic, FS.rowhouse], h0: 9, h1: 13, r: own }, out = rowhouses({ ...rc, x1: 164.6 }, { ...q, storefront: 0.8, sides: 'n' }).concat(rowhouses(rc, { ...q, sides: 'swe' })); (city.southSt ||= []).push(...out.filter((o) => o.axis === 'x').map((o) => ({ ...o, cx, cz }))); break; }
+      case 'northbroad': zrect(rc.x0, rc.z0, rc.x1, rc.z1, 1); break;
       case 'tower': towers(rc, cx, cz); break;
       case 'midrise': midrise(rc); break;
       case 'rowhouse': {
@@ -159,7 +166,7 @@ export function buildCity(scene, quality, progress = () => {}) {
         break;
       }
       case 'southst': {
-        const out = rowhouses(rc, { styles: [FS.painted, FS.mosaic, FS.painted, FS.rowhouse], h0: 9, h1: 14, minW: 6, maxW: 9, depth: 14, storefront: 0.8, sides: 'nsew' });
+        const out = rowhouses(rc, { styles: [FS.painted, FS.mosaic, FS.painted, FS.rowhouse], h0: 9, h1: 14, minW: 6, maxW: 9, depth: 14, storefront: 0.8, sides: 'nsew', r: b.own ? own : r }); if (b.ghost) break;
         city.southSt = city.southSt || []; city.southSt.push(...out.filter(o => (o.axis === 'x')).map(o => ({ ...o, cx, cz })));
         break;
       }
@@ -172,7 +179,7 @@ export function buildCity(scene, quality, progress = () => {}) {
         break;
       }
       case 'parkway': case 'park': case 'museumback': zrect(rc.x0 - 0, rc.z0, rc.x1, rc.z1, 1); break;
-      case 'rittenhouse': zrect(rc.x0, rc.z0, rc.x1, rc.z1, 1); zcircle(cx, cz, 17, 3); zpoly([[rc.x0, rc.z0 + 3], [rc.x0 + 3, rc.z0], [rc.x1, rc.z1 - 3], [rc.x1 - 3, rc.z1]], 3); zpoly([[rc.x1, rc.z0 + 3], [rc.x1 - 3, rc.z0], [rc.x0, rc.z1 - 3], [rc.x0 + 3, rc.z1]], 3); break;
+      case 'rittenhouse': break;
       case 'gas': {
         zrect(rc.x0, rc.z0, rc.x1, rc.z1, 5);
         add(rc.x0 + 4, rc.z0 + 4, rc.x0 + 26, rc.z0 + 18, 5, FS.painted, [1.2, 1.1, 1]);
@@ -194,6 +201,7 @@ export function buildCity(scene, quality, progress = () => {}) {
       default: break; // special landmark blocks are filled by buildLandmarks
     }
   }
+  ghost = false;
   progress(0.45, 'Laying brick in Society Hill…');
 
   // Backdrop: rowhouse fringe beyond the north/south boundary streets + west bank University City
@@ -206,8 +214,9 @@ export function buildCity(scene, quality, progress = () => {}) {
     const isBridge = (zz) => BRIDGES_Z.some(b => Math.abs(zz - b) < 20);
     for (let k = 0; k < 2; k++) {
       const z0 = z + 12 + k * 40, z1 = z0 + 32; if (isBridge(z0) || isBridge(z1)) continue;
+      ghost = z1 > -306 && z0 < -28; // 30th Street Station and Cira Centre stand here
       add(-985, z0, -930, z1, r.range(18, 70), r.pick([FS.glass, FS.stone, FS.deco, FS.rowhouse]));
-      add(-920, z0, -805, z1, r.range(10, 30), r.pick([FS.stone, FS.rowhouse, FS.warehouse]));
+      add(-920, z0, -805, z1, r.range(10, 30), r.pick([FS.stone, FS.rowhouse, FS.warehouse])); ghost = false;
     }
   }
   // invisible boundary walls
@@ -217,6 +226,8 @@ export function buildCity(scene, quality, progress = () => {}) {
 
   // ---------- landmarks ----------
   buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle, r });
+  for (const f of facades) f.seed ??= r() * 100; // the building's number: it picks the windows, doors and shops
+  const dealt = facades.splice(0); facades.push(...dealt.filter((f) => !f.ghost));
   progress(0.6, 'Polishing the LOVE sculpture…');
 
   // ---------- zone texture ----------
@@ -234,6 +245,9 @@ export function buildCity(scene, quality, progress = () => {}) {
       let best = v, bc = 0; for (const j of nb) { const c = ++cnt[src[j]]; if (c > bc) { bc = c; best = src[j]; } }
       for (const j of nb) cnt[src[j]] = 0;
       d[i * 4] = best;
+    }
+    for (const l of LOTS) for (let y = Math.ceil((l.iz0 - BOUNDS.z0) / 2); y < (l.iz1 - BOUNDS.z0) / 2; y++) for (let x = Math.ceil((l.ix0 - BOUNDS.x0) / 2); x < (l.ix1 - BOUNDS.x0) / 2; x++) { // streets that a lot closes (see groundMaterial)
+      const lx = Math.round((BOUNDS.x0 + x * 2 + 1) / 100) * 100, lz = Math.round((BOUNDS.z0 + y * 2 + 1) / 100) * 100; d[(y * ZW + x) * 4 + 1] = (lx > l.x0 && lx < l.x1 ? 1 : 0) + (lz > l.z0 && lz < l.z1 ? 2 : 0);
     }
     zg.putImageData(id, 0, 0);
   }
@@ -282,7 +296,7 @@ export function buildCity(scene, quality, progress = () => {}) {
     // box geometry spans y in [0,1]; but the facade shader expects position.y in [-0.5,0.5]: we pre-translate, so compensate via shader using (position.y+0.5) -> we offset below
     m4.makeScale(f.w, f.h, f.d).setPosition(f.x, f.y, f.z);
     inst.setMatrixAt(i, m4);
-    aStyle[i] = f.style; aTint.set(f.tint, i * 3); aSeed[i] = f.seed = r() * 100;
+    aStyle[i] = f.style; aTint.set(f.tint, i * 3); aSeed[i] = f.seed;
   });
   box.setAttribute('aStyle', new THREE.InstancedBufferAttribute(aStyle, 1));
   box.setAttribute('aTint', new THREE.InstancedBufferAttribute(aTint, 3));
@@ -297,23 +311,25 @@ export function buildCity(scene, quality, progress = () => {}) {
   city.dress = dressWalls(scene, facades, MAT, (x, z) => heightAt(x, z) < 0.2 && !colliders.query(x, z, 0.5).some((c) => c.kind === 'bldg' && x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1));
 
   // cornices on short buildings + rooftop clutter
-  const corn = new Builder();
-  for (const f of facades) {
+  const roofs = new Builder(), junk = new Builder();
+  for (const f of dealt) {
+    const corn = f.ghost ? junk : roofs;
     if (f.h < 16 && f.y === 0 && (f.style === FS.rowhouse || f.style === FS.painted || f.style === FS.colonial)) corn.box('vc', f.w + 0.5, 0.7, f.d + 0.5, f.style === FS.colonial ? '#efe6d2' : '#5b3a2a', f.x, f.h - 0.1, f.z);
+    else if (f.own) continue;
     else if (f.h > 18 && r() < 0.25 && f.y === 0) { corn.box('vc', 3, 2, 3, '#7f7a72', f.x + r.range(-f.w / 4, f.w / 4), f.h + 1, f.z + r.range(-f.d / 4, f.d / 4)); }
-    if (f.h > 14 && f.h < 40 && r() < 0.06) { // wooden water tower
+    if (!f.own && f.h > 14 && f.h < 40 && r() < 0.06) { // wooden water tower
       const x = f.x + r.range(-f.w / 4, f.w / 4), z = f.z + r.range(-f.d / 4, f.d / 4);
       corn.add('wood', G.cyl(2, 2, 3.5, 10), '#8a6244', { pos: [x, f.h + 4.6, z] }); corn.add('vc', G.cone(2.3, 1.6, 10), '#3a2a20', { pos: [x, f.h + 7.2, z] });
       for (const [dx, dz] of [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]]) corn.box('vc', 0.2, 3, 0.2, '#3a3a3a', x + dx, f.h + 1.5, z + dz);
     }
   }
-  scene.add(drawWithin(corn.build({ ...MAT, vc: MAT.grain }, { shadows: false }), 600));
+  scene.add(drawWithin(roofs.build({ ...MAT, vc: MAT.grain }, { shadows: false }), 600));
   progress(0.7, 'Planting trees on the Parkway…');
 
   // ---------- street furniture ----------
-  const lampPosts = [], treesAt = [], hydrants = [], tlights = [];
-  for (const b of blocks) {
-    const rc = b.rect, t = b.type;
+  const real = { lampPosts: [], treesAt: [], hydrants: [] }, { lampPosts, treesAt, hydrants } = real, tlights = [];
+  for (const b of laid) {
+    const rc = b.rect, t = b.type, r = b.own ? own : seededRng, { lampPosts, treesAt, hydrants } = b.ghost ? { lampPosts: [], treesAt: [], hydrants: [] } : real;
     const skipFurn = ['artmuseum', 'museumback'].includes(t);
     if (skipFurn) continue;
     // lamps & trees along north/south sidewalks
@@ -325,17 +341,19 @@ export function buildCity(scene, quality, progress = () => {}) {
       for (let a = s.a0 + 8; a < s.a1 - 4; a += 24) {
         const x = s.ax === 'x' ? a : s.x, z = s.ax === 'x' ? s.z : a;
         if (Math.abs(x) < 50 && Math.abs(z) < 50) continue;
-        lampPosts.push({ x, z });
-        if (['colonial', 'rittenhouse', 'tower', 'midrise', 'parkside', 'plaza', 'oldcity'].includes(t) && r() < 0.55) treesAt.push({ x: s.ax === 'x' ? a + 12 : x, z: s.ax === 'x' ? z : a + 12, s: r.range(0.8, 1.15) });
+        lampPosts.push(b.own ? { x, z, ry: s.ax === 'x' ? Math.PI / 2 : 0 } : { x, z });
+        if (['lombard', 'colonial', 'rittenhouse', 'tower', 'midrise', 'parkside', 'plaza', 'oldcity'].includes(t) && r() < 0.55) treesAt.push({ x: s.ax === 'x' ? a + 12 : x, z: s.ax === 'x' ? z : a + 12, s: r.range(0.8, 1.15) });
         if (r() < 0.08) hydrants.push({ x: s.ax === 'x' ? a + 6 : x, z: s.ax === 'x' ? z : a + 6 });
       }
     }
     if (t === 'rowhouse' && r() < 0.5) for (let i = 0; i < 4; i++) treesAt.push({ x: r.range(rc.x0 + 18, rc.x1 - 18), z: r.range(rc.z0 + 18, rc.z1 - 18), s: r.range(0.9, 1.3) });
     if (t === 'parkway' || t === 'park' || t === 'parkside') for (let i = 0; i < 18; i++) { const x = r.range(rc.x0, rc.x1), z = r.range(rc.z0, rc.z1); if (Math.abs(x - z) > 26 || t !== 'parkway') treesAt.push({ x, z, s: r.range(1, 1.5) }); }
+    if (t === 'rittenhouse' && b.own) { for (let i = 0; i < 84; i++) { const x = r.range(rc.x0 + 3, rc.x1 - 3), z = r.range(rc.z0 + 3, rc.z1 - 3), u = x - b.cx, v = z - b.cz, d = Math.hypot(u, v); if (d > 28 && Math.abs(d - 59.5) > 4 && Math.abs(Math.abs(u) - Math.abs(v)) > 6) treesAt.push({ x, z, s: r.range(1.1, 1.6) }); } continue; }
     if (t === 'rittenhouse') for (let i = 0; i < 26; i++) { const x = r.range(rc.x0 + 3, rc.x1 - 3), z = r.range(rc.z0 + 3, rc.z1 - 3); if (Math.hypot(x - b.cx, z - b.cz) > 18) treesAt.push({ x, z, s: r.range(1.1, 1.6) }); }
   }
+  treesAt.push(...(city.treeSpots || []));
   // Parkway: flags & trees along the diagonal
-  for (let k = 60; k < 500; k += 18) for (const s of [-1, 1]) { const x = -k + s * 11 / Math.SQRT2 * 1.0, z = -k - s * 11 / Math.SQRT2; treesAt.push({ x: x - s * 3, z: z + s * 3, s: 1.2 }); }
+  for (let k = 204; k < 500; k += 18) for (const s of [-1, 1]) { const x = -k + s * 11 / Math.SQRT2 * 1.0, z = -k - s * 11 / Math.SQRT2; treesAt.push({ x: x - s * 3, z: z + s * 3, s: 1.2 }); }
   // Kelly Drive trees
   for (let z = -780; z < 780; z += 22) if (!BRIDGES_Z.some(b => Math.abs(z - b) < 20)) { treesAt.push({ x: -655 + r.range(-8, 8), z, s: r.range(1.1, 1.5) }); lampPosts.push({ x: -644, z: z + 11 }); }
   for (let z = -780; z < 780; z += 30) { lampPosts.push({ x: 716, z }); if (r() < 0.5) treesAt.push({ x: 740, z: z + 15, s: 1.1 }); }
@@ -390,7 +408,7 @@ export function buildCity(scene, quality, progress = () => {}) {
 
   // Traffic lights at intersections (pole on each corner + 3-lamp head), state colors via instanceColor
   for (const x of X_LINES) for (const z of Z_LINES) {
-    if ((x === 0 && z === 0) || x === 700 || x === -600 || Math.abs(z) === 800) continue;
+    if (lotAt(x, z) || x === 700 || x === -600 || Math.abs(z) === 800) continue;
     const hx = roadHalf('x', x) + 1.2, hz = roadHalf('z', z) + 1.2;
     // NE corner faces southbound/northbound traffic, etc.: two poles per intersection
     tlights.push({ x: x + hx, z: z + hz, axis: 'x', ix: x, iz: z }); // serves northbound (on N–S street)
@@ -398,10 +416,12 @@ export function buildCity(scene, quality, progress = () => {}) {
     tlights.push({ x: x - hx, z: z + hz, axis: 'z', ix: x, iz: z });
     tlights.push({ x: x + hx, z: z - hz, axis: 'x', ix: x, iz: z });
   }
-  furnish(scene, city, { blocks, lampPosts, hydrants, tlights, MAT, clear: (x, z) => curbDepth(x, z) === 0 && heightAt(x, z) < 0.05 });
+  furnish(scene, city, { blocks: laid, lampPosts, hydrants, tlights, MAT, clear: (x, z) => curbDepth(x, z) === 0 && heightAt(x, z) < 0.05 && !(city.keepClear || []).some((q) => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) });
   city.tl = { list: tlights };
 
-  for (const [x0, x1, z0, z1, h] of SOLIDS) colliders.add({ x0, x1, z0, z1, h, kind: 'prop', ...(x0 < -787 && x1 > -690 ? { y0: -0.5 } : {}) }); // bridge parapets: boats pass below
+  // solids.js still lists the first versions of Seger Park and of the landmarks in places.js, which make their own colliders: those are skipped
+  const gone = [[111, 191, 411, 479], [-100, 100, -100, 100], [400, 500, 100, 200], [200, 300, -800, -700], [-1010, -790, -60, -16], [-610, -540, -600, -530]];
+  for (const [x0, x1, z0, z1, h] of SOLIDS) if (!gone.some(([a, b, c, d]) => x0 > a && x1 < b && z0 > c && z1 < d)) colliders.add({ x0, x1, z0, z1, h, kind: 'prop', ...(x0 < -787 && x1 > -690 ? { y0: -0.5 } : {}) }); // bridge parapets: boats pass below
   // ATMs
   const atm = new Builder();
   for (const a of ATMS) { atm.box('vc', 0.9, 1.7, 0.6, '#2a5aa8', a.x, 0.85, a.z); atm.box('emissive', 0.6, 0.4, 0.05, '#7fd0ff', a.x, 1.35, a.z - 0.31); atm.box('emissive', 0.6, 0.4, 0.05, '#7fd0ff', a.x, 1.35, a.z + 0.31); colliders.add({ x0: a.x - 0.45, x1: a.x + 0.45, z0: a.z - 0.3, z1: a.z + 0.3, h: 2, kind: 'atm' }); }

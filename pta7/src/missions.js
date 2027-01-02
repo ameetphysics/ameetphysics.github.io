@@ -18,7 +18,7 @@ const MISSIONS = [
       c.obj('Get in Pops\' <b>delivery car</b>.'); c.mark(car.x, car.z);
       yield c.until(() => c.g.player.vehicle === car);
       c.timer(270, 'The steaks went cold.'); c.failIf(() => car.dead, 'You wrecked the delivery car.');
-      const stops = [{ x: 150, z: 436, who: 'the hoopers at <b>Seger Park</b>', line: ['Hooper', 'Finally! We been ballin\' on empty stomachs.'] }, { x: 150, z: -703, who: "a student at <b>Richie's Cafe</b> by Temple", line: ['Student', 'Midterms tomorrow. This steak is my whole study plan.'] }, { x: -43, z: -24, who: 'a couple at <b>LOVE Park</b>', line: ['Tourist', 'Our first real Philly cheesesteak! Take our picture?'] }];
+      const stops = [{ x: 226, z: 408, who: 'the hoopers at <b>Seger Park</b>', line: ['Hooper', 'Finally! We been ballin\' on empty stomachs.'] }, { x: 403, z: -745, who: "a student at <b>Richie's Cafe</b> by Temple", line: ['Student', 'Midterms tomorrow. This steak is my whole study plan.'] }, { x: -150, z: -104, who: 'a couple at <b>LOVE Park</b>', line: ['Tourist', 'Our first real Philly cheesesteak! Take our picture?'] }];
       let tips = 0;
       for (const [i, s] of stops.entries()) {
         c.obj(`Deliver order ${i + 1}/3 to ${s.who}.`); c.mark(s.x, s.z);
@@ -185,7 +185,7 @@ const MISSIONS = [
 const ACTIVITIES = [
   { id: 'steps', title: 'Run the Steps', letter: 'R', x: POI.steps.x + 3, z: POI.steps.z + 3 },
   { id: 'race', title: 'Kelly Drive Sprint', letter: 'T', x: -633, z: 330 },
-  { id: 'hoops', title: 'Seger Park Hoops', letter: 'B', x: 158, z: 450 },
+  { id: 'hoops', title: 'Seger Park Hoops', letter: 'B', x: 222, z: 439 },
 ];
 
 export class Missions {
@@ -291,7 +291,7 @@ export function makeFood(kind) {
 export class Interactions {
   constructor(game) { this.g = game; this.act = null; this.dialogPed = null; this.collectibles(); }
   collectibles() {
-    const g = this.g; const spots = [[-36, -48], [452, 150], [-520, -540], [150, 470], [326, 730], [-660, -700], [745, 0], [250, -735], [-250, 250], [600, -200], [-890, -10], [80, 790]];
+    const g = this.g; const spots = [[-136, -148], [452, 150], [-520, -540], [150, 470], [326, 730], [-660, -700], [745, 0], [234, -698], [-300, 284], [600, -200], [-890, -10], [80, 790]];
     const geo = new THREE.TorusGeometry(0.4, 0.14, 8, 18); const mat = new THREE.MeshStandardMaterial({ color: 0xd9a63a, emissive: 0x7a4a10, emissiveIntensity: 0.6, metalness: 0.6, roughness: 0.3 });
     this.pretzels = spots.map(([x, z], i) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, 1.1, z); g.scene.add(m); return { x, z, m, i, got: g.state.pretzels.includes(i) }; });
     for (const p of this.pretzels) p.m.visible = !p.got;
@@ -329,7 +329,7 @@ export class Interactions {
     const opts = [];
     for (const a of ATMS) if (near(pos, a.x, a.z, 2.2)) opts.push(['Deposit cash at ATM', () => { if (s.cash <= 0) return g.toast('No cash on you.'); P.act('give', 0.8); s.bank += s.cash; g.toast(`Deposited <b>${fmtMoney(s.cash)}</b>.`); s.cash = 0; g.audio.cash(); }]);
     if (near(pos, 326, 714, 6) || near(pos, 388, 714, 6)) opts.push(['Buy a cheesesteak wit\' wiz ($12)', () => { if (s.cash < 12) return g.toast('Not enough cash.'); s.cash -= 12; P.health = 100; s.ate++; P.act('eat', 4.4, { prop: makeFood('steak') }); g.hud.subtitle('<b>Cook:</b> One wit\' wiz! Next!', 2); g.feed('@' + P.lead.name.toLowerCase() + '_215', 'Wit\' wiz. Every time.'); }]);
-    for (const c of [[-26, -58], [440, 105], [-200, -222], [30, 40], [-492, -515], [716, -10]]) if (near(pos, c[0], c[1], 3)) opts.push(['Buy a soft pretzel ($3)', () => { if (s.cash < 3) return g.toast('Not enough cash.'); s.cash -= 3; P.health = Math.min(100, P.health + 25); P.act('eat', 3.3, { prop: makeFood('pretzel') }); g.hud.subtitle('<b>Vendor:</b> Mustard\'s on the side, hon.', 2); }]);
+    for (const c of [[-126, -158], [440, 105], [-200, -222], [53, 81], [-492, -515], [716, -10]]) if (near(pos, c[0], c[1], 3)) opts.push(['Buy a soft pretzel ($3)', () => { if (s.cash < 3) return g.toast('Not enough cash.'); s.cash -= 3; P.health = Math.min(100, P.health + 25); P.act('eat', 3.3, { prop: makeFood('pretzel') }); g.hud.subtitle('<b>Vendor:</b> Mustard\'s on the side, hon.', 2); }]);
     if (near(pos, ACTIVITIES[0].x, ACTIVITIES[0].z, 3.5)) opts.push(['Run the Art Museum steps (timed)', () => this.startSteps()]);
     for (const h of g.city.hoops) if (near(pos, h.shootFrom.x, h.shootFrom.z, 2.5)) opts.push(['Shoot hoops (10 shots)', () => this.startHoops(h)]);
     opts.push(...extra); if (opts.length) return this.offer(opts);
@@ -446,7 +446,7 @@ export class Interactions {
         if (d > 0.35 && a.w < 7) { f.move(dt, tx - f.pos.x, tz - f.pos.z, 1.9); f.scriptAnim = 'walk'; f.scriptSpeed = 1.9; }
         else {
           f.char.root.visible = false; f.inVehicle = v; a.stage = 'drive'; g.audio.board(0.6, v.x, v.z);
-          const dests = [[POI.cityHall.x + 40, 40, 'City Hall'], [-512, -505, 'the Art Museum'], [450, 110, 'Independence Hall'], [300, 508, 'South Street'], [150, -45, 'Reading Terminal'], [-890, 9, '30th Street Station'], [326, 706, "Pops' Steaks"], [716, -50, "Penn's Landing"]];
+          const dests = [[0, 96, 'City Hall'], [-512, -505, 'the Art Museum'], [450, 110, 'Independence Hall'], [300, 508, 'South Street'], [150, -45, 'Reading Terminal'], [-890, 9, '30th Street Station'], [326, 706, "Pops' Steaks"], [716, -50, "Penn's Landing"]];
           const d = R.pick(dests.filter(q => hyp(q[0] - v.x, q[1] - v.z) > 300)); a.dest = { x: d[0], z: d[1] }; a.t = 0; a.dist = hyp(d[0] - v.x, d[1] - v.z);
           g.hud.subtitle(`<b>Fare:</b> ${d[2]}, please. And step on it, I'm late!`, 3); g.missions.marker = a.dest; g.gps.set(a.dest); g.hud.objective(`Drive to <b>${d[2]}</b>.`);
         }

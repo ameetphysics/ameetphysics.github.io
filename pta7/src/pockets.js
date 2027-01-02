@@ -18,7 +18,7 @@ const ITEMS = {
   vest: { n: 'Body armor', p: 400, max: 2, use: 'vest', note: 'Full armor' },
 };
 const TIME = { eat: 3.6, snack: 3.1, drink: 2.8, patch: 3, vest: 2.6 }, WORKS = { eat: 0.36, snack: 0.38, drink: 0.4, patch: 0.7, vest: 0.62 }, BITES = { eat: [0.3, 0.54, 0.78], snack: [0.32, 0.56, 0.78], drink: [], patch: [], vest: [] };
-const CARTS = [[-26, -58], [440, 105], [-200, -222], [30, 40], [-492, -515], [716, -10]], WINDOWS = [[326, 714], [388, 714]]; // the same carts and takeout windows as in missions.js
+const CARTS = [[-126, -158], [440, 105], [-200, -222], [53, 81], [-492, -515], [716, -10]], WINDOWS = [[326, 714], [388, 714]]; // the same carts and takeout windows as in missions.js
 const SOLD = { cart: ['pretzel', 'ice', 'soda'], window: ['steak', 'soda'], diner: ['steak', 'pretzel', 'ice', 'soda'], store: ['cake', 'pretzel', 'soda', 'kit'], guns: ['vest'] };
 const PLACE = { cart: 'Cart, to go', window: 'Pops\' Steaks, to go', diner: 'To go', store: 'To go', guns: 'Spare vests' };
 

@@ -10,13 +10,13 @@ const near = (a, b, r) => hyp(a.x - b.x, a.z - b.z) < r, noop = () => {}, cap = 
 
 // ---------------- places ----------------
 const PLACES = [
-  ['LOVE Park', -66, -36], ['Reading Terminal', 138, -13.6], ['the Friendship Gate in Chinatown', 190.5, -190.5], ['Rittenhouse Square', -250, 238], ['Logan Circle', -290.5, -309.5], ['the Art Museum steps', -512, -505],
-  ['the Temple Bell Tower', 250, -727], ["Richie's Cafe", 160, -709.6], ['Independence Hall', 438, 134], ['Independence Mall', 450, 34], ["Penn's Landing", 716, -50], ['the Magic Gardens', 350, 509.6], ['Seger Park', 128, 410], ["Pops' Steaks", 334, 712], ['the Italian Market', 309.5, 640],
+  ['LOVE Park', -166, -136], ['Reading Terminal', 138, -13.6], ['the Friendship Gate in Chinatown', 190.5, -190.5], ['Rittenhouse Square', -300, 290], ['Logan Circle', -290.5, -309.5], ['the Art Museum steps', -512, -505],
+  ['the Temple Bell Tower', 226, -684], ["Richie's Cafe", 408, -745], ['Independence Hall', 438, 134], ['Independence Mall', 450, 34], ["Penn's Landing", 716, -50], ['the Magic Gardens', 175, 509.6], ['Seger Park', 128, 410], ["Pops' Steaks", 334, 712], ['the Italian Market', 309.5, 640],
 ].map(([n, x, z]) => ({ n, x, z }));
 // what to photograph, how high to look, and a good place to stand
 const LANDMARKS = [
-  { n: 'City Hall', x: 0, y: 50, z: 0, from: { n: 'South Broad', x: 13.5, z: 150 } }, { n: 'the LOVE sculpture', x: -36, y: 5, z: -36, from: { n: 'LOVE Park', x: -26, z: -26 } }, { n: 'Independence Hall', x: 450, y: 14, z: 160, from: { n: 'the plaza out front', x: 452, z: 116 } },
-  { n: 'the Art Museum', x: -560, y: 14, z: -575, from: { n: 'the foot of the steps', x: -508, z: -508 } }, { n: 'the Temple Bell Tower', x: 250, y: 22, z: -750, from: { n: 'Cecil B Moore', x: 250, z: -709.6 } }, { n: 'the Magic Gardens', x: 350, y: 4, z: 540, from: { n: 'South Street', x: 350, z: 490.4 } },
+  { n: 'City Hall', x: 0, y: 70, z: 0, from: { n: 'South Broad', x: 13.5, z: 150 } }, { n: 'the LOVE sculpture', x: -136, y: 5, z: -136, from: { n: 'LOVE Park', x: -126, z: -126 } }, { n: 'Independence Hall', x: 450, y: 14, z: 160, from: { n: 'the plaza out front', x: 452, z: 116 } },
+  { n: 'the Art Museum', x: -560, y: 14, z: -575, from: { n: 'the foot of the steps', x: -508, z: -508 } }, { n: 'the Temple Bell Tower', x: 226, y: 16, z: -690, from: { n: 'the lawn next to it', x: 262, z: -690 } }, { n: 'the Magic Gardens', x: 175, y: 4, z: 520, from: { n: 'South Street', x: 175, z: 490.4 } },
 ];
 const short = (s) => s.replace(/ (St|Ave|Blvd)$/, ''), edge = (axis, v) => roadHalf(axis, v) + 2.5; // the middle of the sidewalk
 // is there a wall between two points? (looks every metre)

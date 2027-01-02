@@ -15,7 +15,7 @@ export function furnish(scene, city, { blocks, lampPosts, hydrants, tlights, MAT
 
   const tall = (k) => { const geo = LO[k](); return [{ to: 32, shadow: true }, { to: 120, geo, shadow: true }, { to: 420, geo }]; };
   // lamps: iron post and a glowing globe, arms along the curb
-  for (const p of lampPosts) p.ry = Math.abs(((p.x % 100) + 150) % 100 - 50) > Math.abs(((p.z % 100) + 150) % 100 - 50) ? Math.PI / 2 : 0;
+  for (const p of lampPosts) p.ry ??= Math.abs(((p.x % 100) + 150) % 100 - 50) > Math.abs(((p.z % 100) + 150) % 100 - 50) ? Math.PI / 2 : 0;
   const lp = lay(GEO.lamp(), metal, lampPosts, { bands: tall('lamp') }), lg = lay(GEO.globe(), MAT.lamp, lampPosts, { y: 5.3, mark: 'globe', bands: [{ to: 32 }, { to: 420, geo: LO.globe() }] });
   lampPosts.forEach((p, i) => { const L = { x: p.x, y: 5.3, z: p.z }; city.lamps.push(L); P.add('lamp', p.x, p.z, p.ry, [lp[i], lg[i]], { lamp: L }); });
 
@@ -36,7 +36,7 @@ export function furnish(scene, city, { blocks, lampPosts, hydrants, tlights, MAT
     if (['artmuseum', 'museumback', 'parkway', 'cityhall'].includes(b.type) || b.cx < -600 || b.cx > 700) continue; const rc = b.rect, o = SIDEWALK - 0.95, busy = BUSY.has(b.type), park = ['park', 'parkside', 'rittenhouse', 'plaza'].includes(b.type);
     // out: unit vector from the wall to the street; ry turns the front of the object to the sidewalk
     for (const s of [{ ax: 'x', at: rc.z0 - o, a0: rc.x0, a1: rc.x1, back: 0 }, { ax: 'x', at: rc.z1 + o, a0: rc.x0, a1: rc.x1, back: Math.PI }, { ax: 'z', at: rc.x0 - o, a0: rc.z0, a1: rc.z1, back: Math.PI / 2 }, { ax: 'z', at: rc.x1 + o, a0: rc.z0, a1: rc.z1, back: -Math.PI / 2 }]) {
-      const go = (k, a, e) => put(k, s.ax === 'x' ? a : s.at, s.ax === 'x' ? s.at : a, s.back, e);
+      const go = (k, a, e) => b.ghost || put(k, s.ax === 'x' ? a : s.at, s.ax === 'x' ? s.at : a, s.back, e);
       if (r() < 0.85) go('bin', s.a0 + 2.5 + r()); if (r() < 0.4) go('bin', s.a1 - 2.5 - r());
       if (r() < 0.28) go('mail', s.a0 + 5.2); if (busy && r() < 0.5) { const n = 2 + Math.floor(r() * 3), a = s.a1 - 7; for (let i = 0; i < n; i++) go('news', a + i * 0.95 - 1.5, { tint: r.pick(['#b3272b', '#1f4f9e', '#d8a11c', '#2b6b44', '#e6e4dd', '#c85a1e']) }); }
       let bus = false; if (r() < 0.16) { const a = s.a0 + 20; bus = go('shelter', a); }

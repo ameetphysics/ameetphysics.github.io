@@ -12,10 +12,10 @@ import { drawWithin } from './still.js';
 import { R, clamp, angDiff, hyp } from './util.js';
 
 const LINES = [
-  { name: 'Broad Street Line', c: '#e06a1b', axis: 'x', ways: ['Northbound', 'Southbound'], stops: [['Cecil B Moore', -800, 'Broad & Cecil B Moore'], ['Girard', -700, 'Broad & Girard'], ['Spring Garden', -500, 'Broad & Spring Garden'], ['City Hall', 0, 'Broad & Market'], ['Walnut-Locust', 200, 'Broad & Walnut'], ['Lombard-South', 500, 'Broad & South'], ['Ellsworth-Federal', 700, 'Broad & Washington'], ['Passyunk', 800, 'Broad & Passyunk']] },
-  { name: 'Market-Frankford Line', c: '#1a6fb8', axis: 'z', ways: ['Westbound', 'Eastbound'], stops: [['30th St', -890, '30th St Station'], ['15th St', -100, '15th & Market'], ['11th St', 150, '11th & Market'], ['8th St', 300, '8th & Market'], ['5th St', 450, 'Independence Hall'], ['2nd St', 600, '2nd & Market']] },
+  { name: 'Broad Street Line', k: 'B', c: '#e06a1b', axis: 'x', ways: ['Northbound', 'Southbound'], stops: [['Cecil B. Moore', -800, 'Broad & Cecil B Moore'], ['Girard', -700, 'Broad & Girard'], ['Fairmount', -600, 'Broad & Fairmount'], ['Spring Garden', -500, 'Broad & Spring Garden'], ['Race-Vine', -300, 'Broad & Vine'], ['City Hall', 0, 'City Hall, south side', [12, 82, 1, 0]], ['Walnut-Locust', 200, 'Broad & Walnut', 'se'], ['Lombard-South', 500, 'Broad & South'], ['Ellsworth-Federal', 700, 'Broad & Washington'], ['Tasker-Morris', 800, 'South Broad']] },
+  { name: 'Market-Frankford Line', k: 'L', c: '#1a6fb8', axis: 'z', ways: ['Westbound', 'Eastbound'], stops: [['30th St', -890, '30th St Station'], ['15th St', -100, 'Dilworth Park', [-82, 12, 0, 1]], ['13th St', 100, 'City Hall, east side', [82, -14, 0, -1]], ['11th St', 100, '11th & Market'], ['8th St', 300, '8th & Market'], ['5th St', 450, 'Independence Hall'], ['2nd St', 600, '2nd & Market']] },
 ];
-const XFER = [[0, 3], [1, 1]]; // City Hall and 15th St are one station with a passage between them
+const XFER = [[0, 5], [1, 1]]; // City Hall and 15th St are one station with a passage between them
 const FARE = 2.5;
 
 // the underground in metres from the middle of the platform. The platform is at height 0.
@@ -41,7 +41,7 @@ function mats() {
   if (M) return M; const std = (o) => new THREE.MeshStandardMaterial(o), dots = canvas(64, 64), g = dots.getContext('2d'); g.fillStyle = '#d3a21f'; g.fillRect(0, 0, 64, 64); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = '#a97e12'; g.beginPath(); g.arc(9 + i * 16, 9 + j * 16, 5, 0, 7); g.fill(); g.fillStyle = '#e9bc3e'; g.beginPath(); g.arc(8 + i * 16, 8 + j * 16, 4, 0, 7); g.fill(); }
   const tiles = tileTex([224, 222, 212], '#8f8b80', 8, 0.07, true), glaze = std({ map: tiles, emissiveMap: tiles, emissive: '#fff6e8', emissiveIntensity: 0.1, roughness: 0.32, vertexColors: true }); // a little of its own light stands in for the long rows of tubes
   const lit = (c, k) => { const t = tex(c); return std({ map: t, emissiveMap: t, emissive: '#ffffff', emissiveIntensity: k, roughness: 0.6 }); };
-  M = { st: canvas(1024, 1024), car: canvas(1024, 256), head: canvas(1024, 1024) };
+  M = { st: canvas(1024, 1024), car: canvas(1024, 256), head: canvas(1024, 1280) };
   return Object.assign(M, {
     vc: std({ vertexColors: true, roughness: 0.75 }), ceil: std({ vertexColors: true, roughness: 0.95, emissive: '#5c5850', emissiveIntensity: 0.22 }), steel: std({ vertexColors: true, roughness: 0.38, metalness: 0.35 }), glow: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
     tile: glaze, floor: std({ map: tileTex([128, 122, 114], '#5d5952', 4, 0.14), roughness: 0.55, vertexColors: true }), tact: std({ map: tex(dots, true), roughness: 0.7, vertexColors: true }),
@@ -54,7 +54,7 @@ function face([x, y, w, h], W, HH, cw, ch) { const g = new THREE.PlaneGeometry(W
 function tiled(W, HH, s) { const g = new THREE.PlaneGeometry(W, HH), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * W / s, u.getY(i) * HH / s); return g; }
 const font = (g, px, w = 600) => { g.font = `${w} ${px}px "Saira Condensed", sans-serif`; };
 function fit(g, s, px, x, y, max, w = 600) { font(g, px, w); const m = g.measureText(s).width; if (m > max) font(g, px * max / m, w); g.fillText(s, x, y); }
-const badge = (g, x, y, r, L) => { g.fillStyle = L.c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; font(g, r * 1.45, 700); g.fillText(L.name[0], x, y + r * 0.08); };
+const badge = (g, x, y, r, L) => { g.fillStyle = L.c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; font(g, r * 1.45, 700); g.fillText(L.k, x, y + r * 0.08); };
 
 // ---------- the stair, seen from the street: worked out per pixel, so the pavement needs no hole cut in it ----------
 const pitMat = () => (pitMat.m ||= new THREE.ShaderMaterial({
@@ -77,7 +77,7 @@ const pitMat = () => (pitMat.m ||= new THREE.ShaderMaterial({
 export class Trains {
   constructor(G) {
     this.g = G; this.on = false; this.line = 0; this.at = 0; this.stops = []; this.lanes = []; this.tr = []; this.folk = []; this.todo = []; this.seat = null; this.ride = null; this.walkT = null;
-    LINES.forEach((L, l) => L.stops.forEach(([name, v, corner], i) => { const e = this.site(L, v); if (e) this.stops.push({ ...e, l, i, name, corner }); else console.warn('no room for a subway stair at', name); }));
+    LINES.forEach((L, l) => L.stops.forEach(([name, v, corner, at], i) => { const e = this.site(L, v, at); if (e) this.stops.push({ ...e, l, i, name, corner }); else console.warn('no room for a subway stair at', name); }));
     this.entrances(); G.events.on('lifeEnd', () => { this.stand(); this.walkT = null; if (G.player.control === this) G.player.control = null; });
   }
   get st() { return (this.g.state.trains ??= { rides: 0, fares: 0, jumped: 0 }); }
@@ -85,25 +85,26 @@ export class Trains {
 
   // ---------- on the street ----------
   // a free stretch of sidewalk by the curb: 4.6 m for the stair and a clear step in front of it
-  site(L, v) {
+  site(L, v, at) {
+    if (Array.isArray(at)) { const [cx, cz, dx, dz] = at; return { cx, cz, dx, dz, x: cx - dx * 3, z: cz - dz * 3, nx: -dx, nz: -dz }; } // the ones around City Hall come up in its square
     const G = this.g, x = L.axis === 'x', far = (cx, cz) => !G.city.crowdSpots.some((s) => hyp(s.x - cx, s.z - cz) < (s.n < 4 ? 3.5 : 2.5)) && !G.missions.list.some((m) => hyp(m.x - cx, m.z - cz) < 6) && !G.interact.pretzels.some((p) => hyp(p.x - cx, p.z - cz) < 4);
     const clear = (a, o, l, w) => { const cx = x ? o : a, cz = x ? a : o, hx = x ? w : l, hz = x ? l : w; for (const p of [-1, 1]) for (const q of [-1, 1]) if (Math.abs(heightAt(cx + p * hx, cz + q * hz)) > 0.01) return false; return !colliders.query(cx, cz, 6).some((b) => b.x1 > cx - hx && b.x0 < cx + hx && b.z1 > cz - hz && b.z0 < cz + hz); };
     for (let d = v === 0 ? 34 : v % 100 ? 6 : 10; d < 49; d += 0.5) for (const s of [1, -1]) for (const w of [1, -1]) {
-      const a = v + s * d, o = w * (roadHalf(L.axis, 0) + 1.04); if (Math.abs(a) > (x ? 797 : 960) || !clear(a, o, 2.35, 0.95)) continue;
+      if (at === 'se' && (s < 0 || w < 0)) continue; const a = v + s * d, o = w * (roadHalf(L.axis, 0) + 1.04); if (Math.abs(a) > (x ? 797 : 960) || !clear(a, o, 2.35, 0.95)) continue;
       for (const f of [-s, s]) if (clear(a - f * 3.3, o, 1, 0.7)) { const cx = x ? o : a, cz = x ? a : o; if (!far(cx, cz)) continue; const dx = x ? 0 : f, dz = x ? f : 0; return { cx, cz, dx, dz, x: cx - dx * 3, z: cz - dz * 3, nx: -dx, nz: -dz }; } // the steps go down toward (dx, dz); you stand at (x, z)
     }
     return null;
   }
   entrances() {
-    const G = this.g, M = mats(), g = M.head.getContext('2d'); g.fillStyle = '#14171b'; g.fillRect(0, 0, 1024, 1024); g.textBaseline = 'middle';
+    const G = this.g, M = mats(), g = M.head.getContext('2d'); g.fillStyle = '#14171b'; g.fillRect(0, 0, 1024, 1280); g.textBaseline = 'middle';
     this.stops.forEach((s, n) => {
-      const L = LINES[s.l], X = (n % 2) * 512, Y = (n >> 1) * 128; g.fillStyle = L.c; g.fillRect(X, Y, 512, 128); g.fillStyle = '#fff'; g.beginPath(); g.arc(X + 58, Y + 64, 40, 0, 7); g.fill(); g.fillStyle = L.c; g.textAlign = 'center'; font(g, 62, 700); g.fillText(L.name[0], X + 58, Y + 69); g.fillStyle = '#fff'; g.textAlign = 'left'; fit(g, s.name, 66, X + 114, Y + 50, 384, 700); fit(g, L.name, 32, X + 115, Y + 101, 384, 500);
+      const L = LINES[s.l], X = (n % 2) * 512, Y = (n >> 1) * 128; g.fillStyle = L.c; g.fillRect(X, Y, 512, 128); g.fillStyle = '#fff'; g.beginPath(); g.arc(X + 58, Y + 64, 40, 0, 7); g.fill(); g.fillStyle = L.c; g.textAlign = 'center'; font(g, 62, 700); g.fillText(L.k, X + 58, Y + 69); g.fillStyle = '#fff'; g.textAlign = 'left'; fit(g, s.name, 66, X + 114, Y + 50, 384, 700); fit(g, L.name, 32, X + 115, Y + 101, 384, 500);
       const ry = Math.atan2(-s.dz, s.dx), m0 = new THREE.Matrix4().compose(new THREE.Vector3(s.cx - s.dx * 2.2, 0, s.cz - s.dz * 2.2), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(1, 1, 1)), B = new Builder(), at = new THREE.Matrix4(), e = new THREE.Euler(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
       const put = (k, geo, c, u, y, v, r = 0) => B.add(k, geo, c, { matrix: at.compose(new THREE.Vector3(u, y, v), q.setFromEuler(e.set(0, r, 0)), one).premultiply(m0) }), box = (k, w, h, d, c, u, y, v) => put(k, Geo.box(w, h, d), c, u, y + h / 2, v), iron = '#2b2f33';
       for (const v of [-1, 1]) { box('vc', 4.5, 0.2, 0.14, '#8f8a80', 2.25, 0, v * 0.83); box('steel', 4.4, 0.05, 0.07, iron, 2.25, 1.02, v * 0.83); box('steel', 4.4, 0.03, 0.04, iron, 2.25, 0.28, v * 0.83); for (let u = 0.24; u < 4.4; u += 0.135) box('steel', 0.02, 0.76, 0.02, iron, u, 0.28, v * 0.83); for (const u of [0.06, 4.44]) box('steel', 0.1, 2.62, 0.1, iron, u, 0, v * 0.83); box('line', 4.7, 0.09, 0.03, '#fff', 2.25, 2.63, v * 0.955); }
       box('vc', 0.14, 0.2, 1.8, '#8f8a80', 4.44, 0, 0); box('steel', 0.07, 0.05, 1.6, iron, 4.44, 1.02, 0); for (let v = -0.68; v < 0.75; v += 0.135) box('steel', 0.02, 0.82, 0.02, iron, 4.44, 0.2, v);
       box('steel', 4.7, 0.4, 1.88, '#34393e', 2.25, 2.62, 0); box('steel', 4.9, 0.07, 2.08, '#22262a', 2.25, 3.02, 0); box('glow', 4.1, 0.02, 0.12, '#fff1d8', 2.25, 2.605, 0); box('vc', 0.5, 0.012, 1.5, '#c99b24', -0.35, 0.002, 0); // roof, light under it, yellow warning strip
-      const cell = [X, Y, 512, 128]; put('headSign', face(cell, 1.62, 0.4, 1024, 1024), '#fff', -0.112, 2.82, 0, -Math.PI / 2); put('headSign', face(cell, 1.62, 0.4, 1024, 1024), '#fff', 4.612, 2.82, 0, Math.PI / 2); for (const v of [-1, 1]) put('headSign', face(cell, 1.62, 0.36, 1024, 1024), '#fff', 2.25, 2.86, v * 0.947, v > 0 ? 0 : Math.PI);
+      const cell = [X, Y, 512, 128]; put('headSign', face(cell, 1.62, 0.4, 1024, 1280), '#fff', -0.112, 2.82, 0, -Math.PI / 2); put('headSign', face(cell, 1.62, 0.4, 1024, 1280), '#fff', 4.612, 2.82, 0, Math.PI / 2); for (const v of [-1, 1]) put('headSign', face(cell, 1.62, 0.36, 1024, 1280), '#fff', 2.25, 2.86, v * 0.947, v > 0 ? 0 : Math.PI);
       s.mats = { ...M, line: s.l ? M.line2 : M.line }; const grp = B.build(s.mats); grp.traverse((o) => { if (o.isMesh && o.material !== M.steel && o.material !== M.vc) o.castShadow = false; });
       const p = new THREE.PlaneGeometry(4.3, 1.52); p.rotateX(-Math.PI / 2); p.translate(2.22, 0.016, 0); const P = p.attributes.position, l = new Float32Array(8), D = new Float32Array(8); for (let i = 0; i < 4; i++) { l[i * 2] = P.getX(i); l[i * 2 + 1] = P.getZ(i); D[i * 2] = s.dx; D[i * 2 + 1] = s.dz; } p.setAttribute('aL', new THREE.BufferAttribute(l, 2)); p.setAttribute('aD', new THREE.BufferAttribute(D, 2)); p.applyMatrix4(m0); grp.add(new THREE.Mesh(p, pitMat()));
       grp.updateMatrixWorld(true); grp.userData.still = true; G.scene.add(drawWithin(grp, 150));
@@ -111,7 +112,7 @@ export class Trains {
     });
     M.headSign.map.needsUpdate = true;
   }
-  icons() { return (this.marks ||= this.stops.map((s) => ({ x: s.cx, z: s.cz, c: LINES[s.l].c, t: LINES[s.l].name[0], small: true, label: s.name + ' station' }))); }
+  icons() { return (this.marks ||= this.stops.map((s) => ({ x: s.cx, z: s.cz, c: LINES[s.l].c, t: LINES[s.l].k, small: true, label: s.name + ' station' }))); }
   brief() { return LINES.map((L) => ['The ' + L.name, 'Ride from ' + L.stops.map((s) => s[0]).join(', ') + '. $2.50, free transfer at City Hall.']); }
   stats() { return [['Subway rides', this.st.rides]]; }
   near() { const P = this.g.player, p = P.pos; if (P.vehicle || P.dead || this.g.inside || this.walkT) return null; for (const s of this.stops) if (Math.abs(s.x - p.x) < 1.7 && Math.abs(s.z - p.z) < 1.7) return s; return null; }
@@ -246,7 +247,7 @@ export class Trains {
   // the screens in the cars
   board(text) {
     if (this.led === this.line + text) return; this.led = this.line + text; const g = M.car.getContext('2d'), L = LINES[this.line], n = L.stops.length; g.textBaseline = 'middle'; g.fillStyle = '#0b0c0e'; g.fillRect(0, 0, 1024, 96); g.fillStyle = '#ffb23e'; g.textAlign = 'center'; fit(g, text, 76, 512, 52, 990);
-    g.fillStyle = '#f3f0e6'; g.fillRect(0, 96, 1024, 96); g.fillStyle = L.c; g.fillRect(40, 118, 944, 10); L.stops.forEach(([s], k) => { const x = 60 + k * 904 / (n - 1); g.fillStyle = '#17191c'; g.beginPath(); g.arc(x, 123, 11, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, 123, 7, 0, 7); g.fill(); g.fillStyle = '#17191c'; fit(g, s, 25, x, 162, 118); });
+    g.fillStyle = '#f3f0e6'; g.fillRect(0, 96, 1024, 96); g.fillStyle = L.c; g.fillRect(40, 118, 944, 10); L.stops.forEach(([s], k) => { const x = 60 + k * 904 / (n - 1); g.fillStyle = '#17191c'; g.beginPath(); g.arc(x, 123, 11, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, 123, 7, 0, 7); g.fill(); g.fillStyle = '#17191c'; fit(g, s, 25, x, 162, Math.min(118, 904 / (n - 1) - 8)); });
     g.fillStyle = '#e7dfca'; g.fillRect(0, 192, 1024, 64); g.fillStyle = '#7a1f1a'; g.fillRect(0, 192, 340, 64); g.fillStyle = '#17395c'; g.fillRect(684, 192, 340, 64); g.fillStyle = '#f7ead0'; fit(g, "Pops' Steaks, 9th St", 34, 170, 226, 310); fit(g, 'Hurt at work? Call Vinny', 34, 854, 226, 310); g.fillStyle = '#22303a'; fit(g, 'If you see something, say something', 30, 512, 226, 320); M.carSign.map.needsUpdate = true;
   }
 

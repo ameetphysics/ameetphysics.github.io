@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { Builder, G, extrudeShape } from './kit.js';
 import { MAT, U, getGlow, getTex } from './materials.js';
 import { Scatter } from './scatter.js';
+import { buildSeger } from './seger.js';
+import { buildPlaces } from './places.js';
 import { REFL, causticsMaterial, paperLantern } from './shading.js';
 let poolMat = null; const POOL = () => (poolMat ||= causticsMaterial('#2f6377'));
 import { makeSignTexture } from './textures.js';
@@ -30,112 +32,28 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
   }
   city.sign = sign;
 
-  // ================= CITY HALL =================
-  // Second Empire granite/marble pile: textured facade wings, taller corner and center pavilions, slate mansard roofs
-  // with dormers, paired columns, arched portals and the tower (clock stage, colonnaded drum, ribbed dome, statue).
-  {
-    const tint = [1.1, 1.12, 1.17], W = '#e8e4dc', W2 = '#d9d3c8', SL = '#55606a', GOLD = '#c9a24a';
-    const frustum = (w0, d0, w1, d1, h) => {
-      const v = [[-w0 / 2, 0, -d0 / 2], [w0 / 2, 0, -d0 / 2], [w0 / 2, 0, d0 / 2], [-w0 / 2, 0, d0 / 2], [-w1 / 2, h, -d1 / 2], [w1 / 2, h, -d1 / 2], [w1 / 2, h, d1 / 2], [-w1 / 2, h, d1 / 2]];
-      const f = [[0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0], [4, 7, 6, 5]];
-      const pos = []; for (const [a, b, c, d] of f) pos.push(...v[a], ...v[c], ...v[b], ...v[a], ...v[d], ...v[c]);
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
-    };
-    const dormers = (x, y, z, ry, n, span) => { // little roof windows with pediments along a roof face
-      const cs = Math.cos(ry), sn = Math.sin(ry);
-      for (let i = 0; i < n; i++) {
-        const t = (i + 0.5) / n - 0.5, px = x + cs * t * span, pz = z - sn * t * span;
-        B.box('stone', 1.5, 2.2, 1.4, W, px, y, pz, ry);
-        B.box('glass', 0.8, 1.3, 0.1, '#1a2230', px - sn * 0.72, y - 0.1, pz - cs * 0.72, ry);
-        B.add('stone', G.cone(1.05, 0.8, 4), W2, { pos: [px, y + 1.5, pz], rot: [0, ry + Math.PI / 4, 0], scale: [1, 1, 1] });
-      }
-    };
-    // main body + pavilions (the facade shader gives them real stone and windows)
-    add(-29, -29, 29, 29, 22, FS.stone, tint);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(sx < 0 ? -30.5 : 18.5, sz < 0 ? -30.5 : 18.5, sx < 0 ? -18.5 : 30.5, sz < 0 ? -18.5 : 30.5, 27, FS.stone, tint, 0, false);
-    for (const [x0, z0, x1, z1] of [[-10, -31, 10, -28], [-10, 28, 10, 31], [-31, -10, -28, 10], [28, -10, 31, 10]]) add(x0, z0, x1, z1, 31, FS.stone, tint, 0, false);
-    // cornices and string courses wrapping the whole pile
-    for (const [y, h, e] of [[0.6, 1.2, 1.2], [11.2, 0.6, 0.7], [21.8, 0.9, 1.0]]) B.box('stone', 60 + e, h, 60 + e, W, 0, y, 0);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      B.box('stone', 13, 0.9, 13, W, sx * 24.5, 26.9, sz * 24.5);
-      B.add('slate', frustum(12.6, 12.6, 6.5, 6.5, 7.5), SL, { pos: [sx * 24.5, 27.3, sz * 24.5] });
-      B.box('gold', 6.8, 0.35, 6.8, GOLD, sx * 24.5, 34.9, sz * 24.5);
-      for (const [dx, dz, ry] of [[0, -1, 0], [0, 1, Math.PI], [-1, 0, -Math.PI / 2], [1, 0, Math.PI / 2]]) dormers(sx * 24.5 + dx * 5.1, 30.2, sz * 24.5 + dz * 5.1, ry, 2, 6);
-    }
-    for (const [cx0, cz0, ry] of [[0, -29.5, 0], [0, 29.5, Math.PI], [-29.5, 0, -Math.PI / 2], [29.5, 0, Math.PI / 2]]) {
-      const cs = Math.cos(ry), sn = Math.sin(ry), ox = -sn, oz = -cs; // outward
-      B.add('slate', frustum(21, 4.5, 15, 1.2, 9), SL, { pos: [cx0, 31, cz0], rot: [0, ry, 0] });
-      B.box('stone', 21.4, 1, 4.8, W, cx0, 31, cz0, ry);
-      dormers(cx0 + ox * 1.4, 34.5, cz0 + oz * 1.4, ry, 3, 13);
-      // paired columns in two orders + arched portal
-      for (let i = 0; i < 6; i++) {
-        const t = (i - 2.5) * 3.3, px = cx0 + cs * t + ox * 2.0, pz = cz0 - sn * t + oz * 2.0;
-        B.add('stone', G.cyl(0.42, 0.48, 9.5, 10), W, { pos: [px, 6.2, pz] });
-        B.add('stone', G.cyl(0.36, 0.4, 8.5, 10), W, { pos: [px, 16.4, pz] });
-        B.box('stone', 1.2, 0.5, 1.2, W2, px, 11.1, pz); B.box('stone', 1.1, 0.5, 1.1, W2, px, 20.8, pz);
-      }
-      B.box('stone', 21, 1.1, 1.2, W, cx0 + ox * 2.0, 11.6, cz0 + oz * 2.0, ry);
-      B.box('stone', 21, 1.1, 1.2, W, cx0 + ox * 2.0, 21.4, cz0 + oz * 2.0, ry);
-      B.add('stone', extrudeShape([[-11, 0], [11, 0], [0, 3.4]], 1.4), W, { pos: [cx0 + ox * 1.9, 22.0, cz0 + oz * 1.9], rot: [0, ry, 0] });
-      const arch = extrudeShape([[-3.2, 0], [3.2, 0], [3.2, 6], ...Array.from({ length: 9 }, (_, k) => { const a = (k + 1) / 10 * Math.PI; return [Math.cos(a) * 3.2, 6 + Math.sin(a) * 3.2]; }), [-3.2, 6]], 0.6);
-      B.add('vc', arch, '#1b1816', { pos: [cx0 + ox * 1.35, 0, cz0 + oz * 1.35], rot: [0, ry, 0] });
-    }
-    // the tower: square shaft with buttresses, clock stage, colonnaded octagonal drum, ribbed dome, statue
-    add(-10, -10, 10, 10, 62, FS.stone, tint, 22, false);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) B.box('stone', 2.6, 62, 2.6, W, sx * 10, 53, sz * 10);
-    for (const y of [40, 62]) B.box('stone', 21.4, 0.8, 21.4, W2, 0, y, 0);
-    B.box('stone', 23, 1.6, 23, W, 0, 84.6, 0);
-    B.box('stone', 17, 14, 17, W, 0, 92.4, 0);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { B.add('stone', G.cyl(0.6, 0.7, 13, 10), W, { pos: [sx * 8.6, 92.4, sz * 8.6] }); }
-    for (const [fx, fz, ry] of [[0, -8.55, 0], [0, 8.55, Math.PI], [-8.55, 0, -Math.PI / 2], [8.55, 0, Math.PI / 2]]) {
-      const dir = new THREE.Vector3(fx, 0, fz).normalize();
-      B.add('emissive', G.cyl(4.2, 4.2, 0.3, 32), '#f6f0de', { pos: [fx, 92, fz], rot: [Math.PI / 2, 0, -ry] });
-      B.add('gold', G.torus(4.3, 0.32, 8, 32), GOLD, { pos: [fx + dir.x * 0.18, 92, fz + dir.z * 0.18], rot: [0, ry, 0] });
-      for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, lx = Math.cos(a) * 3.6, ly = Math.sin(a) * 3.6; B.box('vc', 0.18, 0.55, 0.1, '#1a1a1a', fx + dir.x * 0.25 + (Math.abs(fz) > 0 ? lx : 0), 92 + ly, fz + dir.z * 0.25 + (Math.abs(fx) > 0 ? lx : 0), ry); }
-      B.box('vc', 0.32, 3.1, 0.12, '#111', fx + dir.x * 0.32, 93.3, fz + dir.z * 0.32, ry);
-      B.box('vc', (Math.abs(fz) > 0 ? 2.3 : 0.12), 0.3, (Math.abs(fx) > 0 ? 2.3 : 0.12), '#111', fx + dir.x * 0.36 + (Math.abs(fz) > 0 ? 1 : 0), 92, fz + dir.z * 0.36 + (Math.abs(fx) > 0 ? 1 : 0));
-      B.add('stone', extrudeShape([[-7, 0], [7, 0], [0, 2.6]], 0.8), W, { pos: [fx * 1.02, 99.4, fz * 1.02], rot: [0, ry, 0] });
-      lights.push({ x: fx * 1.6, y: 92, z: fz * 1.6, c: [1, 0.95, 0.8] });
-    }
-    B.box('stone', 18.6, 1.2, 18.6, W2, 0, 99.8, 0);
-    B.add('stone', G.cyl(6.6, 7.4, 12, 8), W, { pos: [0, 106.4, 0], rot: [0, Math.PI / 8, 0] });
-    for (let i = 0; i < 8; i++) {
-      const a = (i + 0.5) / 8 * Math.PI * 2;
-      B.add('stone', G.cyl(0.45, 0.5, 10.5, 8), W, { pos: [Math.cos(a) * 7.9, 106, Math.sin(a) * 7.9] });
-      const b2 = a + Math.PI / 8; B.box('glass', 1.9, 6.5, 0.2, '#1d2836', Math.cos(b2) * 6.95, 106.5, Math.sin(b2) * 6.95, -b2 + Math.PI / 2);
-    }
-    B.add('stone', G.cyl(8.6, 8.6, 1, 8), W2, { pos: [0, 112, 0], rot: [0, Math.PI / 8, 0] });
-    B.add('stone', G.cyl(4.8, 6.2, 7, 8), W, { pos: [0, 116, 0], rot: [0, Math.PI / 8, 0] });
-    B.add('stone', new THREE.SphereGeometry(4.9, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#efeae0', { pos: [0, 119.4, 0], scale: [1, 1.45, 1] });
-    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; B.add('gold', new THREE.TorusGeometry(4.95, 0.12, 4, 16, Math.PI / 2), GOLD, { pos: [0, 119.4, 0], rot: [0, -a, 0], scale: [1, 1.45, 1], matrix: new THREE.Matrix4().compose(new THREE.Vector3(0, 119.4, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a, 0)), new THREE.Vector3(1, 1.45, 1)) }); }
-    B.add('stone', G.cyl(1.3, 1.8, 3.2, 8), W, { pos: [0, 127.6, 0] });
-    // William Penn (bronze)
-    B.add('vc', G.cyl(0.75, 1.15, 5.2, 10), BRONZE, { pos: [0, 131.8, 0] });
-    B.add('vc', G.cyl(0.5, 0.7, 1.4, 10), BRONZE, { pos: [0, 134.9, 0] });
-    B.add('vc', G.sphere(0.62, 10, 8), BRONZE, { pos: [0, 136.1, 0] });
-    B.add('vc', G.cyl(1.05, 1.05, 0.18, 14), BRONZE, { pos: [0, 136.6, 0] }); B.add('vc', G.cyl(0.5, 0.55, 0.6, 10), BRONZE, { pos: [0, 136.9, 0] });
-    B.box('vc', 0.4, 0.4, 2.4, BRONZE, 0.85, 134.4, -0.9, 0, { rx: -0.5 });
-    lights.push({ x: 0, y: 118, z: 12, c: [1, 0.85, 0.6] });
-    for (let i = 0; i < 8; i++) neon(Math.cos(i) * 10, 86, Math.sin(i) * 10, [1, 0.85, 0.55], 14);
-    colliders.add({ x0: -31, z0: -31, x1: 31, z1: 31, h: 130, kind: 'bldg' });
+  const was = add.was; // buildings that stand in places.js now: these only use up their random numbers
+  { // the first City Hall
+    was(-29, -29, 29, 29, 22, FS.stone); for (let i = 0; i < 9; i++) was(-10, -10, 10, 10, 31, FS.stone);
   }
   // ================= LOVE PARK =================
   {
-    const rc = blockRect(-50, -50);
+    const rc = blockRect(-150, -150);
     zrect(rc.x0, rc.z0, rc.x1, rc.z1, 3);
-    zcircle(-66, -66, 30, 7);
+    zcircle(-166, -166, 30, 7); zrect(-186, -126, -160, -114, 1); zrect(-126, -186, -114, -160, 1);
+    (city.treeSpots ||= []).push(...[-182, -173, -164].flatMap((a) => [{ x: a, z: -120, s: 1 }, { x: -120, z: a, s: 1 }]));
     // fountain basin + jet (behind the sculpture, toward the Parkway)
-    const fx = -64, fz = -64;
+    const fx = -164, fz = -164;
     B.add('vc', G.cyl(11, 11.5, 0.9, 28), '#cdbba5', { pos: [fx, 0.45, fz] });
     B.add('vc', G.cyl(10.2, 10.2, 0.95, 28), '#3d6f86', { pos: [fx, 0.5, fz] });
     { const pool = new THREE.Mesh(new THREE.CircleGeometry(10.15, 40), POOL()); pool.rotation.x = -Math.PI / 2; pool.position.set(fx, 0.985, fz); pool.receiveShadow = true; scene.add(pool); }
-    colliders.add({ x0: fx - 9, x1: fx + 9, z0: fz - 9, z1: fz + 9, h: 0.9, kind: 'fountain' });
+    for (const [a, b] of [[11.3, 4.5], [10, 7], [8.2, 8.2], [7, 10], [4.5, 11.3]]) colliders.add({ x0: fx - a, x1: fx + a, z0: fz - b, z1: fz + b, h: 0.9, kind: 'fountain' });
     const jet = new THREE.Mesh(G.cyl(0.25, 1.6, 14, 12, 1), new THREE.MeshStandardMaterial({ color: 0xe8f4ff, transparent: true, opacity: 0.55, roughness: 0.1, emissive: 0x334455 }));
     jet.position.set(fx, 7.5, fz); jet.userData.live = true; scene.add(jet);
     city.updaters.push((dt, t) => { jet.scale.set(1 + Math.sin(t * 9) * 0.06, 1 + Math.sin(t * 2.3) * 0.05, 1 + Math.cos(t * 8) * 0.06); });
     // the LOVE letters: stacked L O / V E with tilted O, pop-art red
     const red = '#c8201e', inner = '#1b4f8a', side = '#7a1c14';
-    const S = 1.55, base = 3.2, lx = -36, lz = -36, face = Math.PI / 4 * 3; // faces toward City Hall (south-east)
+    const S = 1.55, base = 3.2, lx = -136, lz = -136, face = Math.PI / 4; // faces toward City Hall (south-east)
     const grp = new THREE.Group(); grp.position.set(lx, 0, lz); grp.rotation.y = face; scene.add(grp);
     const LB = new Builder();
     const D = 0.9; // depth of letters
@@ -153,14 +71,14 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
     letter([[0, 2], [0.72, 2], [1, 0.75], [1.28, 2], [2, 2], [1.35, 0], [0.65, 0]], -1.05, -1.05);           // V
     letter([[0, 0], [2, 0], [2, 0.55], [0.7, 0.55], [0.7, 0.75], [1.7, 0.75], [1.7, 1.25], [0.7, 1.25], [0.7, 1.45], [2, 1.45], [2, 2], [0, 2]], 1.05, -1.05); // E
     // pedestal frame
-    LB.box('vc', 0.5, base, 0.5, '#6b6e72', -1.9, base / 2, 0); LB.box('vc', 0.5, base, 0.5, '#6b6e72', 1.9, base / 2, 0);
-    LB.box('vc', 4.6, 0.4, 0.9, '#6b6e72', 0, base, 0);
+    for (const s of [-1, 1]) LB.box('vc', 0.5, 1.5, 0.5, '#6b6e72', s * 1.9, 0.75, 0);
+    LB.box('vc', 6.6, 0.3, 0.9, '#6b6e72', 0, 1.42, 0);
     const lm = LB.build({ vc: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.15 }) });
     grp.add(lm);
     colliders.add({ x0: lx - 2.6, x1: lx + 2.6, z0: lz - 2.6, z1: lz + 2.6, h: 9, kind: 'art' });
     void inner; void side;
-    city.crowdSpots.push({ x: -44, z: -44, n: 10, kind: 'photo', name: 'LOVE Park' }, { x: -70, z: -40, n: 6, kind: 'idle' });
-    city.pigeons = [{ x: -45, z: -48 }, { x: 445, z: 120 }, { x: -510, z: -510 }];
+    city.crowdSpots.push({ x: -144, z: -144, n: 10, kind: 'photo', name: 'LOVE Park' }, { x: -170, z: -140, n: 6, kind: 'idle' });
+    city.pigeons = [{ x: -145, z: -148 }, { x: 445, z: 120 }, { x: -510, z: -510 }];
   }
 
   // food carts with red/white umbrellas
@@ -172,34 +90,13 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
     colliders.add({ x0: x - 1.3, x1: x + 1.3, z0: z - 1.3, z1: z + 1.3, h: 2, kind: 'cart' });
     city.crowdSpots.push({ x: x + 2, z: z + 2, n: 2, kind: 'idle' });
   };
-  cart(-26, -58, 0.3); cart(440, 105, 0); cart(-200, -222, 0.8); cart(30, 40, 0); cart(-492, -515, 0.7); cart(716, -10, 1.57);
+  cart(-126, -158, 0.3); cart(440, 105, 0); cart(-200, -222, 0.8); cart(53, 81, 0); cart(-492, -515, 0.7); cart(716, -10, 1.57);
 
-  // ================= INDEPENDENCE HALL & MALL =================
+  // ================= INDEPENDENCE MALL (the hall and the Liberty Bell Center are in places.js) =================
   {
     for (const cz of [-50, 50]) { const rc = blockRect(450, cz); zrect(rc.x0, rc.z0, rc.x1, rc.z1, 1); zrect(rc.x0 + 18, rc.z0, rc.x1 - 18, rc.z1, 2); }
-    const rc = blockRect(450, 150);
-    zrect(rc.x0, rc.z0, rc.x1, rc.z1, 2);
-    // main hall
-    const hz0 = 152, hz1 = 168;
-    add(426, hz0, 474, hz1, 12, FS.colonial, [1.05, 1, 1]);
-    B.add('vc', extrudeShape([[-24.5, 0], [24.5, 0], [21, 3.2], [-21, 3.2]], 16.4), '#3a2a24', { pos: [450, 12, 160], rot: [0, 0, 0] });
-    // wings & arcades
-    add(408, hz0 + 3, 420, hz1 - 1, 9, FS.colonial); add(480, hz0 + 3, 492, hz1 - 1, 9, FS.colonial);
-    for (const x of [421, 475]) for (let i = 0; i < 4; i++) B.box('vc', 0.6, 4, 0.6, CREAM, x + i * 1.6, 2, hz0 + 4);
-    B.box('vc', 6, 0.6, 6, CREAM, 422.5, 4.2, hz0 + 7); B.box('vc', 6, 0.6, 6, CREAM, 477.5, 4.2, hz0 + 7);
-    // tower: brick base → white wooden stages → clock → steeple
-    B.box('vc', 9, 22, 9, BRICK, 450, 11, hz1 + 2, 0, { jitter: 0.06 });
-    B.box('vc', 9.4, 0.8, 9.4, CREAM, 450, 22.4, hz1 + 2);
-    B.box('vc', 7, 6, 7, '#f1ebdf', 450, 25.8, hz1 + 2);
-    B.add('emissive', G.cyl(1.7, 1.7, 0.2, 18), '#fff8e0', { pos: [450, 25.8, hz1 + 2 - 3.6], rot: [Math.PI / 2, 0, 0] });
-    B.add('vc', G.cyl(2.8, 3.4, 5, 8), '#f1ebdf', { pos: [450, 31.3, hz1 + 2] });
-    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; B.box('vc', 0.6, 3.6, 0.4, '#2b2f36', 450 + Math.cos(a) * 3.1, 31.3, hz1 + 2 + Math.sin(a) * 3.1, -a); }
-    B.add('vc', G.cyl(1.8, 2.8, 4, 8), '#f1ebdf', { pos: [450, 35.8, hz1 + 2] });
-    B.add('vc', G.cone(1.8, 7, 8), '#e9e2d2', { pos: [450, 41.3, hz1 + 2] });
-    B.add('vc', G.sphere(0.4), '#c9a24a', { pos: [450, 45.2, hz1 + 2] });
-    // Liberty Bell pavilion on the mall
-    add(436, -20, 464, -2, 6, FS.glass, [1.1, 1.1, 1.1]);
-    city.crowdSpots.push({ x: 450, z: 135, n: 16, kind: 'tourist', name: 'Independence Hall' }, { x: 446, z: 120, n: 1, kind: 'reenactor' }, { x: 450, z: 40, n: 8, kind: 'idle' });
+    for (let i = 0; i < 4; i++) was(426, 152, 474, 168, 12, FS.colonial);
+    city.crowdSpots.push({ x: 450, z: 135, n: 16, kind: 'tourist', name: 'Independence Hall' }, { x: 446, z: 120, n: 1, kind: 'reenactor' }, { x: 462, z: 40, n: 8, kind: 'idle' });
     // horse carriage parking spot
     city.carriageSpot = { x: 403, z: 120 };
   }
@@ -207,9 +104,7 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
   // ================= ART MUSEUM (rotated 45°, faces SE down the Parkway) =================
   {
     const cx = POI.artMuseum.x, cz = POI.artMuseum.z;
-    const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = Math.PI / 4 + Math.PI / 2; scene.add(g);
-    // local frame inside g: +x = u (toward City Hall)?? rotation maps local x→ world: we build so local +z faces the Parkway
-    g.rotation.y = -Math.PI / 4; // local +z -> world (+x,+z)/√2 (south-east)
+    const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = Math.PI / 4; scene.add(g); // local +z faces down the Parkway (south-east), like heightAt in city.js
     const M = new Builder(), OCH = '#d9b97c', OCH_D = '#b8975c', TEAL = '#4b7f7a';
     // plinth/terrace (height 10) and steps
     M.box('vc', 76, 10, 55, '#bfa47c', 0, 5, -12.5);
@@ -219,7 +114,7 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
     wing(0, -27, 68, 22, 20); wing(-24, -10, 20, 30, 20); wing(24, -10, 20, 30, 20);
     const portico = (x, z, w, ry) => {
       const cnt = Math.round(w / 3.2);
-      for (let i = 0; i < cnt; i++) { const px = -w / 2 + 1.6 + i * (w - 3.2) / (cnt - 1); M.add('vc', G.cyl(0.75, 0.85, 15, 10), '#e8d2a2', { pos: [x + Math.cos(ry) * px, 17.5, z - Math.sin(ry) * px] }); }
+      for (let i = 0; i < cnt; i++) { const px = -w / 2 + 1.6 + i * (w - 3.2) / (cnt - 1); M.add('vc', G.cyl(0.75, 0.85, 15, 10), '#e8d2a2', { pos: [x + Math.cos(ry) * px, 17.5, z - Math.sin(ry) * px] }); const wx = cx + (x + px + z) / Math.SQRT2, wz = cz + (z - x - px) / Math.SQRT2; colliders.add({ x0: wx - 0.8, x1: wx + 0.8, z0: wz - 0.8, z1: wz + 0.8, h: 25, kind: 'prop' }); }
       M.box('vc', w + 2, 2.2, 5, OCH_D, x, 26, z, ry);
       M.add('vc', extrudeShape([[-w / 2 - 1, 0], [w / 2 + 1, 0], [0, 6]], 4.6), TEAL, { pos: [x, 27, z], rot: [0, ry, 0] });
       M.add('vc', extrudeShape([[-w / 2 + 1.5, 0.6], [w / 2 - 1.5, 0.6], [0, 5]], 4.8), '#c9a24a', { pos: [x, 27, z], rot: [0, ry, 0] });
@@ -321,22 +216,15 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
     city.shells = shells;
   }
 
-  // ================= READING TERMINAL MARKET =================
-  {
-    const rc = blockRect(150, -50);
-    add(rc.x0, rc.z0, rc.x1, rc.z1, 18, FS.warehouse, [1.1, 0.95, 0.9]);
-    sign('READING TERMINAL MARKET', 150, 14, rc.z1 + 0.3, 0, 40, 4, { fg: '#ffd25a', w: 1024, h: 100 });
-    for (let x = rc.x0 + 4; x < rc.x1; x += 8) B.box('vc', 6, 0.6, 3, '#7b2a20', x + 2, 4.2, rc.z1 + 1.4);
-    city.crowdSpots.push({ x: 150, z: rc.z1 + 3, n: 8, kind: 'idle' });
-  }
+  was(112, -88, 188, -16, 18, FS.warehouse); // the first Reading Terminal Market
 
   // ================= RITTENHOUSE SQUARE =================
   { // Rittenhouse: a bronze lion on a stepped granite base, ringed by benches and flower beds
-    const cx = -250, cz = 250, bz = (geo, x, y, z, rot, sc) => B.add('vc', geo, BRONZE, { pos: [cx + x, y, cz + z], rot, scale: sc }), S = (r) => G.sphere(r, 16, 12), C = (a, b, h) => G.cyl(a, b, h, 10);
+    const cx = -300, cz = 300, bz = (geo, x, y, z, rot, sc) => B.add('vc', geo, BRONZE, { pos: [cx + x, y, cz + z], rot, scale: sc }), S = (r) => G.sphere(r, 16, 12), C = (a, b, h) => G.cyl(a, b, h, 10);
     B.add('vc', G.cyl(3.1, 3.3, 0.22, 40), '#a9a294', { pos: [cx, 0.11, cz] }); B.add('vc', G.cyl(2.5, 2.6, 0.24, 40), '#b7b0a2', { pos: [cx, 0.34, cz] }); B.add('vc', G.box(1.5, 1.1, 2.9), '#8f8a80', { pos: [cx, 1.0, cz] }); B.add('vc', G.box(1.7, 0.14, 3.1), '#a9a294', { pos: [cx, 1.6, cz] }); B.add('vc', G.box(1.7, 0.16, 3.1), '#a9a294', { pos: [cx, 0.53, cz] });
     bz(S(0.42), 0, 2.72, -0.35, null, [0.88, 1, 1.9]); bz(S(0.5), 0, 2.86, 0.52, null, [0.92, 1.08, 1]); bz(S(0.44), 0, 2.72, -0.95, null, [0.92, 1.02, 0.95]); bz(S(0.52), 0, 3.22, 0.82, null, [0.95, 1.08, 0.72]); bz(S(0.3), 0, 3.36, 1.13, null, [0.92, 1, 1]); bz(S(0.17), 0, 3.25, 1.38, null, [1.05, 0.85, 1.05]); for (const s of [-1, 1]) { bz(S(0.1), s * 0.24, 3.66, 0.98); bz(C(0.13, 0.1, 1.05), s * 0.26, 2.15, 0.72, [s > 0 ? -0.18 : 0.06, 0, 0]); bz(S(0.15), s * 0.26, 1.74, s > 0 ? 0.92 : 0.78, null, [0.9, 0.6, 1.3]); bz(S(0.26), s * 0.27, 2.45, -0.98, null, [0.7, 1.25, 1]); bz(C(0.12, 0.09, 0.8), s * 0.28, 2.05, -1.1, [0.12, 0, 0]); bz(S(0.14), s * 0.28, 1.74, -1.02, null, [0.9, 0.6, 1.3]); } bz(C(0.04, 0.05, 1.0), 0, 2.45, -1.5, [0.45, 0, 0]); bz(S(0.1), 0, 1.98, -1.72, null, [1, 1.5, 1]);
     colliders.add({ x0: cx - 2.4, x1: cx + 2.4, z0: cz - 2.4, z1: cz + 2.4, h: 3.4, kind: 'prop' }); (city.benchSpots ||= []).push(...Array.from({ length: 12 }, (_, i) => { const a = (i + 0.5) / 12 * Math.PI * 2; return { x: cx + Math.sin(a) * 14.6, z: cz + Math.cos(a) * 14.6, ry: Math.round((a + Math.PI) / (Math.PI / 2)) * Math.PI / 2 }; }));
-    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; (city.planterSpots ||= []).push(...[-1.4, 0, 1.4].map((o) => ({ x: cx + Math.sin(a) * 8 + Math.cos(a) * o, z: cz + Math.cos(a) * 8 - Math.sin(a) * o, ry: 0 }))); } city.crowdSpots.push({ x: -250, z: 240, n: 12, kind: 'idle', name: 'Rittenhouse Square' }); }
+    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; (city.planterSpots ||= []).push(...[-1.4, 0, 1.4].map((o) => ({ x: cx + Math.sin(a) * 8 + Math.cos(a) * o, z: cz + Math.cos(a) * 8 - Math.sin(a) * o, ry: 0 }))); } city.crowdSpots.push({ x: -300, z: 290, n: 12, kind: 'idle', name: 'Rittenhouse Square' }); }
 
   // ================= PENN'S LANDING boardwalk =================
   B.box('wood', 13, 0.07, 1560, '#a37f59', 771, 0.02, 0);
@@ -391,6 +279,7 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
       for (const s of [-1, 1]) {
         if ((x / 23 + s) % 3 === 0) continue;
         const [txt, col] = names[k++ % names.length];
+        if (s < 0 && x > 236 && x < 258) continue; // 10th St comes out here
         const zz = z + s * (hz - 0.3);
         sign(txt, x, 4.4 + (k % 3) * 0.4, zz, s < 0 ? 0 : Math.PI, 4.6, 1.15, { fg: col });
         lights.push({ x, y: 4, z: z + s * (hz - 2), c: new THREE.Color(col).toArray() });
@@ -400,15 +289,9 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
     city.bandRoute = { x0: 120, x1: 680, z: 500 };
   }
 
-  // ================= MAGIC GARDENS (mosaic) =================
-  {
-    const rc = blockRect(350, 550);
-    add(rc.x0, rc.z0, rc.x0 + 30, rc.z0 + 16, 10, FS.mosaic, [1, 1, 1]);
-    add(rc.x0 + 46, rc.z0, rc.x1, rc.z0 + 16, 9, FS.mosaic, [1, 1, 1]);
-    for (let i = 0; i < 22; i++) { const x = r.range(rc.x0 + 31, rc.x0 + 45), y = r.range(0.5, 7); B.add('vcFlat', G.ico(r.range(0.4, 1.2), 0), r.pick(['#e7b83b', '#2e8bff', '#e0543a', '#3fae6a', '#f3ead8', '#ff4fa3']), { pos: [x, y, rc.z0 + r.range(1, 14)] }); }
-    colliders.add({ x0: rc.x0 + 30, x1: rc.x0 + 46, z0: rc.z0 + 4, z1: rc.z0 + 16, h: 8, kind: 'bldg' });
-    sign("PHILLY'S MAGIC GARDENS", 350, 11.5, rc.z0 - 0.3, Math.PI, 18, 2.4, { fg: '#ffe14d', w: 1024, h: 120 });
-    rowhouses2(add, rc, r);
+  { // the first Magic Gardens
+    const rc = blockRect(350, 550); was(rc.x0, rc.z0, rc.x0 + 30, rc.z0 + 16, 10, FS.mosaic); was(rc.x0 + 46, rc.z0, rc.x1, rc.z0 + 16, 9, FS.mosaic);
+    for (let i = 0; i < 22 * 5; i++) r(); rowhouses2(was, rc, r);
   }
 
   // ================= CHEESESTEAK CORNER (Passyunk & 9th vibes) =================
@@ -439,42 +322,10 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
     city.steamAt = [{ x: rc.x0 + 10, y: 1.5, z: rc.z0 + 17 }];
   }
 
-  // ================= SEGER PARK (basketball) =================
-  {
-    const rc = blockRect(150, 450);
-    zrect(rc.x0, rc.z0, rc.x1, rc.z1, 1);
-    const cx = 150, cz = 450;
-    // court surface + painted lines
-    const court = new THREE.Mesh(new THREE.PlaneGeometry(30, 17), new THREE.MeshStandardMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 290; const g = c.getContext('2d'); g.fillStyle = '#3b6e8a'; g.fillRect(0, 0, 512, 290); g.fillStyle = '#b7553a'; g.fillRect(20, 20, 472, 250); g.strokeStyle = '#fff'; g.lineWidth = 4; g.strokeRect(20, 20, 472, 250); g.beginPath(); g.moveTo(256, 20); g.lineTo(256, 270); g.stroke(); g.beginPath(); g.arc(256, 145, 36, 0, 7); g.stroke(); for (const s of [0, 1]) { const x = s ? 492 : 20; g.strokeRect(s ? x - 90 : x, 110, 90, 70); g.beginPath(); g.arc(x, 145, 120, s ? Math.PI / 2 : -Math.PI / 2, s ? Math.PI * 1.5 : Math.PI / 2); g.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(), roughness: 0.8 }));
-    court.rotation.x = -Math.PI / 2; court.position.set(cx, 0.03, cz); court.receiveShadow = true; scene.add(court);
-    for (const s of [-1, 1]) {
-      city.hoops.push({ x: cx + s * 13.55, y: 3.05, z: cz, shootFrom: { x: cx + s * 8, z: cz } });
-    }
-    // chain-link fence
-    for (let x = rc.x0; x < rc.x1; x += 3) { B.box('vc', 3, 3, 0.05, '#8a9aa0', x + 1.5, 1.5, rc.z0 + 1); }
-    for (const x of [rc.x0 + 4, rc.x1 - 4]) for (let k = 0; k < 4; k++) B.box('wood', 2, 0.5, 0.6, '#9a7048', x, 0.5, rc.z0 + 20 + k * 12); // benches
-    // playground
-    B.box('vc', 4, 2.5, 4, '#e0543a', cx - 25, 1.25, cz + 25); B.add('vc', G.cone(3, 2, 4), '#2e8bff', { pos: [cx - 25, 3.5, cz + 25], rot: [0, Math.PI / 4, 0] });
-    sign('SEGER PARK', cx, 3.2, rc.z0 + 0.8, Math.PI, 7, 1, { fg: '#ffffff', bg: '#2a5a3a', glowPts: false });
-    city.crowdSpots.push({ x: cx + 6, z: cz + 3, n: 6, kind: 'hoops', name: 'Seger Park' }, { x: cx - 20, z: cz + 20, n: 4, kind: 'idle' });
-  }
+  buildSeger(scene, city, { add, zrect, sign });
 
-  // ================= TEMPLE: bell tower + Richie's Cafe =================
-  {
-    const rc = blockRect(250, -750);
-    zrect(rc.x0, rc.z0, rc.x1, rc.z1, 3);
-    add(rc.x0, rc.z0, rc.x0 + 30, rc.z1, 22, FS.stone); add(rc.x1 - 30, rc.z0, rc.x1, rc.z1, 30, FS.glass);
-    const x = 250, z = -750;
-    B.box('vc', 3.6, 40, 3.6, '#e7e2d6', x, 20, z); B.box('vc', 4.6, 6, 4.6, '#d8d2c4', x, 41, z); B.add('vc', G.cone(3.4, 6, 4), '#9a9a90', { pos: [x, 47, z], rot: [0, Math.PI / 4, 0] });
-    B.add('emissive', G.box(4.7, 2.5, 4.7), '#c8201e', { pos: [x, 41.5, z] });
-    sign('TEMPLE', x, 30, z + 1.9, 0, 3.4, 1, { fg: '#ffffff', bg: '#9d2235', glowPts: false });
-    lights.push({ x, y: 42, z, c: [1, 0.3, 0.3] });
-    city.crowdSpots.push({ x: 250, z: -730, n: 14, kind: 'student', name: 'Temple' });
-    const rr = blockRect(150, -750);
-    sign("RICHIE'S CAFE", 150, 4.2, rr.z1 + 0.35, 0, 8, 1.3, { fg: '#ffd25a' });
-    lights.push({ x: 150, y: 3, z: rr.z1 + 3, c: [1, 0.8, 0.5] });
-    city.crowdSpots.push({ x: 150, z: rr.z1 + 3, n: 4, kind: 'student' });
-  }
+  was(212, -788, 242, -712, 22, FS.stone); was(258, -788, 288, -712, 30, FS.glass); // the first Temple
+  buildPlaces(scene, city, { add, zrect, zpoly, zcircle, sign, neon, lights });
 
   // ================= BEN FRANKLIN BRIDGE =================
   {
@@ -500,13 +351,7 @@ export function buildLandmarks(scene, city, { add, props, zrect, zpoly, zcircle,
     for (let i = 0; i < 30; i++) glow.push({ x, y: WATER_Y + 8 + i * 0.9, z: z - 22 + (i % 2) * 50, c: [1, 0.85, 0.5], s: 0.8 });
   }
 
-  // ================= 30TH STREET STATION =================
-  {
-    add(-960, -88, -840, -26, 22, FS.stone, [1.15, 1.08, 0.95]);
-    for (let i = 0; i < 10; i++) B.add('vc', G.cyl(1, 1.1, 18, 10), '#e0d2b4', { pos: [-952 + i * 12, 9, -24] });
-    B.box('vc', 124, 3, 6, '#d6c7a6', -900, 19.5, -25);
-    sign('30TH STREET STATION', -900, 16, -21.9, 0, 30, 2.4, { fg: '#ffe9b0', w: 1024, h: 110 });
-  }
+  was(-960, -88, -840, -26, 22, FS.stone); // the first 30th Street Station
 
   // ================= BANK (Keystone Savings) — heist target =================
   {

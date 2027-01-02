@@ -67,7 +67,7 @@ const BACK = {
   parked: { good: ['You got that double-parked clown to move. Coffee\'s on me for life. Or, here.', 40], bad: 'Hey! You moved my car! I was gone two minutes!' },
   busker: { good: ['My biggest tipper! I had a good week. Share the wealth.', 60], bad: 'You took my hat. My hat! With the money in it!' },
 };
-const HOMES = [[42, 40, 'City Hall'], [-512, -505, 'the Art Museum'], [450, 110, 'Independence Hall'], [300, 508, 'South Street'], [150, -45, 'Reading Terminal'], [326, 706, 'Pops\' Steaks'], [716, -50, 'Penn\'s Landing'], [250, -709, 'Temple'], [-250, 293, 'Rittenhouse']];
+const HOMES = [[0, 96, 'City Hall'], [-512, -505, 'the Art Museum'], [450, 110, 'Independence Hall'], [300, 508, 'South Street'], [150, -45, 'Reading Terminal'], [326, 706, 'Pops\' Steaks'], [716, -50, 'Penn\'s Landing'], [250, -709, 'Temple'], [-250, 293, 'Rittenhouse']];
 const man = (o) => ({ female: false, ...o }), pick = R.pick, charm = (g) => g.state.skills.charisma / 100, near = (a, b, r) => Math.abs(a.x - b.x) < r && Math.abs(a.z - b.z) < r && hyp(a.x - b.x, a.z - b.z) < r;
 const downed = (p) => p.dead || p.removed || p.down > 0 || p.state === 'handsup' || p.health < 45;
 const face = (p, q, dt, k = 6) => { p.h += angDiff(p.h, Math.atan2(q.x - p.pos.x, q.z - p.pos.z)) * Math.min(1, dt * k); };
